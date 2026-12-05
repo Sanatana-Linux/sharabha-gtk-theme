@@ -1,6 +1,6 @@
 # sharabha-gtk-theme
 
-A skeuomorphic dark GTK2/GTK3/GTK4 theme featuring repeating linear gradient button backgrounds, 80% opacity window backgrounds, and a cohesive dark color scheme based on the **Sanatana Linux** color palette.
+A Solid Glass GTK2/GTK3/GTK4 theme: glass panes with a lit top edge, a hairline ring and a soft shade, over the **Sanatana Linux** colour palette. GTK 2 keeps its pixmap engine and does not carry the material.
 
 ![sharabha-gtk-theme](https://raw.githubusercontent.com/thomasleonhighbaugh/sharabha-gtk/main/assets/preview.png)
 
@@ -20,25 +20,23 @@ The theme uses the **Sanatana Linux** palette by Thomas Leon Highbaugh:
 | `base07`  | `#f7f1ff` | Bright Accent Foreground    |
 | `base08`  | `#fc618d` | Red                         |
 | `base09`  | `#ff9e64` | Orange                      |
-| `base0A`  | `#fce566` | Yellow                      |
-| `base0B`  | `#7dca99` | Green                       |
-| `base0C`  | `#59bbe5` | Cyan                        |
-| `base0D`  | `#6b9ce8` | Blue                        |
-| `base0E`  | `#948ae3` | Magenta                     |
+| `base0A`  | `#e0b07a` | Sand                        |
+| `base0B`  | `#7ed6a8` | Mint                        |
+| `base0C`  | `#5ad4e6` | Cyan (brand)                |
+| `base0D`  | `#8fa6e0` | Periwinkle                  |
+| `base0E`  | `#c084e0` | Violet                      |
 | `base0F`  | `#555566` | Alt Grey Tone               |
 
 ## Features
 
-- **Skeuomorphic buttons** — `repeating-linear-gradient(23deg, ...)` with state-specific color shifts
-  - Normal: `#8b888f → #98959c → #555566` with `1px solid black` border
-  - Hover: reversed gradient with `1px solid white` border
-  - Active: 10% lighter gradient
-  - Insensitive: solid `#555566`
-  - Backdrop: 15% darker gradient
-- **Accent color** — `#555566` (Sanatana `base0F`, alt grey tone) used for:
-  - Selected text, list-rows, and infobars
-  - Focus ring at 50% opacity with `lighten(#555566, 7.5%)` = `#66667b`
-- **80% opacity** window backgrounds for a modern translucent look
+- **Glass, not gradients** — every pane is a faint fill with a lit top edge, a 1px hairline ring and a
+  soft shade. There is no decorative gradient anywhere in the output.
+- **No blur** — GTK cannot blur what is behind a widget, so the theme uses Solid Glass's own
+  reduced-transparency branch: translucent fills, rim and shade intact.
+- **Ink for the primary action** — suggested buttons, checked toggles, switches and progress are a pane
+  of near-white (dark theme) or near-black (light theme) at 86–88% alpha.
+- **One state treatment** — hover is a faint tint, selected is a slightly stronger tint with its own
+  hairline. Rows, menu items and tabs all use it.
 - **Multi-desktop support** — see [Variants](#variants) below
 - **Nix flake** for reproducible builds
 

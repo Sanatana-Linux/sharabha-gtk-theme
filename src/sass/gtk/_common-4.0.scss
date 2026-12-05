@@ -4,13 +4,15 @@
 $cakeisalie: "This stylesheet is generated, DO NOT EDIT";
 /* #{$cakeisalie} */
 
-$side_style_shadow: linear-gradient(to left, rgba(black, if($variant == 'light', 0.02, 0.06)), transparent 6px);
+// Solid Glass: a sidebar is a pane standing on its edge, lit along the side
+// that faces the page — not a gradient.
+$side_style_shadow: none;
 $sidebar_bg_color: if($blur =='true', transparent, $dark_sidebar_bg);
 
 %side_style_left {
-  background-image: $side_style_shadow;
+  background-image: none;
   background-color: $sidebar_bg_color;
-  box-shadow: none;
+  box-shadow: inset -1px 0 0 $sg-edge;
   border: none;
 }
 
@@ -310,11 +312,7 @@ gridview {
     padding: 3px;
 
     &:selected {
-      @if $gnome_version == 'old' {
-        outline-color: darken($selected_bg_color, 15%);
-      } @else {
-        outline-color: color-mix(in srgb, #000000 15%, $selected_bg_color);
-      }
+      outline-color: $primary_color;
       @extend %selected_items;
     }
   }
@@ -396,7 +394,7 @@ window.assistant {
   background-clip: padding-box;
   padding: $container_padding;
   margin: $container_padding;
-  box-shadow: $shadow_4, inset 0 0 0 1px rgba(white, 0.1), 0 0 0 1px black;
+  box-shadow: sg-popover();
 
   &.circular { border-radius: 100%; }
 }
@@ -643,13 +641,13 @@ entry {
   margin: 0;
   min-height: 16px;
   border-radius: $circular_radius;
-  box-shadow: none;
-  background-color: $suggested_color;
-  color: $light_fg_color;
+  box-shadow: sg-primary();
+  background-color: rgba($suggested_color, $sg-ink-solid);
+  color: $sg-ink-fg;
   border: none;
   padding: 2px;
 
-  &:hover { box-shadow: $shadow_4; }
+  &:hover { box-shadow: sg-primary(); }
 
   // side margins: compensate the entry padding with a negative margin
   // then the negative margin itself
@@ -700,13 +698,9 @@ editablelabel > stack > text {
 //
 // stuff for .needs-attention
 
-$_dot_color: '';
-
-@if $gnome_version == 'old' {
-  $_dot_color: if($variant=='light', $selected_bg_color, lighten($selected_bg_color, 15%));
-} @else {
-  $_dot_color: if($variant=='light', $selected_bg_color, color-mix(in srgb, #ffffff 15%, $selected_bg_color));
-}
+// The attention dot is an accent marker, not a fill — it must be visible on the
+// page, so it takes the brand hue rather than the selection fill.
+$_dot_color: $primary_color;
 
 @keyframes needs_attention {
   from { background-image: radial-gradient(farthest-side, $_dot_color 0%, $_dot_color 0%); }
@@ -740,7 +734,7 @@ $_dot_color: '';
   transition: $button_transition;
 
   .osd &:focus:focus-visible {
-    outline-color: rgba(white, 0.15)
+    outline-color: $sg-focus;
   }
 
   &:hover {
@@ -991,8 +985,8 @@ button {
 
   // big standalone buttons like in Documents pager
   &.osd {
-    color: white;
-    background-color: rgba(black, 0.65);
+    color: $base07;
+    background-color: rgba($base00, 0.65);
     border: none;
     box-shadow: none;
 
@@ -1007,14 +1001,14 @@ button {
     }
 
     &:hover {
-      color: white;
-      background-color: rgba(black, 0.75);
+      color: $base07;
+      background-color: rgba($base00, 0.75);
       box-shadow: none;
     }
 
     &.keyboard-activating, &:active, &:checked {
-      color: white;
-      background-color: rgba(black, 0.85);
+      color: $base07;
+      background-color: rgba($base00, 0.85);
     }
 
     &:disabled {
@@ -1148,12 +1142,12 @@ menubutton {
 
   &.suggested-action {
     background-color: $suggested_color;
-    color: white;
+    color: $sg-ink-fg;
   }
 
   &.destructive-action {
     background-color: $destructive_color;
-    color: white;
+    color: $base00;
   }
 
   &.opaque {
@@ -1308,12 +1302,12 @@ splitbutton {
 
   &.suggested-action {
     background-color: $suggested_color;
-    color: white;
+    color: $sg-ink-fg;
   }
 
   &.destructive-action {
     background-color: $destructive_color;
-    color: white;
+    color: $base00;
   }
 
   &.opaque {
@@ -1786,7 +1780,7 @@ combobox {
     border: none;
     border-radius: $mn_radius;
     background-color: $osd_bg_color;
-    box-shadow: $shadow_4, inset 0 0 0 1px $highlight_color, 0 0 0 1px $wm_border;
+    box-shadow: sg-popover();
 
     scalebutton {
       margin: 0;
@@ -2759,14 +2753,10 @@ popover {
     color: $fg_color;
     background-clip: padding-box;
     background-color: $menu_bg;
-    box-shadow: 0 3px 6px 0 if($variant=='light', transparentize(black, 0.85), transparentize(black, 0.85)),
-                0 0 0 1px if($variant=='light', gtkalpha(black, 0.03), $wm_border);
-
-    @if $gnome_version == 'old' {
-      border: 1px solid if($variant=='light', gtkalpha(black, 0.2), gtkmix(white, $menu_bg, 8%));
-    } @else {
-      border: 1px solid if($variant=='light', gtkalpha(black, 0.2), color-mix(in srgb, #ffffff 8%, $menu_bg));
-    }
+    // A popover is the thickest glass: rim, hairline, and the long shade. The
+    // hairline is the ring, so the pane keeps no border of its own.
+    border: none;
+    box-shadow: sg-popover();
   }
 
   &, &:backdrop {
@@ -2824,8 +2814,8 @@ popover {
     > arrow,
     > contents {
       @extend %osd;
-      box-shadow: 0 3px 6px 0 transparentize(black, 0.85), 0 0 0 1px $wm_border;
-      border: 1px solid gtkmix(white, $osd_bg_color, 8%);
+      box-shadow: sg-popover();
+      border: none;
     }
   }
 
@@ -3265,14 +3255,14 @@ scrollbar {
 switch {
   transition: $longer_transition;
   border-radius: $circular_radius;
-  background-color: gtkalpha($fg_color, 0.06);
+  background-color: $sg-field;
   background-clip: padding-box;
   color: $fg_color;
   min-width: 42px;
   min-height: 18px;
   font-size: 0;
   padding: 0;
-  box-shadow: none;
+  box-shadow: sg-well();
   border: none;
   outline: none;
 
@@ -3281,23 +3271,26 @@ switch {
     box-shadow: none;
   }
 
-  &:hover { background-color: gtkalpha($fg_color, 0.1); }
+  &:hover { background-color: $sg-hover; }
 
   &:checked {
-    background-color: $selected_bg_color;
-    box-shadow: none;
+    // On is ink, and the knob goes dark so it reads against it.
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-ink-small();
     transition: background-color 0.1s, box-shadow 0;
 
     &:hover {
-      background-color: gtkmix(white, $selected_bg_color, 20%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
     }
 
     &:active {
-      background-color: gtkmix(black, $selected_bg_color, 15%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      box-shadow: sg-ink-small-pressed();
     }
 
     &:backdrop {
-      background-color: gtkalpha($fg_color, 0.2); 
+      background-color: rgba($sg-ink, 0.20);
+      box-shadow: none;
     }
   }
 
@@ -3308,14 +3301,14 @@ switch {
     margin: 2px -6px 2px 2px;
     padding: 0;
     border-radius: $circular_radius;
-    background-color: white;
-    box-shadow: 0 1px 2px rgba(black, 0.15);
+    background-color: $sg-knob;
+    box-shadow: sg-knob();
     border: none;
   }
 
   &:checked > slider {
     margin: 2px 2px 2px -6px;
-    background-color: white;
+    background-color: $sg-ink-fg;
   }
 
   &:checked:disabled > slider { animation: none; }
@@ -3394,20 +3387,24 @@ radio {
   }
 
   &:checked, &:indeterminate {
-    color: $selected_fg_color;
-    background-color: $selected_bg_color;
+    // On is ink: a light pane with a dark mark.
+    color: $sg-ink-fg;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-ink-small();
 
     &:hover {
-      background-color: gtkmix($selected_fg_color, $selected_bg_color, 25%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
     }
 
     &:active {
-      background-color: $selected_bg_color;
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      box-shadow: sg-ink-small-pressed();
     }
 
     &:disabled {
       color: $alt_disabled_fg_color;
       background-color: $button_disabled_bg;
+      box-shadow: none;
     }
   }
 }
@@ -3463,7 +3460,7 @@ scale {
     &:active {
       background-color: transparent;
       border-color: $button_border;
-      box-shadow: $shadow_3, inset 1px 2px 1px -1px $selected_bg_color, inset -1px -1px 1px -1px white;
+      box-shadow: sg-well();
     }
 
     &:disabled {
@@ -5040,7 +5037,7 @@ placessidebar {
       background-clip: content-box;
     }
 
-    &.sidebar-new-bookmark-row { color: $selected_bg_color; }
+    &.sidebar-new-bookmark-row { color: $primary_color; }
 
     &:drop(active):not(:disabled) {
       color: $drop_target_color;

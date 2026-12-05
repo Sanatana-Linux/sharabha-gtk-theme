@@ -1,48 +1,63 @@
-$blue_1: #99c1f1;
-$blue_2: #62a0ea;
-$blue_3: #3584e4;
-$blue_4: #1c71d8;
-$blue_5: #1a5fb4;
-$green_1: #8ff0a4;
-$green_2: #57e389;
-$green_3: #33d17a;
-$green_4: #2ec27e;
-$green_5: #26a269;
-$yellow_1: #f9f06b;
-$yellow_2: #f8e45c;
-$yellow_3: #f6d32d;
-$yellow_4: #f5c211;
-$yellow_5: #e5a50a;
-$orange_1: #ffbe6f;
-$orange_2: #ffa348;
-$orange_3: #ff7800;
-$orange_4: #e66100;
-$orange_5: #c64600;
-$red_1: #f66151;
-$red_2: #ed333b;
-$red_3: #e01b24;
-$red_4: #c01c28;
-$red_5: #a51d2d;
-$purple_1: #dc8add;
-$purple_2: #c061cb;
-$purple_3: #9141ac;
-$purple_4: #813d9c;
-$purple_5: #613583;
-$brown_1: #cdab8f;
-$brown_2: #b5835a;
-$brown_3: #986a44;
-$brown_4: #865e3c;
-$brown_5: #63452c;
-$light_1: #ffffff;
-$light_2: #f6f5f4;
-$light_3: #deddda;
-$light_4: #c0bfbc;
-$light_5: #9a9996;
-$dark_1: #77767b;
-$dark_2: #5e5c64;
-$dark_3: #3d3846;
-$dark_4: #241f31;
-$dark_5: #000000;
+// libadwaita's named palette, rebased on the base16 Sanatana hues.
+//
+// libadwaita apps reference these by name (--blue-3, @blue_3, ...), so the
+// names stay; the colours come from the palette. Each hue gets a five-step
+// ramp: step 3 is the palette colour itself, 1–2 are lighter, 4–5 darker.
+// Everything resolves to a plain hex at build time.
+
+@function accent-ramp($c, $step) {
+  @if $step == 1 { @return mix(white, $c, 30%); }
+  @if $step == 2 { @return mix(white, $c, 15%); }
+  @if $step == 3 { @return $c; }
+  @if $step == 4 { @return mix(black, $c, 15%); }
+  @return mix(black, $c, 30%);
+}
+
+$blue_1:   accent-ramp($base0D, 1);
+$blue_2:   accent-ramp($base0D, 2);
+$blue_3:   accent-ramp($base0D, 3);
+$blue_4:   accent-ramp($base0D, 4);
+$blue_5:   accent-ramp($base0D, 5);
+$green_1:  accent-ramp($base0B, 1);
+$green_2:  accent-ramp($base0B, 2);
+$green_3:  accent-ramp($base0B, 3);
+$green_4:  accent-ramp($base0B, 4);
+$green_5:  accent-ramp($base0B, 5);
+$yellow_1: accent-ramp($base0A, 1);
+$yellow_2: accent-ramp($base0A, 2);
+$yellow_3: accent-ramp($base0A, 3);
+$yellow_4: accent-ramp($base0A, 4);
+$yellow_5: accent-ramp($base0A, 5);
+$orange_1: accent-ramp($base09, 1);
+$orange_2: accent-ramp($base09, 2);
+$orange_3: accent-ramp($base09, 3);
+$orange_4: accent-ramp($base09, 4);
+$orange_5: accent-ramp($base09, 5);
+$red_1:    accent-ramp($base08, 1);
+$red_2:    accent-ramp($base08, 2);
+$red_3:    accent-ramp($base08, 3);
+$red_4:    accent-ramp($base08, 4);
+$red_5:    accent-ramp($base08, 5);
+$purple_1: accent-ramp($base0E, 1);
+$purple_2: accent-ramp($base0E, 2);
+$purple_3: accent-ramp($base0E, 3);
+$purple_4: accent-ramp($base0E, 4);
+$purple_5: accent-ramp($base0E, 5);
+$brown_1:  accent-ramp($base0F, 1);
+$brown_2:  accent-ramp($base0F, 2);
+$brown_3:  accent-ramp($base0F, 3);
+$brown_4:  accent-ramp($base0F, 4);
+$brown_5:  accent-ramp($base0F, 5);
+$light_1:  $base07;
+$light_2:  $base06;
+$light_3:  $base05;
+$light_4:  $base04;
+$light_5:  $base03;
+$dark_1:   $base03;
+$dark_2:   $base02;
+$dark_3:   $base01;
+$dark_4:   $base00;
+$dark_5:   $base00;
 
 @if $gnome_version == 'new' {
   :root {

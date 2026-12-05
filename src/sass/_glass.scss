@@ -1,0 +1,195 @@
+//
+// SOLID GLASS — the material
+//
+// Colours come from the base16 Sanatana palette (colors-palette); the material
+// comes from Solid Glass (https://github.com/deeplethe/solid-glass).
+//
+// A pane is four things drawn at once:
+//   fill      a faint tint, or the ink itself
+//   rim       a line of light along the top edge   (inset 0 1px 0)
+//   hairline  a thin line all round               (0 0 0 1px)
+//   shade     a soft shadow below
+//
+// A pane never keeps a border: its hairline is the ring, because a border and a
+// ring together read as a double outline.
+//
+// GTK cannot blur what is behind a widget, so this is Solid Glass's own
+// reduced-transparency branch: translucent fills, rim and shade intact.
+//
+
+$sg-light: $variant == 'light';
+
+// ---- Page and panes ---------------------------------------------------------
+
+$sg-page:      if($sg-light, $base06, $base00);
+$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base07, 0.045));
+$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base02, 0.46));
+$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base01, 0.96));
+$sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base00, 0.50));
+
+// ---- The finish -------------------------------------------------------------
+
+$sg-rim:       if($sg-light, rgba(white, 0.90),   rgba($base07, 0.16));
+$sg-inner:     if($sg-light, rgba(white, 0.35),   rgba($base07, 0.04));
+$sg-edge:      if($sg-light, rgba($base03, 0.10), rgba($base07, 0.06));
+$sg-border:    if($sg-light, rgba($base03, 0.13), rgba($base07, 0.11));
+$sg-shade:     if($sg-light, rgba($base03, 0.28), rgba($base00, 0.60));
+$sg-contact:   if($sg-light, rgba($base03, 0.06), rgba($base00, 0.10));
+$sg-lift:      if($sg-light, rgba($base03, 0.14), rgba($base00, 0.22));
+
+$sg-popover-edge:  if($sg-light, rgba($base03, 0.22), $sg-edge);
+$sg-popover-under: if($sg-light, rgba($base03, 0.16), transparent);
+
+// ---- Small things made of clear glass ---------------------------------------
+
+$sg-control:      if($sg-light, rgba(white, 0.55),   rgba($base07, 0.07));
+$sg-control-rim:  if($sg-light, rgba(white, 0.80),   rgba($base07, 0.11));
+$sg-state:        if($sg-light, rgba($base03, 0.09), rgba($base07, 0.07));
+$sg-state-rim:    if($sg-light, rgba(white, 0.85),   rgba($base07, 0.11));
+$sg-state-edge:   if($sg-light, rgba($base03, 0.13), rgba($base07, 0.06));
+$sg-hover:        if($sg-light, rgba($base03, 0.10), rgba($base07, 0.08));
+$sg-hover-faint:  if($sg-light, rgba($base03, 0.055), rgba($base07, 0.04));
+
+// ---- The ink: what a primary action is painted in ---------------------------
+
+$sg-ink:        if($sg-light, $base00, $base07);
+$sg-ink-fg:     if($sg-light, $base07, $base00);
+$sg-ink-solid:  if($sg-light, 0.88, 0.86);
+$sg-ink-rim:    if($sg-light, rgba(white, 0.30),   rgba($base07, 1));
+$sg-ink-under:  if($sg-light, rgba(black, 0.45),   rgba($base00, 0.22));
+$sg-ink-inner:  if($sg-light, rgba(white, 0.07),   rgba($base00, 0.07));
+$sg-ink-edge:   if($sg-light, rgba($base00, 0.30), rgba($base07, 0.26));
+
+// ---- Fields, grooves, knobs -------------------------------------------------
+
+$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base07, 0.06));
+$sg-field-rim:   if($sg-light, white,               rgba($base07, 0.15));
+$sg-field-edge:  if($sg-light, rgba($base03, 0.14), rgba($base07, 0.08));
+$sg-well-shade:  if($sg-light, rgba($base03, 0.14), rgba($base00, 0.38));
+$sg-well-rim:    if($sg-light, rgba(white, 0.85),   rgba($base07, 0.09));
+$sg-focus:       if($sg-light, rgba($base00, 0.50), rgba($base07, 0.40));
+$sg-knob:        if($sg-light, white,               $base06);
+$sg-knob-shade:  if($sg-light, rgba($base03, 0.30), rgba($base00, 0.55));
+
+// ---- Recipes ----------------------------------------------------------------
+
+// A pane: the thinnest glass, for the panels a page is laid out in.
+@function sg-pane() {
+  @return inset 0 1px 0 $sg-rim,
+          inset 0 0 0 1px $sg-inner,
+          0 0 0 1px $sg-edge,
+          0 1px 2px $sg-contact,
+          0 12px 32px -14px $sg-shade;
+}
+
+// The thickest glass: menus, popovers, dialogs, tooltips.
+@function sg-popover() {
+  @return inset 0 1px 0 $sg-rim,
+          inset 0 -1px 0 $sg-popover-under,
+          0 0 0 1px $sg-popover-edge,
+          0 24px 60px -18px $sg-shade,
+          0 6px 16px -6px $sg-lift;
+}
+
+// A small thing of clear glass: a button, a chip, a key.
+@function sg-control() {
+  @return inset 0 1px 0 $sg-control-rim,
+          0 0 0 1px $sg-edge,
+          0 1px 2px $sg-contact;
+}
+
+// A pane of ink: the primary button. Lit on top, shaded along its foot.
+@function sg-primary() {
+  @return inset 0 1px 0 $sg-ink-rim,
+          inset 0 -1px 0 $sg-ink-under,
+          inset 0 0 0 1px $sg-ink-inner,
+          0 1px 2px $sg-contact,
+          0 8px 18px -9px $sg-shade;
+}
+
+// Pressed: it sits down on the page, so the shadow under it goes.
+@function sg-primary-pressed() {
+  @return inset 0 1px 0 $sg-ink-rim,
+          inset 0 -1px 0 $sg-ink-under,
+          inset 0 0 0 1px $sg-ink-inner,
+          0 1px 1px $sg-contact;
+}
+
+// Ink on a small control — a check, a radio, a switch. The rim and the foot,
+// but none of the long shade a button casts.
+@function sg-ink-small() {
+  @return inset 0 1px 0 $sg-ink-rim,
+          inset 0 -1px 0 $sg-ink-under,
+          0 1px 2px $sg-contact;
+}
+
+@function sg-ink-small-pressed() {
+  @return inset 0 1px 0 $sg-ink-rim,
+          inset 0 -1px 0 $sg-ink-under,
+          0 1px 1px $sg-contact;
+}
+
+// A field is a pane of clear glass to type on: its fill and the line of light.
+@function sg-field() {
+  @return inset 0 1px 0 $sg-field-rim;
+}
+
+// A groove: shaded under its upper lip, lit along its lower one.
+@function sg-well() {
+  @return inset 0 1px 1.5px $sg-well-shade,
+          inset 0 -1px 0 $sg-well-rim;
+}
+
+// A knob is the brightest pane there is.
+@function sg-knob() {
+  @return inset 0 1px 0 rgba(white, 0.90),
+          inset 0 -1px 0 rgba(black, 0.14),
+          0 1px 2px $sg-knob-shade;
+}
+
+// The one state: chosen, held open, under the pointer.
+@function sg-state() {
+  @return inset 0 1px 0 $sg-state-rim,
+          0 0 0 1px $sg-state-edge;
+}
+
+// Glass tinted a hue — a badge, a category tile, anything that carries a
+// colour without becoming a block of it.
+@function sg-tinted($c) {
+  @return inset 0 1px 0 rgba($c, 0.30),
+          inset 0 0 0 1px rgba($c, 0.16),
+          0 1px 2px $sg-contact;
+}
+
+// Glass tinted the colour of failure.
+@function sg-destructive($c) {
+  @return sg-tinted($c);
+}
+
+// The hairline alone, where a pane keeps a border of its own.
+@function sg-hairline($c: $sg-edge) {
+  @return 0 0 0 1px $c;
+}
+
+// ---- Actions ----------------------------------------------------------------
+// A suggested action is a pane of ink; a destructive one is glass tinted the
+// colour of failure. Both come through the same button mixin, so the colour
+// decides which.
+
+@function sg-action-fill($c, $hover: false) {
+  @if $c == $sg-ink {
+    @return if($hover, rgba($sg-ink, $sg-ink-solid - 0.10), rgba($sg-ink, $sg-ink-solid));
+  }
+  @return rgba($c, if($hover, 0.24, 0.16));
+}
+
+@function sg-action-fg($c) {
+  @return if($c == $sg-ink, $sg-ink-fg, $fg_color);
+}
+
+@function sg-action-shadow($c, $pressed: false) {
+  @if $c == $sg-ink {
+    @return if($pressed, sg-primary-pressed(), sg-primary());
+  }
+  @return if($pressed, inset 0 1px 0 rgba($c, 0.30), sg-destructive($c));
+}

@@ -2,6 +2,9 @@
 // Sanatana Linux Color Palette
 // Author: Thomas Leon Highbaugh
 //
+// Rebases on /etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml
+// (softened base0A/0B/0C/0D/0E). Keep in sync with that file.
+//
 
 // Base palette
 $base00: #0c0c0c; // Default Background
@@ -14,16 +17,16 @@ $base06: #d9d5df; // Light Accent Foreground
 $base07: #f7f1ff; // Bright Accent Foreground
 $base08: #fc618d; // Red
 $base09: #ff9e64; // Orange
-$base0A: #fce566; // Yellow
-$base0B: #7dca99; // Green
-$base0C: #59bbe5; // Cyan
-$base0D: #6b9ce8; // Blue
-$base0E: #948ae3; // Magenta
+$base0A: #e0b07a; // Sand, softened
+$base0B: #7ed6a8; // Mint, softened
+$base0C: #5ad4e6; // Banner footer cyan
+$base0D: #8fa6e0; // Periwinkle, softened
+$base0E: #c084e0; // Violet, softened
 $base0F: #555566; // Alt Grey Tone
 
 // Theme accent colors
-$theme_color_default: $base0F;
-$theme_color_blue:    $base0F;
+$theme_color_default: $base02;
+$theme_color_blue:    $base0D;
 $theme_color_purple:  $base0E;
 $theme_color_pink:    $base08;
 $theme_color_red:     $base08;

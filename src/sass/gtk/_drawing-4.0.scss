@@ -3,125 +3,124 @@
   @return linear-gradient(to bottom, $c, $c);
 }
 
-// Skeuomorphic button gradient helpers
-$skeu_start: darken(#8b888f, 10%);
-$skeu_mid:   darken(#98959c, 10%);
-$skeu_end:   darken(#555566, 10%);
-
-@function skeu-gradient() {
-  @return repeating-linear-gradient(23deg, $skeu_start, $skeu_mid, $skeu_end);
-}
-
-@function skeu-gradient-hover() {
-  @return repeating-linear-gradient(23deg, $skeu_end, $skeu_mid, $skeu_start);
-}
-
-@function skeu-gradient-active() {
-  @return repeating-linear-gradient(23deg, lighten(#8b888f, 15%), lighten(#98959c, 15%), lighten(#555566, 15%));
-}
-
-@function skeu-gradient-backdrop() {
-  @return repeating-linear-gradient(23deg, darken($skeu_start, 15%), darken($skeu_mid, 15%), darken($skeu_end, 15%));
-}
+// Solid Glass recipes live in ../glass.scss
 
 // Entries
+// A field is a pane of clear glass to type on: its fill, the line of light
+// inside its top edge, and the hairline as its border. Focus is a brighter
+// border colour — a ring on a field is too much light.
 @mixin entry($t) {
   @if $t==normal {
     color: $text_color;
-    background-color: $entry_bg;
-    box-shadow: inset 0 0 0 2px transparent;
+    background-color: $sg-field;
+    border: 1px solid $sg-field-edge;
+    box-shadow: sg-field();
   }
   @if $t==hover {
     color: $text_color;
-    background-color: $entry_bg;
-    box-shadow: inset 0 0 0 1px gtkalpha($borders_color, 0.05), inset 0 0 0 2px transparent;
-    transition-duration: $shorter_duration * 2;
+    background-color: $sg-field;
+    border-color: $sg-edge;
+    box-shadow: sg-field();
+    transition-duration: $longer_duration;
   }
   @if $t==focus {
     color: $text_color;
-    background-color: $entry_bg;
-    box-shadow: inset 0 0 0 2px $entry_highlight;
-    transition-duration: $longer_duration * 2;
+    background-color: $sg-field;
+    border-color: $sg-focus;
+    box-shadow: sg-field();
+    transition-duration: $longer_duration;
   }
   @if $t==insensitive {
     color: $disabled_fg_color;
     background-color: $entry_disabled_bg;
+    border-color: $sg-field-edge;
+    box-shadow: none;
   }
   @if $t==header-normal {
     color: $header_fg;
+    border: none;
     border-radius: $circular_radius;
     background-color: transparent;
-    background-image: $header_button_image;
-    box-shadow: 0 3px 8px rgba(black, 0.15), inset 1px 1px 1px -1px $button_highlight, inset -1px -1px 1px -1px $button_highlight, inset 0 0 0 2px transparent;
-    border: none;
+    box-shadow: none;
     image, image:hover { color: inherit; }
   }
   @if $t==header-hover {
     color: $header_fg;
-    background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(white, 0.05), rgba(white, 0.03));
-    box-shadow: 0 5px 12px rgba(black, 0.2), inset 1px 1px 1px -1px $button_highlight, inset -1px -1px 1px -1px $button_highlight, inset 0 0 0 2px transparent;
-    transition-duration: $shorter_duration * 2;
+    background-color: $sg-hover;
+    border: none;
+    box-shadow: none;
+    transition-duration: $longer_duration;
   }
   @if $t==header-focus {
     color: $header_fg;
-    background-image: none;
-    background-color: $entry_bg;
-    box-shadow: 0 5px 12px rgba(black, 0.2), inset 0 0 0 2px $entry_highlight;
+    background-color: $sg-state;
+    border: none;
+    box-shadow: sg-state();
   }
   @if $t==header-insensitive {
     color: gtkalpha($header_fg, 0.35);
-    background-color: gtkalpha($entry_bg, 0.02);
-    background-image: none;
+    background-color: transparent;
+    border: none;
     box-shadow: none;
   }
   @else if $t==osd {
     color: $osd_fg_color;
     border-color: $osd_entry_border;
     background-color: $osd_entry_bg;
+    box-shadow: sg-field();
     image, image:hover { color: inherit; }
   }
   @else if $t==osd-focus {
-    color: $selected_fg_color;
-    background-color: $selected_bg_color;
-    border-color: gtkmix(black, $selected_bg_color, 6%);
+    color: $sg-ink-fg;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    border-color: transparent;
+    box-shadow: sg-primary();
   }
   @else if $t==osd-insensitive {
     color: $osd_disabled_fg_color;
-    background-color: gtkalpha($osd_entry_bg, 0.8);
+    background-color: rgba($osd_entry_bg, 0.5);
+    box-shadow: none;
   }
 }
 
-// Buttons — Skeuomorphic gradient style
+// A button is clear glass: a faint fill, a line of light inside its top edge,
+// a hairline round it. The one that asks to be pressed is a pane of ink.
 @mixin button($t, $actionb_bg: red, $actionb_fg: green) {
   @if $t==normal {
-    color: $base07;
-    background-image: skeu-gradient();
-    border: 1px solid black;
-    box-shadow: none;
+    color: $fg_color;
+    background-color: $sg-control;
+    border: 1px solid transparent;
+    border-radius: $control_radius;
+    box-shadow: sg-control();
   }
   @else if $t==hover {
-    color: $base07;
-    background-image: skeu-gradient-hover();
-    border: 1px solid white;
+    color: $fg_color;
+    background-color: $sg-hover;
+    border-color: transparent;
+    box-shadow: sg-control();
+    transition-duration: $longer_duration;
   }
   @else if $t==active {
-    color: $base07;
-    background-image: skeu-gradient-active();
+    color: $fg_color;
+    background-color: $sg-hover;
+    box-shadow: inset 0 1px 0 $sg-control-rim;
   }
   @else if $t==checked {
-    color: $selected_fg_color;
-    background-color: $selected_bg_color;
+    color: $sg-ink-fg;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    border-color: transparent;
+    box-shadow: sg-primary();
   }
   @else if $t==insensitive {
     color: $disabled_fg_color;
-    background-image: _solid($skeu_end);
-    border: 1px solid black;
+    background-color: $button_disabled_bg;
+    border-color: transparent;
     box-shadow: none;
   }
   @else if $t==insensitive-checked {
-    color: gtkalpha($selected_fg_color, 0.35);
-    background-color: gtkalpha($selected_bg_color, 0.25);
+    color: rgba($sg-ink-fg, 0.35);
+    background-color: rgba($sg-ink, 0.25);
+    box-shadow: none;
   }
   @if $t==flat-normal {
     color: $alt_fg_color;
@@ -131,110 +130,108 @@ $skeu_end:   darken(#555566, 10%);
   }
   @else if $t==flat-hover {
     color: $fg_color;
-    background-color: $button_hover_bg;
+    background-color: $sg-hover;
+    box-shadow: none;
   }
   @else if $t==flat-active {
     color: $fg_color;
-    background-color: $button_active_bg;
+    background-color: $sg-hover;
+    box-shadow: none;
   }
   @else if $t==flat-checked {
     color: $fg_color;
-    background-color: $button_checked_bg;
+    background-color: $sg-state;
+    box-shadow: sg-state();
   }
   @else if $t==flat-insensitive {
     color: $disabled_fg_color;
     background-color: transparent;
+    box-shadow: none;
   }
   @else if $t==flat-insensitive-checked {
     color: $disabled_fg_color;
-    background-color: $button_hover_bg;
+    background-color: $sg-state;
+    box-shadow: none;
   }
   @if $t==header-normal {
     color: $header_fg;
     background-color: transparent;
-    background-image: $header_button_image;
-    box-shadow: $button_shadow;
     border: none;
+    box-shadow: none;
   }
   @else if $t==header-hover {
     color: $header_fg;
-    background-color: transparent;
-    background-image: linear-gradient(to bottom, rgba(white, 0.05), rgba(white, 0.03));
-    box-shadow: $button_hover_shadow;
+    background-color: $sg-hover;
+    box-shadow: none;
   }
   @else if $t==header-active {
     color: $header_fg;
-    background-color: gtkalpha($header_fg, 0.25);
-    background-image: none;
+    background-color: $sg-hover;
     box-shadow: none;
   }
   @else if $t==header-checked {
     color: $header_fg;
-    background-color: gtkalpha($header_fg, 0.12);
-    background-image: none;
-    box-shadow: none;
+    background-color: $sg-state;
+    box-shadow: sg-state();
   }
   @else if $t==header-insensitive {
     color: gtkalpha($header_fg, 0.35);
-    background-image: none;
     background-color: transparent;
     box-shadow: none;
   }
   @else if $t==header-insensitive-checked {
     color: gtkalpha($header_fg, 0.35);
-    background-image: none;
     background-color: transparent;
     box-shadow: none;
   }
   @if $t==header-backdrop {
     color: gtkalpha($header_fg, 0.35);
-    background-image: none;
     background-color: transparent;
     box-shadow: none;
   }
   @else if $t==header-backdrop-checked {
     color: gtkalpha($header_fg, 0.35);
-    background-image: none;
     background-color: transparent;
     box-shadow: none;
   }
   @else if $t==osd {
     color: $osd_fg_color;
     border: none;
-    background-color: $osd_button_bg;
-    box-shadow: none;
+    background-color: $sg-control;
+    box-shadow: sg-control();
   }
   @else if $t==osd-hover {
     color: $osd_fg_color;
     border: none;
-    background-color: lighten($osd_button_bg, 12%);
-    box-shadow: none;
+    background-color: $sg-hover;
+    box-shadow: sg-control();
   }
   @else if $t==osd-active {
     color: $osd_fg_color;
     border: none;
-    background-color: $osd_button_bg;
+    background-color: $sg-hover;
     box-shadow: none;
   }
   @else if $t==osd-insensitive {
     color: $osd_disabled_fg_color;
     border: none;
-    background-color: $osd_disabled_bg_color;
+    background-color: $button_disabled_bg;
     box-shadow: none;
   }
   @else if $t==suggested-destructive {
-    color: $selected_fg_color;
-    background-color: $actionb_bg;
-    box-shadow: none;
-    border: none;
+    color: sg-action-fg($actionb_bg);
+    background-color: sg-action-fill($actionb_bg);
+    border-color: transparent;
+    box-shadow: sg-action-shadow($actionb_bg);
   }
   @else if $t==suggested-destructive-hover {
-    color: $selected_fg_color;
-    background-color: lighten($actionb_bg, 5%);
+    color: sg-action-fg($actionb_bg);
+    background-color: sg-action-fill($actionb_bg, true);
   }
   @else if $t==suggested-destructive-active {
-    color: $selected_fg_color;
-    background-color: darken($actionb_bg, 10%);
+    color: sg-action-fg($actionb_bg);
+    background-color: sg-action-fill($actionb_bg, true);
+    box-shadow: sg-action-shadow($actionb_bg, true);
   }
 }
 

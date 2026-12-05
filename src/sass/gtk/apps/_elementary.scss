@@ -41,8 +41,8 @@
     button {
       @include button(undecorated);
       &:hover { @include button(flat-hover); }
-      &:active { @include button(flat-active); label { color: white; } }
-      &:checked { @include button(flat-checked); label { color: white; } }
+      &:active { @include button(flat-active); label { color: $fg_color; } }
+      &:checked { @include button(flat-checked); label { color: $fg_color; } }
       &:disabled { @include button(flat-insensitive); }
       &, &:hover, &:active, &:checked, &:disabled { border-color: transparent; }
     }

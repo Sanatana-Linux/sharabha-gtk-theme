@@ -1034,13 +1034,13 @@ $raven_shadow: 0 0 3px 0 rgba(black, 0.2), 0 0 8px 0 rgba(black, 0.15), 0 0 16px
 
       // MPRIS Applet
       > box.vertical > box.vertical:last-child .raven-mpris {
-        background-color: rgba(black, 0.35);
-        color: white;
+        background-color: rgba($base00, 0.35);
+        color: $base07;
 
         image {  //reset image color
-          color: rgba(white, 0.85);
+          color: rgba($base07, 0.85);
 
-          &:disabled { color: rgba(white, 0.35); }
+          &:disabled { color: rgba($base07, 0.35); }
         }
       }
     }
@@ -1152,7 +1152,7 @@ $raven_shadow: 0 0 3px 0 rgba(black, 0.2), 0 0 8px 0 rgba(black, 0.15), 0 0 16px
           padding: 2px;
           image { padding: 0; }
           &:active, &:checked {
-            image { color: white; }
+            image { color: $sg-ink-fg; }
           }
         }
 

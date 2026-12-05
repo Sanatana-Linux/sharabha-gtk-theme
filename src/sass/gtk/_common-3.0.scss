@@ -28,13 +28,15 @@ $cakeisalie: "This stylesheet is generated, DO NOT EDIT";
   -gtk-secondary-caret-color: $selected_bg_color;
 }
 
-$side_style_shadow: linear-gradient(to left, rgba(black, if($variant == 'light', 0.02, 0.06)), transparent 6px);
+// Solid Glass: a sidebar is a pane standing on its edge, lit along the side
+// that faces the page — not a gradient.
+$side_style_shadow: none;
 $sidebar_bg_color: if($blur =='true', rgba($dark_sidebar_bg, $side_blur_opacity), $dark_sidebar_bg);
 
 %side_style_left {
-  background-image: $side_style_shadow;
+  background-image: none;
   background-color: $sidebar_bg_color;
-  box-shadow: none;
+  box-shadow: inset -1px 0 0 $sg-edge;
   border: none;
 }
 
@@ -654,7 +656,8 @@ entry {
 // Buttons
 //
 // stuff for .needs-attention
-$_dot_color: $selected_bg_color;
+// The attention dot is an accent marker, not a fill.
+$_dot_color: $primary_color;
 
 @keyframes needs_attention {
   from {
@@ -2650,43 +2653,47 @@ scrollbar {
 switch {
   transition: $longer_transition;
   border-radius: $circular_radius;
-  background-color: gtkalpha($fg_color, 0.06);
+  background-color: $sg-field;
   background-clip: padding-box;
   color: transparent;
   min-width: 42px;
   min-height: 18px;
   padding: 0;
   font-size: 0;
-  box-shadow: none;
+  box-shadow: sg-well();
 
   > image { color: transparent; }
 
   &:disabled {
-    background-color: gtkalpha($fg_color, 0.03);
+    background-color: $sg-field;
     box-shadow: none;
   }
 
-  &:hover { background-color: gtkalpha($fg_color, 0.1); }
+  &:hover { background-color: $sg-hover; }
 
   &:checked {
-    background-color: $selected_bg_color;
-    box-shadow: none;
+    // On is ink, and the knob goes dark so it reads against it.
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-ink-small();
     transition: background-color 0.1s, box-shadow 0;
 
     &:hover {
-      background-color: gtkmix(white, $selected_bg_color, 20%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
     }
 
     &:active {
-      background-color: gtkmix(black, $selected_bg_color, 15%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      box-shadow: sg-ink-small-pressed();
     }
 
     &:disabled {
-      background-color: gtkalpha($selected_bg_color, 0.35);
+      background-color: rgba($sg-ink, 0.25);
+      box-shadow: none;
     }
 
     &:backdrop {
-      background-color: gtkalpha($fg_color, 0.2); 
+      background-color: rgba($sg-ink, 0.20);
+      box-shadow: none;
     }
   }
 
@@ -2698,17 +2705,17 @@ switch {
     padding: 0;
     border-radius: $circular_radius;
     -gtk-outline-radius: $circular_radius;
-    background-color: white;
-    box-shadow: 0 1px 2px rgba(black, 0.15);
+    background-color: $sg-knob;
+    box-shadow: sg-knob();
   }
 
   &:checked slider {
     margin: 2px 2px 2px -6px;
-    background-color: white;
+    background-color: $sg-ink-fg;
   }
 
   &:disabled slider {
-    background-color: gtkmix($fg_color, white, 6%);
+    background-color: rgba($sg-knob, 0.45);
     box-shadow: none;
   }
 }
@@ -2770,20 +2777,24 @@ radio {
   }
 
   &:checked, &:indeterminate {
-    color: $selected_fg_color;
-    background-color: $selected_bg_color;
+    // On is ink: a light pane with a dark mark.
+    color: $sg-ink-fg;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-ink-small();
 
     &:hover {
-      background-color: gtkmix($selected_fg_color, $selected_bg_color, 25%);
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
     }
 
     &:active {
-      background-color: $selected_bg_color;
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      box-shadow: sg-ink-small-pressed();
     }
 
     &:disabled {
       color: $alt_disabled_fg_color;
       background-color: $button_disabled_bg;
+      box-shadow: none;
     }
   }
 }
@@ -2885,7 +2896,7 @@ scale {
     &:active {
       background-color: transparent;
       border-color: $button_border;
-      box-shadow: $shadow_3, inset 1px 2px 1px -1px $selected_bg_color, inset -1px -1px 1px -1px white;
+      box-shadow: sg-well();
     }
 
     &:disabled {
@@ -3775,8 +3786,9 @@ placessidebar {
       > image { opacity: 0.85; }
 
       &:active, &:checked {
-        background-color: if($variant=='light', rgba(black, 0.45), rgba(white, 0.35));
-        border-color: if($variant=='light', rgba(black, 0.2), $dark_borders_color);
+        background-color: $sg-state;
+        border-color: $sg-state-edge;
+        box-shadow: sg-state();
       }
 
       &:not(:hover):not(:active) > image { opacity: 0.65 };
@@ -3790,7 +3802,7 @@ placessidebar {
     }
 
     &.sidebar-new-bookmark-row {
-      color: $selected_bg_color;
+      color: $primary_color;
 
       &:drop(active):not(:disabled) {
         &, label, .sidebar-icon { color: $selected_fg_color; }

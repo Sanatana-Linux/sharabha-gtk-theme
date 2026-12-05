@@ -1,9 +1,9 @@
 //WM
-$wm_borders_focused: if($variant == 'light', darken($header_bg, 15%), darken($header_bg, 20%));
-$wm_borders_unfocused: if($variant == 'light', darken($header_bg, 10%), darken($header_bg, 15%));
+$wm_borders_focused: $sg-edge;
+$wm_borders_unfocused: $sg-edge;
 
-@define-color wm_title alpha(#{"" + $header_fg}, 0.8);
-@define-color wm_unfocused_title alpha(#{"" + $header_fg}, 0.5);
+@define-color wm_title #{"" + rgba($header_fg, 0.8)};
+@define-color wm_unfocused_title #{"" + rgba($header_fg, 0.5)};
 
 @define-color wm_bg #{"" + $header_bg};
 @define-color wm_bg_unfocused #{"" + $header_bg_backdrop};
@@ -11,8 +11,8 @@ $wm_borders_unfocused: if($variant == 'light', darken($header_bg, 10%), darken($
 @define-color wm_border_focused #{"" + $wm_borders_focused};
 @define-color wm_border_unfocused #{"" + $wm_borders_unfocused};
 
-@define-color wm_highlight alpha(#{white}, 0.12);
-@define-color wm_shadow alpha(#{black}, 0.75);
+@define-color wm_highlight #{"" + $sg-rim};
+@define-color wm_shadow #{"" + $sg-shade};
 
 //WM Buttons
 

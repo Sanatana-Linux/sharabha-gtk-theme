@@ -7,11 +7,9 @@ avatar {
   border-radius: $circular_radius;
   font-weight: bold;
 
-  // The list of colors to generate avatars.
-  // Each avatar color is represented by a font color, a gradient start color and a gradient stop color.
-  // There are 8 different colors for avtars in the list if you change the number of them you
-  // need to update the NUMBER_OF_COLORS in src/adw-avatar.c.
-  // The 2D list has this form: ((font-color, gradient-top-color, gradient-bottom-color)).
+  // The list of colors to generate avatars. libadwaita ships fourteen; the
+  // second colour of each triple is used as a flat fill — Solid Glass has no
+  // decorative gradients.
   $avatarcolorlist: (
    (#cfe1f5, #83b6ec, #337fdc), // blue
    (#caeaf2, #7ad9f1, #0f9ac8), // cyan
@@ -32,12 +30,12 @@ avatar {
   @for $i from 1 through length($avatarcolorlist) {
     &.color#{$i} {
       $avatarcolor: nth($avatarcolorlist, $i);
-      background-image: linear-gradient(nth($avatarcolor, 2), nth($avatarcolor, 3));
+      background-color: nth($avatarcolor, 2);
       color: nth($avatarcolor, 1);
     }
   }
 
-  &.contrasted { color: white; }
+  &.contrasted { color: $base07; }
 
   &.image { background: none; }
 }
@@ -326,7 +324,7 @@ indicatorbin {
       font-size: 0.6rem;
       font-weight: normal;
       padding: 1px 4px;
-      color: white;
+      color: $light_fg_color;
     }
   }
 
@@ -358,7 +356,7 @@ indicatorbin {
       font-weight: bold;
       padding-left: 4px;
       padding-right: 4px;
-      color: white;
+      color: $light_fg_color;
     }
 
     &.needs-attention > indicator {
@@ -1142,7 +1140,7 @@ panelthemeselector { // Gnome builder
 
       &:checked {
         -gtk-icon-source: -gtk-icontheme("object-select-symbolic");
-        color: white;
+        color: $base00;
         background-color: $primary_color;
 
         &, &:hover, &:active {
@@ -1163,7 +1161,7 @@ themeswitcher { // Gnome console
     padding: 0;
     margin: 0;
     border-radius: $circular_radius;
-    color: white;
+    color: $base00;
     background-color: $primary_color;
 
     &, &:hover, &:active {

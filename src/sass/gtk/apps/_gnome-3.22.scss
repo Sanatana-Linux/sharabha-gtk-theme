@@ -463,7 +463,7 @@ $nautilus_sidebar_image: image($dark_sidebar_bg);
         &:active,
         &:checked {
           background-color: $selection_mode_bg;
-          color: white;
+          color: $light_fg_color;
         }
         &:disabled {
           background-color: gtkalpha($selection_mode_bg, 0.05);

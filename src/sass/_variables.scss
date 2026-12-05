@@ -1,5 +1,7 @@
 @import 'theme-options-temp';
 @import 'gtk-base-temp';
+@import 'colors-palette';
+@import 'glass';
 
 // Function to convert px values to em
 @function to_em($input, $base: 16px) {
@@ -49,16 +51,17 @@ $base_padding: if($laptop == 'false', 6px, 4px);
 $base_margin: if($laptop == 'false', 4px, 3px);
 $base_spacing: if($laptop == 'false', 6px, 4px);
 
-// radiuses
+// radiuses — Solid Glass: 14px for a pane, 11px for a control, 25px for a window
 $circular_radius: 9999px;
-$bt_radius: if($laptop == 'false', 6px, 6px);
-$bd_radius: if($laptop == 'false', 10px, 8px);
-$wm_radius: if($laptop == 'false', 26px, 24px);
-$mn_radius: if($laptop == 'false', 14px, 12px);
-$po_radius: if($laptop == 'false', 16px, 14px);
-$dash_radius: if($laptop == 'false', 24px, 18px);
-$base_border_radius: if($laptop == 'false', 8px, 8px);
-$modal_radius: $base_border_radius * 2;
+$bt_radius: 11px;
+$bd_radius: 8px;
+$wm_radius: 25px;
+$mn_radius: 20px;
+$po_radius: 14px;
+$dash_radius: 18px;
+$base_border_radius: 8px;
+$control_radius: 11px;
+$modal_radius: 20px;
 $maximized_radius: 0;
 
 @if $max_window_style == 'round' {
@@ -80,6 +83,7 @@ $large_scalable_icon_size: $scalable_icon_size * 2;
 $shorter_duration: 100ms;
 $longer_duration: 150ms;
 $ripple_duration: 250ms;
+$sg_float_duration: 220ms;
 
 // timing functions
 $standard_curve: cubic-bezier(0.4, 0.0, 0.2, 1);
@@ -95,13 +99,13 @@ $shadow_transition: box-shadow $longer_duration $deceleration_curve;
 $button_transition: all $shorter_duration $ease-out-quad;
 $backdrop_transition: $longer_duration ease-out;
 
-// Shadow
-$shadow_0: 0 1px 2px 0 rgba(black, 0.05), 0 3px 12px 0 rgba(black, 0.1);
-$shadow_1: 0 1px 1px 0 rgba(black, 0.12), 0 1px 2px 0 rgba(black, 0.06);
-$shadow_2: 0 1px 2px 0 rgba(black, 0.05), 0 3px 8px 0 rgba(black, 0.03);
-$shadow_3: 0 1px 1px 0 rgba(black, 0.03), 0 1px 2px 0 rgba(black, 0.01);
-$shadow_4: 0 2px 3px 0 rgba(black, 0.2), 0 3px 5px 0 rgba(black, 0.15);
-$shadow_5: 0 1px 2px 0 rgba(black, 0.15), 0 2px 3px 0 rgba(black, 0.1);
-$shadow_6: 0 0 8px rgba(black, 0.2), 0 0 4px rgba(black, 0.3);
+// Shadow — Solid Glass recipes (see _glass.scss)
+$shadow_0: sg-pane();
+$shadow_1: 0 1px 2px $sg-contact, 0 3px 12px -6px $sg-shade;
+$shadow_2: sg-control();
+$shadow_3: 0 1px 2px $sg-contact;
+$shadow_4: sg-popover();
+$shadow_5: sg-control();
+$shadow_6: 0 0 8px rgba($base00, 0.2), 0 0 4px rgba($base00, 0.3);
 
 $panel_asset_shadow: if($monterey == 'true' or $trans == 'false', none, 0 1px 3px 3px rgba(black, 0.15));

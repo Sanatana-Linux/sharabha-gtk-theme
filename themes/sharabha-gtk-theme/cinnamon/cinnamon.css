@@ -21,7 +21,7 @@
 }
 
 stage {
-  color: #bab6c0;
+  color: #d9d5df;
 }
 
 .label-shadow {
@@ -32,83 +32,83 @@ stage {
   min-height: 20px;
   padding: 5px 32px;
   transition-duration: 100ms;
-  border-radius: 6px;
+  border-radius: 11px;
   text-shadow: none;
-  color: #bab6c0;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background-color: rgba(255, 255, 255, 0.06);
-  box-shadow: inset 0 1px rgba(255, 255, 255, 0.1);
+  color: #d9d5df;
+  border: 1px solid transparent;
+  background-color: rgba(247, 241, 255, 0.07);
+  box-shadow: inset 0 1px rgba(247, 241, 255, 0.11);
 }
 
 .sound-button:focus {
   text-shadow: none;
-  color: #bab6c0;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid #555566;
+  color: #d9d5df;
+  background-color: rgba(247, 241, 255, 0.07);
+  border: 1px solid #2c2c2c;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .sound-button:hover {
   text-shadow: none;
-  color: #d4d1d8;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background-color: rgba(255, 255, 255, 0.06);
+  color: #f3f2f5;
+  border: 1px solid transparent;
+  background-color: rgba(255, 255, 255, 0.07);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .sound-button:hover:focus {
   text-shadow: none;
-  color: #d4d1d8;
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid #555566;
+  color: #f3f2f5;
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid #2c2c2c;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .sound-button:active {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: #555566;
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  border-radius: 6px;
+  background-color: #2c2c2c;
+  border: 1px solid transparent;
+  border-radius: 11px;
 }
 
 .sound-button:insensitive {
   text-shadow: none;
-  color: rgba(186, 182, 192, 0.35);
-  border: 1px solid rgba(0, 0, 0, 0.15);
-  background-color: rgba(255, 255, 255, 0.55);
-  border-radius: 6px;
+  color: rgba(217, 213, 223, 0.35);
+  border: 1px solid rgba(12, 12, 12, 0.35);
+  background-color: rgba(247, 241, 255, 0.55);
+  border-radius: 11px;
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device, .polkit-dialog-user-combo, .notification-button, .notification-icon-button, .menu #notification .notification-button, .menu #notification .notification-icon-button, .popup-menu #notification .notification-button, .popup-menu #notification .notification-icon-button, #notification .notification-button, #notification .notification-icon-button {
-  border-radius: 6px;
+  border-radius: 11px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #d9d5df;
   background-color: transparent;
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device:hover, .polkit-dialog-user-combo:hover, .notification-button:hover, .notification-icon-button:hover, #notification .notification-button:hover, #notification .notification-icon-button:hover {
   text-shadow: none;
-  color: #bab6c0;
-  background-color: rgba(186, 182, 192, 0.1);
-  border-radius: 6px;
+  color: #d9d5df;
+  background-color: rgba(217, 213, 223, 0.1);
+  border-radius: 11px;
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device:active, .polkit-dialog-user-combo:active, .notification-button:active, .notification-icon-button:active, #notification .notification-button:active, #notification .notification-icon-button:active {
   text-shadow: none;
-  color: #bab6c0;
-  background-color: rgba(186, 182, 192, 0.2);
-  border-radius: 6px;
+  color: #d9d5df;
+  background-color: rgba(217, 213, 223, 0.2);
+  border-radius: 11px;
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device:insensitive, .polkit-dialog-user-combo:insensitive, .notification-button:insensitive, .notification-icon-button:insensitive, #notification .notification-button:insensitive, #notification .notification-icon-button:insensitive {
   text-shadow: none;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   background-color: transparent;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .dialog-button,
@@ -116,59 +116,59 @@ stage {
   min-height: 20px;
   padding: 5px 32px;
   transition-duration: 100ms;
-  border-radius: 6px;
+  border-radius: 11px;
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(84, 84, 84, 0.96);
+  background-color: rgba(247, 241, 255, 0.07);
 }
 
 .dialog-button:hover,
 .modal-dialog-button:hover {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(96, 96, 97, 0.1);
+  background-color: rgba(247, 241, 255, 0.1);
 }
 
 .dialog-button:focus,
 .modal-dialog-button:focus {
-  color: #555566;
+  color: #2c2c2c;
 }
 
 .dialog-button:active,
 .modal-dialog-button:active {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .dialog-button:insensitive,
 .modal-dialog-button:insensitive {
   text-shadow: none;
-  color: rgba(28, 28, 28, 0.35);
-  background-color: rgba(84, 84, 84, 0.85);
+  color: rgba(247, 241, 255, 0.35);
+  background-color: rgba(247, 241, 255, 0.85);
 }
 
 #menu-search-entry, .prompt-dialog-password-entry, .notification StEntry, .menu #notification StEntry, .popup-menu #notification StEntry, #notification StEntry {
   padding: 6px;
   caret-size: 1px;
-  selection-background-color: #555566;
+  selection-background-color: #2c2c2c;
   selected-color: #f7f1ff;
   transition-duration: 300ms;
-  border-radius: 6px;
+  border-radius: 11px;
   color: #f7f1ff;
   border: 2px solid transparent;
-  background-color: rgba(255, 255, 255, 0.06);
+  background-color: rgba(247, 241, 255, 0.06);
 }
 
 #menu-search-entry:focus, .prompt-dialog-password-entry:focus, .notification StEntry:focus, .menu #notification StEntry:focus, .popup-menu #notification StEntry:focus, #notification StEntry:focus, #menu-search-entry:hover, .prompt-dialog-password-entry:hover, .notification StEntry:hover, .menu #notification StEntry:hover, .popup-menu #notification StEntry:hover, #notification StEntry:hover {
   color: #f7f1ff;
-  border: 2px solid alpha(#66667b,0.5);
-  background-color: rgba(255, 255, 255, 0.06);
+  border: 2px solid rgba(247, 241, 255, 0.4);
+  background-color: rgba(247, 241, 255, 0.06);
 }
 
 #menu-search-entry:insensitive, .prompt-dialog-password-entry:insensitive, .notification StEntry:insensitive, .menu #notification StEntry:insensitive, .popup-menu #notification StEntry:insensitive, #notification StEntry:insensitive {
-  color: rgba(186, 182, 192, 0.35);
-  background-color: rgba(255, 255, 255, 0.45);
+  color: rgba(217, 213, 223, 0.35);
+  background-color: rgba(247, 241, 255, 0.45);
 }
 
 #menu-search-entry StIcon.capslock-warning, .prompt-dialog-password-entry StIcon.capslock-warning, .notification StEntry StIcon.capslock-warning, .menu #notification StEntry StIcon.capslock-warning, .popup-menu #notification StEntry StIcon.capslock-warning, #notification StEntry StIcon.capslock-warning {
@@ -195,23 +195,23 @@ StScrollView StScrollBar {
 }
 
 StScrollBar StBin#trough {
-  background-color: rgba(44, 44, 44, 0.1);
+  background-color: rgba(28, 28, 28, 0.1);
   border-radius: 100px;
 }
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 100px;
-  background-color: #5b5a5e;
+  background-color: #5e5c60;
   border: 0px solid;
   margin: 0px;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #4b4a4d;
+  background-color: #4a484b;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .separator {
@@ -225,9 +225,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .popup-slider-menu-item,
 .slider {
   -slider-height: 0.3em;
-  -slider-background-color: rgba(255, 255, 255, 0.12);
+  -slider-background-color: transparent;
   -slider-border-color: transparent;
-  -slider-active-background-color: #555566;
+  -slider-active-background-color: #2c2c2c;
   -slider-active-border-color: transparent;
   -slider-border-width: 0;
   -slider-handle-radius: 0.6em;
@@ -318,16 +318,16 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .cinnamon-link {
-  color: #6b9ce8;
+  color: #8fa6e0;
   text-decoration: underline;
 }
 
 .cinnamon-link:hover {
-  color: #97baef;
+  color: #b7c6eb;
 }
 
 #Tooltip {
-  border-radius: 6px;
+  border-radius: 11px;
   padding: 5px 12px;
   background-color: rgba(28, 28, 28, 0.96);
   color: #f7f1ff;
@@ -342,7 +342,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-width: 15em;
   margin: 0;
   padding: 0 6px 3px;
-  color: #bab6c0;
+  color: #d9d5df;
   border-image: url("assets/menu.svg") 20 20 23 20;
 }
 
@@ -354,7 +354,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .menu .popup-sub-menu,
 .popup-menu .popup-sub-menu,
 .popup-combo-menu .popup-sub-menu {
-  border-radius: 6px;
+  border-radius: 11px;
   background-gradient-direction: none;
   box-shadow: none;
   background-color: rgba(255, 255, 255, 0.15);
@@ -388,7 +388,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .popup-combo-menu .popup-menu-item {
   padding: .4em 1.75em;
   spacing: 1em;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .menu .popup-menu-item:active, .menu .popup-menu-item:checked,
@@ -397,26 +397,26 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .popup-combo-menu .popup-menu-item:active,
 .popup-combo-menu .popup-menu-item:checked {
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .menu .popup-menu-item:insensitive,
 .popup-menu .popup-menu-item:insensitive,
 .popup-combo-menu .popup-menu-item:insensitive {
-  color: rgba(186, 182, 192, 0.5);
+  color: rgba(217, 213, 223, 0.5);
   background: none;
 }
 
 .menu .popup-inactive-menu-item,
 .popup-menu .popup-inactive-menu-item,
 .popup-combo-menu .popup-inactive-menu-item {
-  color: #bab6c0;
+  color: #d9d5df;
 }
 
 .menu .popup-inactive-menu-item:insensitive,
 .popup-menu .popup-inactive-menu-item:insensitive,
 .popup-combo-menu .popup-inactive-menu-item:insensitive {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
 }
 
 .menu .popup-menu-item:active .popup-inactive-menu-item,
@@ -431,7 +431,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .popup-menu-boxpointer {
-  -arrow-border-radius: 6px;
+  -arrow-border-radius: 11px;
   -arrow-background-color: rgba(0, 0, 0, 0);
   -arrow-border-width: 0;
   -arrow-border-color: rgba(0, 0, 0, 0);
@@ -455,7 +455,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   height: 1px;
   margin: 0;
   padding: 0;
-  border-color: rgba(255, 255, 255, 0.12);
+  border-color: rgba(247, 241, 255, 0.11);
   border-bottom-width: 1px;
   border-bottom-style: solid;
   background-color: transparent;
@@ -557,10 +557,10 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .panel-top, .panel-bottom, .panel-left, .panel-right {
-  color: white;
+  color: #f7f1ff;
   font-size: 1em;
   padding: 0px;
-  background-color: rgba(0, 0, 0, 0.15);
+  background-color: rgba(247, 241, 255, 0.045);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 0, 0, 0.24);
 }
 
@@ -569,8 +569,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .panel-bottom .panel-status-button:hover, .panel-left .panel-button:hover,
 .panel-left .panel-status-button:hover, .panel-right .panel-button:hover,
 .panel-right .panel-status-button:hover {
-  color: #bab6c0;
-  background-color: rgba(186, 182, 192, 0.1);
+  color: #d9d5df;
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .panel-top .panel-button:active,
@@ -579,7 +579,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .panel-left .panel-status-button:active, .panel-right .panel-button:active,
 .panel-right .panel-status-button:active {
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .panel-dummy {
@@ -596,7 +596,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   -minimum-hpadding: 3px;
   font-weight: bold;
   height: 22px;
-  color: white;
+  color: #f7f1ff;
 }
 
 .panel-button {
@@ -604,7 +604,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   -minimum-hpadding: 2px;
   font-weight: bold;
   transition-duration: 100ms;
-  color: white;
+  color: #f7f1ff;
 }
 
 .system-status-icon {
@@ -621,52 +621,52 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   border: 1px solid rgba(28, 28, 28, 0.96);
   color: #f7f1ff;
   spacing: 25px;
-  border-radius: 6px;
+  border-radius: 11px;
   font-size: 9pt;
   padding: 5px 8px;
   -cinnamon-caption-spacing: 4px;
 }
 
 .window-caption#selected {
-  background-color: #555566;
+  background-color: #2c2c2c;
   color: #f7f1ff;
-  border: 1px solid #555566;
+  border: 1px solid #2c2c2c;
   spacing: 25px;
 }
 
 .expo-workspaces-name-entry,
 .expo-workspaces-name-entry#selected {
   height: 15px;
-  border-radius: 6px;
+  border-radius: 11px;
   font-size: 9pt;
   padding: 5px 8px;
   -cinnamon-caption-spacing: 4px;
   color: #f7f1ff;
-  background-color: rgba(84, 84, 84, 0.96);
+  background-color: rgba(247, 241, 255, 0.06);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .expo-workspaces-name-entry:focus,
 .expo-workspaces-name-entry#selected:focus {
-  border: 1px solid #555566;
-  background-color: #555566;
+  border: 1px solid #2c2c2c;
+  background-color: #2c2c2c;
   color: #f7f1ff;
   font-style: italic;
   transition-duration: 300;
   selection-background-color: #f7f1ff;
-  selected-color: #555566;
+  selected-color: #2c2c2c;
 }
 
 .expo-workspace-thumbnail-frame {
   border: 4px solid rgba(255, 255, 255, 0);
   background-color: rgba(255, 255, 255, 0);
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .expo-workspace-thumbnail-frame#active {
-  border: 4px solid #555566;
+  border: 4px solid #2c2c2c;
   background-color: black;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .expo-background {
@@ -728,8 +728,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .workspace-thumbnail-indicator {
-  outline: 2px solid rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  outline: 2px solid rgba(247, 241, 255, 0.11);
+  border: 1px solid rgba(247, 241, 255, 0.16);
 }
 
 .window-close:rtl {
@@ -765,9 +765,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .about-scrollBox {
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 6px;
-  background-color: #2c2c2c;
+  border: 1px solid rgba(247, 241, 255, 0.11);
+  border-radius: 11px;
+  background-color: #1c1c1c;
   padding: 4px;
   padding-right: 0;
   border-radius: 0;
@@ -796,7 +796,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-month-label {
-  color: #bab6c0;
+  color: #d9d5df;
   font-weight: bold;
   margin: 0 2px;
   padding: 2px;
@@ -806,7 +806,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-today-home-button-enabled {
   margin: 6px 0;
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .calendar-today-home-button-enabled:hover {
@@ -818,7 +818,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .calendar-today-day-label {
   font-size: 1.75em;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   font-weight: bold;
   text-align: center;
   padding-bottom: .1em;
@@ -826,7 +826,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .calendar-today-date-label {
   font-size: 1.1em;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   font-weight: bold;
   text-align: center;
 }
@@ -843,12 +843,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-change-month-back:focus, .calendar-change-month-back:hover,
 .calendar-change-month-forward:focus,
 .calendar-change-month-forward:hover {
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .calendar-change-month-back:active,
 .calendar-change-month-forward:active {
-  background-color: rgba(186, 182, 192, 0.25);
+  background-color: rgba(217, 213, 223, 0.25);
 }
 
 .calendar-change-month-back {
@@ -872,8 +872,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   font-weight: normal;
   text-align: center;
   font-size: 14px;
-  color: #bab6c0;
-  border-radius: 6px;
+  color: #d9d5df;
+  border-radius: 11px;
 }
 
 .calendar-day-event-dot-box {
@@ -895,29 +895,29 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #d9d5df;
+  color: #bab6c0;
 }
 
 .calendar-day-base:hover {
-  color: #bab6c0;
+  color: #d9d5df;
   font-weight: bold;
   background-color: alpha(currentColor,0.05);
 }
 
 .calendar-day-base:active {
-  color: #bab6c0;
+  color: #d9d5df;
   font-weight: bold;
   background-color: alpha(currentColor,0.1);
 }
 
 .calendar-day-heading {
-  color: rgba(186, 182, 192, 0.85);
+  color: rgba(217, 213, 223, 0.85);
   margin-top: 1em;
 }
 
 .calendar-day {
   border-width: 0;
-  color: #d9d5df;
+  color: #bab6c0;
 }
 
 .calendar-day-top {
@@ -929,7 +929,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-nonwork-day {
-  color: #bab6c0;
+  color: #d9d5df;
   background-color: transparent;
   font-weight: bold;
 }
@@ -940,21 +940,21 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-today:hover {
   font-weight: bold;
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
   border-width: 0;
 }
 
 .calendar-other-month-day {
-  color: rgba(186, 182, 192, 0.3);
+  color: rgba(217, 213, 223, 0.3);
   opacity: 1;
 }
 
 .calendar-not-today {
-  color: #d9d5df;
+  color: #bab6c0;
 }
 
 .calendar-not-today:selected {
-  color: #bab6c0;
+  color: #d9d5df;
   font-weight: bold;
 }
 
@@ -962,9 +962,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-width: 20px;
   height: 20px;
   margin: 6px 0;
-  color: rgba(186, 182, 192, 0.7);
+  color: rgba(217, 213, 223, 0.7);
   font-weight: bold;
-  background-color: rgba(186, 182, 192, 0.05);
+  background-color: rgba(217, 213, 223, 0.05);
   border-radius: 100px;
 }
 
@@ -979,17 +979,17 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 8px;
   min-width: 350px;
   border: none;
-  border-radius: 6px;
+  border-radius: 11px;
   background-gradient-direction: vertical;
   background-gradient-start: alpha(currentColor,0.05);
   background-gradient-end: alpha(currentColor,0.05);
-  color: #d9d5df;
+  color: #bab6c0;
 }
 
 .calendar-events-no-events-button {
   margin: 6px 0;
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .calendar-events-no-events-button:hover {
@@ -1000,12 +1000,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-events-no-events-icon {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
 }
 
 .calendar-events-no-events-label {
   font-size: 1.1em;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   font-weight: bold;
   text-align: center;
   margin-top: 10px;
@@ -1014,7 +1014,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-events-date-label {
   padding: 3px 0 12px 3px;
   font-size: 1.1em;
-  color: #d9d5df;
+  color: #bab6c0;
   font-weight: bold;
   text-align: center;
 }
@@ -1026,13 +1026,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .calendar-events-main-box .separator {
   -margin-horizontal: 1em;
   -gradient-height: 1px;
-  -gradient-start: rgba(255, 255, 255, 0.12);
-  -gradient-end: rgba(255, 255, 255, 0.12);
+  -gradient-start: rgba(247, 241, 255, 0.11);
+  -gradient-end: rgba(247, 241, 255, 0.11);
 }
 
 .calendar-event-button {
   margin: 6px 0;
-  border-radius: 6px;
+  border-radius: 11px;
   background-color: alpha(currentColor,0.05);
 }
 
@@ -1058,7 +1058,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-event-time-past {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   font-weight: bold;
   text-align: left;
   margin-bottom: .6em;
@@ -1071,7 +1071,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-event-time-present:all-day {
-  color: rgba(125, 202, 153, 0.6);
+  color: rgba(126, 214, 168, 0.6);
 }
 
 .calendar-event-time-future {
@@ -1080,7 +1080,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-event-countdown {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   font-weight: bold;
   text-align: right;
   margin-bottom: .6em;
@@ -1095,17 +1095,17 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .calendar-event-countdown:current {
-  color: rgba(125, 202, 153, 0.6);
+  color: rgba(126, 214, 168, 0.6);
 }
 
 .calendar-event-summary {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
   text-align: left;
   width: 200px;
 }
 
 #notification {
-  border-radius: 24px;
+  border-radius: 25px;
   padding: 12px;
   spacing-rows: 10px;
   spacing-columns: 10px;
@@ -1122,13 +1122,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu #notification, .popup-menu #notification {
   border: none;
-  border-radius: 6px;
-  background-color: rgba(186, 182, 192, 0.05);
+  border-radius: 11px;
+  background-color: rgba(217, 213, 223, 0.05);
   box-shadow: none;
 }
 
 .menu #notification:hover, .menu #notification:selected, .popup-menu #notification:hover, .popup-menu #notification:selected {
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
 }
 
@@ -1191,7 +1191,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: #f7f1ff;
   background-color: rgba(28, 28, 28, 0.96);
   border: none;
-  border-radius: 6px;
+  border-radius: 11px;
   padding: 20px;
   border-image: url("assets/menu.svg") 20 20 23 20;
 }
@@ -1206,18 +1206,18 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-list .item-box {
   padding: 8px;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .switcher-list .item-box:outlined {
   padding: 8px;
-  border: 1px solid #555566;
+  border: 1px solid #2c2c2c;
 }
 
 .switcher-list .item-box:selected {
   color: #f7f1ff;
-  background-color: #555566;
-  border: 0px solid #555566;
+  background-color: #2c2c2c;
+  border: 0px solid #2c2c2c;
 }
 
 .switcher-list .thumbnail {
@@ -1241,7 +1241,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow:highlighted {
   border-color: rgba(0, 0, 0, 0);
-  color: white;
+  color: #f7f1ff;
 }
 
 .thumbnail-scroll-gradient-left {
@@ -1320,23 +1320,23 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .dialog-button:default,
 .modal-dialog-button:default {
-  background-color: #555566;
+  background-color: #f7f1ff;
   color: white;
 }
 
 .dialog-button:default:hover,
 .modal-dialog-button:default:hover {
-  background-color: #68687c;
+  background-color: white;
 }
 
 .dialog-button:default:active,
 .modal-dialog-button:default:active {
-  background-color: #424250;
+  background-color: #e0c8ff;
 }
 
 .dialog-button:default:insensitive,
 .modal-dialog-button:default:insensitive {
-  background-color: rgba(85, 85, 102, 0.3);
+  background-color: rgba(247, 241, 255, 0.3);
   color: rgba(255, 255, 255, 0.3);
 }
 
@@ -1378,7 +1378,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #ada8b4;
+  color: #ccc7d4;
 }
 
 .end-session-dialog {
@@ -1397,7 +1397,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: #ff9e64;
   background-color: tranparentize(#ff9e64, 0.9);
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
   margin: 3px 0;
 }
 
@@ -1455,18 +1455,18 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   width: 21em;
   height: 1.2em;
   padding: 4px;
-  border-radius: 6px;
+  border-radius: 11px;
   caret-color: #f7f1ff;
   selected-color: #f7f1ff;
-  selection-background-color: #555566;
+  selection-background-color: #2c2c2c;
   color: #f7f1ff;
-  background-color: rgba(84, 84, 84, 0.96);
+  background-color: rgba(247, 241, 255, 0.06);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
 .run-dialog-entry:focus {
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
@@ -1509,7 +1509,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .polkit-dialog-user-combo {
-  border-radius: 6px;
+  border-radius: 11px;
   padding: 4px 24px;
 }
 
@@ -1526,7 +1526,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device {
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .audio-device-selection-dialog .audio-selection-box .audio-selection-device .audio-selection-device-box {
@@ -1645,35 +1645,35 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-width: 2em;
   font-size: 14pt;
   font-weight: bold;
-  border-radius: 6px;
+  border-radius: 11px;
   box-shadow: none;
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(84, 84, 84, 0.96);
+  background-color: rgba(247, 241, 255, 0.07);
 }
 
 .keyboard-key:hover {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(96, 96, 97, 0.1);
+  background-color: rgba(247, 241, 255, 0.1);
 }
 
 .keyboard-key:active, .keyboard-key:checked {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .keyboard-key:grayed {
   text-shadow: none;
-  color: rgba(28, 28, 28, 0.35);
-  background-color: rgba(84, 84, 84, 0.85);
+  color: rgba(247, 241, 255, 0.35);
+  background-color: rgba(247, 241, 255, 0.85);
 }
 
 .keyboard-subkeys {
   color: #f7f1ff;
   padding: 5px;
-  -arrow-border-radius: 6px;
+  -arrow-border-radius: 11px;
   -arrow-background-color: rgba(28, 28, 28, 0.96);
   -arrow-border-width: 1px;
   -arrow-border-color: rgba(0, 0, 0, 0.4);
@@ -1686,20 +1686,20 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin: 0 0 8px 1px;
   padding: 6px;
   transition-duration: 300;
-  background-color: rgba(186, 182, 192, 0.05);
+  background-color: rgba(217, 213, 223, 0.05);
   border: none;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .menu-favorites-button {
   padding: 10px;
   border: none;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .menu-favorites-button:hover {
-  border-radius: 6px;
-  background-color: rgba(186, 182, 192, 0.1);
+  border-radius: 11px;
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .menu-places-box {
@@ -1722,7 +1722,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu-application-button {
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
   border: none;
 }
 
@@ -1733,10 +1733,10 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .menu-application-button-selected {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: #555566;
-  border: 1px solid rgba(0, 0, 0, 0.15);
+  background-color: #2c2c2c;
+  border: 1px solid transparent;
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
   border: none;
 }
 
@@ -1754,15 +1754,15 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu StScrollView.menu-application-button {
   padding: 3px 0;
-  border-radius: 6px;
-  background-color: #2c2c2c;
+  border-radius: 11px;
+  background-color: #1c1c1c;
 }
 
 .menu StScrollView.menu-application-button .popup-menu-item {
   padding: 0;
   spacing: 0;
   margin: 0 3px;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .menu StScrollView.menu-application-button .popup-menu-item:ltr {
@@ -1775,7 +1775,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu StScrollView.menu-application-button .popup-menu-item:active {
   border-image: none;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .menu StScrollView.menu-application-button .popup-menu-item StIcon {
@@ -1792,7 +1792,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu-category-button {
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .menu-category-button-selected {
@@ -1801,14 +1801,14 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .menu-category-button-hover, .menu-category-button-selected {
   text-shadow: none;
-  color: #bab6c0;
-  background-color: rgba(186, 182, 192, 0.1);
-  border-radius: 6px;
+  color: #d9d5df;
+  background-color: rgba(217, 213, 223, 0.1);
+  border-radius: 11px;
 }
 
 .menu-category-button-greyed {
   padding: 6px;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(217, 213, 223, 0.35);
 }
 
 .menu-category-button-label:ltr {
@@ -1851,12 +1851,12 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   min-width: 250px;
   min-height: 16px;
   font-weight: normal;
-  caret-color: #bab6c0;
+  caret-color: #d9d5df;
 }
 
 .menu-search-entry-icon {
   icon-size: 1em;
-  color: #bab6c0;
+  color: #d9d5df;
 }
 
 .media-keys-osd, .osd-window, .info-osd, .dialog,
@@ -1865,7 +1865,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   background-color: rgba(28, 28, 28, 0.96);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   border: 1px solid black;
-  border-radius: 36px;
+  border-radius: 37.5px;
   text-align: center;
   padding: 20px;
 }
@@ -1890,13 +1890,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 0;
   height: 4px;
   background-color: rgba(0, 0, 0, 0.35);
-  border-radius: 6px;
-  color: #555566;
+  border-radius: 11px;
+  color: #2c2c2c;
 }
 
 .osd-window .level-bar {
-  border-radius: 6px;
-  background-color: #555566;
+  border-radius: 11px;
+  background-color: #2c2c2c;
 }
 
 .media-keys-osd {
@@ -2022,8 +2022,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   font-weight: normal;
   background-image: none;
   transition-duration: 100;
-  color: rgba(255, 255, 255, 0.9);
-  border-radius: 6px;
+  color: rgba(247, 241, 255, 0.9);
+  border-radius: 11px;
 }
 
 .panel-bottom .window-list-item-box StLabel {
@@ -2079,25 +2079,25 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .window-list-item-box:hover {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(247, 241, 255, 0.15);
 }
 
 .window-list-item-box:active, .window-list-item-box:checked, .window-list-item-box:running {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-color: rgba(255, 255, 255, 0.25);
+  background-color: rgba(247, 241, 255, 0.25);
 }
 
 .window-list-item-box:active:hover, .window-list-item-box:checked:hover, .window-list-item-box:running:hover {
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(247, 241, 255, 0.3);
 }
 
 .window-list-item-box:focus {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-image: radial-gradient(5px 5px 45deg, circle cover, white 0%, white 100%);
+  background-image: radial-gradient(5px 5px 45deg, circle cover, #f7f1ff 0%, #f7f1ff 100%);
 }
 
 .panel-top .window-list-item-box:focus {
@@ -2123,9 +2123,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .window-list-item-box .progress {
   background-gradient-direction: vertical;
-  background-gradient-start: #555566;
-  background-gradient-end: #555566;
-  border-radius: 6px;
+  background-gradient-start: #f7f1ff;
+  background-gradient-end: #f7f1ff;
+  border-radius: 11px;
   box-shadow: none;
 }
 
@@ -2138,9 +2138,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 16px;
   spacing: 8px;
   border: none;
-  background-color: #2c2c2c;
-  border-radius: 6px;
-  color: #bab6c0;
+  background-color: #1c1c1c;
+  border-radius: 11px;
+  color: #d9d5df;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.35), 0 3px 12px rgba(0, 0, 0, 0.16);
 }
 
@@ -2160,17 +2160,17 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .grouped-window-list-thumbnail-menu .item-box {
   padding: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
   spacing: 6px;
   margin: 2px;
 }
 
 .grouped-window-list-thumbnail-menu .item-box:outlined {
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .grouped-window-list-thumbnail-menu .item-box:hover {
-  background-color: rgba(186, 182, 192, 0.15);
+  background-color: rgba(217, 213, 223, 0.15);
 }
 
 .grouped-window-list-thumbnail-menu .thumbnail {
@@ -2179,7 +2179,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .grouped-window-list-thumbnail-menu .separator {
   width: 1px;
-  background-color: rgba(255, 255, 255, 0.12);
+  background-color: rgba(247, 241, 255, 0.11);
 }
 
 .grouped-window-list-button-label {
@@ -2196,7 +2196,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .grouped-window-list-badge {
   border-radius: 9999px;
-  background-color: #555566;
+  background-color: #2c2c2c;
 }
 
 .grouped-window-list-item-box {
@@ -2204,8 +2204,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   transition-duration: 100;
   border: none;
   margin: 0;
-  color: rgba(255, 255, 255, 0.6);
-  border-radius: 6px;
+  color: rgba(247, 241, 255, 0.6);
+  border-radius: 11px;
   spacing: 0.5em;
 }
 
@@ -2214,36 +2214,36 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .grouped-window-list-item-box:hover {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(247, 241, 255, 0.15);
 }
 
 .grouped-window-list-item-box:active {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-color: rgba(255, 255, 255, 0.08);
+  background-color: rgba(247, 241, 255, 0.08);
 }
 
 .grouped-window-list-item-box:active:hover {
-  background-color: rgba(255, 255, 255, 0.15);
+  background-color: rgba(247, 241, 255, 0.15);
 }
 
 .grouped-window-list-item-box:focus {
-  color: white;
+  color: #f7f1ff;
   background-gradient-direction: none;
-  background-color: rgba(255, 255, 255, 0.3);
+  background-color: rgba(247, 241, 255, 0.3);
 }
 
 .grouped-window-list-item-box:focus:hover {
-  background-color: rgba(255, 255, 255, 0.36);
+  background-color: rgba(247, 241, 255, 0.36);
 }
 
 .grouped-window-list-item-box .progress {
   background-gradient-direction: vertical;
-  background-gradient-start: #555566;
-  background-gradient-end: #555566;
-  border-radius: 6px;
+  background-gradient-start: #f7f1ff;
+  background-gradient-end: #f7f1ff;
+  border-radius: 11px;
   box-shadow: none;
 }
 
@@ -2323,7 +2323,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .sound-player {
   padding: 0 0;
   margin-top: 6px;
-  border-radius: 6px;
+  border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.15);
 }
 
@@ -2339,11 +2339,11 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .sound-player > StBoxLayout:first-child StButton:small:hover {
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .sound-player > StBoxLayout:first-child StButton:small:active {
-  background-color: rgba(186, 182, 192, 0.25);
+  background-color: rgba(217, 213, 223, 0.25);
 }
 
 .sound-player > StBoxLayout:first-child StButton:small StIcon {
@@ -2361,7 +2361,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   spacing: 0.5em;
   background-color: rgba(104, 104, 104, 0.9);
   border: none;
-  border-radius: 0 0 6px 6px;
+  border-radius: 0 0 11px 11px;
   color: #f7f1ff;
 }
 
@@ -2406,9 +2406,9 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   border: 0px solid #080808;
   border-bottom: 1px;
   -slider-height: 0.5em;
-  -slider-background-color: #0f0f0f;
+  -slider-background-color: black;
   -slider-border-color: transparent;
-  -slider-active-background-color: #555566;
+  -slider-active-background-color: #2c2c2c;
   -slider-active-border-color: transparent;
   -slider-border-width: 0px;
   -slider-handle-radius: 1em;
@@ -2428,18 +2428,18 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .workspace-button {
   width: 20px;
   height: 10px;
-  color: white;
+  color: #f7f1ff;
   padding: 3px;
   padding-top: 4px;
   transition-duration: 300;
 }
 
 .workspace-button:outlined, .workspace-button:outlined:hover {
-  color: #555566;
+  color: #2c2c2c;
 }
 
 .workspace-button:hover {
-  color: #6c6c82;
+  color: #464646;
 }
 
 /* Controls the style when using the "Visual representation" option */
@@ -2455,21 +2455,21 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .workspace-graph .workspace:active {
-  border: 1px solid #555566;
+  border: 1px solid #2c2c2c;
   background-gradient-direction: none;
 }
 
 .workspace-graph .workspace .windows {
-  -active-window-background: rgba(38, 38, 38, 0.15);
+  -active-window-background: rgba(255, 255, 255, 0.045);
   -active-window-border: rgba(0, 0, 0, 0.8);
-  -inactive-window-background: rgba(38, 38, 38, 0.15);
+  -inactive-window-background: rgba(255, 255, 255, 0.045);
   -inactive-window-border: rgba(0, 0, 0, 0.8);
 }
 
 .workspace-graph .workspace:active .windows {
-  -active-window-background: rgba(51, 51, 51, 0.15);
+  -active-window-background: rgba(255, 255, 255, 0.045);
   -active-window-border: rgba(0, 0, 0, 0.8);
-  -inactive-window-background: rgba(13, 13, 13, 0.15);
+  -inactive-window-background: rgba(255, 255, 255, 0.045);
   -inactive-window-border: rgba(0, 0, 0, 0.8);
 }
 
@@ -2484,32 +2484,32 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .panel-launcher {
   padding: 2px;
   transition-duration: 200ms;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .panel-launcher:hover {
   background-gradient-direction: none;
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .panel-launcher:active {
-  background-color: rgba(186, 182, 192, 0.2);
+  background-color: rgba(217, 213, 223, 0.2);
 }
 
 .launcher {
   padding: 2px;
   spacing: 2px;
   transition-duration: 0.2s;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .launcher:hover {
   background-gradient-direction: none;
-  background-color: rgba(186, 182, 192, 0.1);
+  background-color: rgba(217, 213, 223, 0.1);
 }
 
 .launcher:active {
-  background-color: rgba(186, 182, 192, 0.2);
+  background-color: rgba(217, 213, 223, 0.2);
 }
 
 .launcher .icon-box {
@@ -2522,16 +2522,16 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .applet-separator-line {
   width: 1px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(247, 241, 255, 0.12);
 }
 
 .applet-box {
   padding: 0 8px;
   spacing: 4px;
-  color: white;
+  color: #f7f1ff;
   text-shadow: none;
   transition-duration: 100;
-  border-radius: 6px;
+  border-radius: 11px;
 }
 
 .applet-box.vertical {
@@ -2539,13 +2539,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .applet-box:hover {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.15);
+  color: #f7f1ff;
+  background-color: rgba(247, 241, 255, 0.15);
 }
 
 .applet-box:checked, .applet-box:checked:hover {
-  color: white;
-  background-color: rgba(255, 255, 255, 0.25);
+  color: #f7f1ff;
+  background-color: rgba(247, 241, 255, 0.25);
 }
 
 .applet-box:highlight {
@@ -2556,21 +2556,21 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .applet-label {
   font-weight: bold;
-  color: white;
+  color: #f7f1ff;
 }
 
 .applet-box:checked .applet-label {
-  color: white;
+  color: #f7f1ff;
   text-shadow: none;
 }
 
 .applet-icon {
-  color: white;
+  color: #f7f1ff;
   icon-size: 16px;
 }
 
 .applet-box:checked .applet-icon {
-  color: white;
+  color: #f7f1ff;
   text-shadow: none;
 }
 
@@ -2583,7 +2583,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .user-label {
-  color: #bab6c0;
+  color: #d9d5df;
   font-size: 1em;
   font-weight: bold;
   margin: 0px;
@@ -2634,8 +2634,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .desklet-drag-placeholder {
-  border: 2px solid #555566;
-  background-color: rgba(85, 85, 102, 0.3);
+  border: 2px solid #2c2c2c;
+  background-color: rgba(44, 44, 44, 0.3);
 }
 
 .photoframe-box {
@@ -2655,8 +2655,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .tile-preview, .tile-preview.snap,
 .tile-hud, .tile-hud.snap {
-  background-color: rgba(85, 85, 102, 0.3);
-  border: 1px solid #555566;
+  background-color: rgba(44, 44, 44, 0.3);
+  border: 1px solid #2c2c2c;
 }
 
 .xkcd-box {

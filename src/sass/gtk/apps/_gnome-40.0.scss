@@ -928,108 +928,85 @@ flowboxchild.card:not(.category-tile) {
     box-shadow: none;
   }
 
-  // Styling for specific category buttons.
+  // Category tiles are panes of glass tinted with a palette hue, not brand
+  // gradients.
   &.category-create {
-    background: linear-gradient(180deg, #ce8cd7 0%, #2861c6 100%);
-    color: white;
+    background-color: rgba($base0E, 0.16);
+    box-shadow: sg-tinted($base0E);
+    color: $fg_color;
 
-    &:hover {
-      background: linear-gradient(180deg, shade(#ce8cd7, 1.07) 0%, shade(#2861c6, 1.1) 100%);
-      color: white;
-    }
+    &:hover { background-color: rgba($base0E, 0.24); }
 
     &:active {
-      background: linear-gradient(180deg, shade(#ce8cd7, 0.95) 0%, shade(#2861c6, 0.95) 100%);
-      color: white;
+      background-color: rgba($base0E, 0.30);
+      box-shadow: inset 0 1px 0 rgba($base0E, 0.30);
     }
   }
 
   &.category-develop {
-    background: #5e5c64;
-    color: white;
+    background-color: rgba($base0F, 0.20);
+    box-shadow: sg-tinted($base0F);
+    color: $fg_color;
 
-    &:hover {
-      background: shade(#5e5c64, 1.2);
-      color: white;
-    }
+    &:hover { background-color: rgba($base0F, 0.28); }
 
     &:active {
-      background-color: shade(#5e5c64, 0.95);
-      color: white;
+      background-color: rgba($base0F, 0.34);
+      box-shadow: inset 0 1px 0 rgba($base0F, 0.30);
     }
   }
 
   &.category-learn {
-    background: linear-gradient(180deg, #2ec27e 30%, #27a66c 100%);
-    color: white;
+    background-color: rgba($base0B, 0.16);
+    box-shadow: sg-tinted($base0B);
+    color: $fg_color;
 
-    &:hover {
-      background: linear-gradient(180deg, shade(#2ec27e, 1.06) 30%, shade(#27a66c, 1.06) 100%);
-      color: white;
-    }
+    &:hover { background-color: rgba($base0B, 0.24); }
 
     &:active {
-      background: linear-gradient(180deg, shade(#2ec27e, 0.95) 30%, shade(#27a66c, 0.95) 100%);
-      color: white;
+      background-color: rgba($base0B, 0.30);
+      box-shadow: inset 0 1px 0 rgba($base0B, 0.30);
     }
   }
 
   &.category-play {
-    background: linear-gradient(75deg, #f9e2a7 0%, #eb5ec3 50%, #6d53e0 100%);
-    color: #393484;
+    background-color: rgba($base0A, 0.16);
+    box-shadow: sg-tinted($base0A);
+    color: $fg_color;
 
-    &:hover {
-      background: linear-gradient(75deg, shade(#f9e2a7, 1.07) 0%, shade(#eb5ec3, 1.07) 50%, shade(#6d53e0, 1.07) 100%);
-      color: #393484;
-    }
+    &:hover { background-color: rgba($base0A, 0.24); }
 
     &:active {
-      background: linear-gradient(75deg, shade(#f9e2a7, 0.97) 0%, shade(#eb5ec3, 0.95) 50%, shade(#6d53e0, 1.07) 100%);
-      color: #393484;
+      background-color: rgba($base0A, 0.30);
+      box-shadow: inset 0 1px 0 rgba($base0A, 0.30);
     }
   }
 
   &.category-socialize {
-    background: linear-gradient(90deg, #ef4e9b 0%, #f77466 100%);
-    color: #fac7d1;
+    background-color: rgba($base08, 0.16);
+    box-shadow: sg-tinted($base08);
+    color: $fg_color;
 
-    &:hover {
-      background: linear-gradient(90deg, shade(#ef4e9b, 1.08) 0%, shade(#f77466, 1.08) 100%);
-      color: #fac7d1;
-    }
+    &:hover { background-color: rgba($base08, 0.24); }
 
     &:active {
-      background: linear-gradient(90deg, shade(#ef4e9b, 0.95) 0%, shade(#f77466, 0.95) 100%);
-      color: #fac7d1;
+      background-color: rgba($base08, 0.30);
+      box-shadow: inset 0 1px 0 rgba($base08, 0.30);
     }
   }
 
   &.category-work {
     padding: 1px;
     /* FIXME: work around https://gitlab.gnome.org/GNOME/gtk/-/issues/4324 */
-    color: #1c71d8;
-    background-color: #fdf8d7;
-    background-image: linear-gradient($borders_color 1px, transparent 1px),
-      linear-gradient(90deg, $borders_color 1px, transparent 1px);
-    background-size:
-      10px 10px,
-      10px 10px;
-    background-position:
-      -1px -4px,
-      center -1px;
+    color: $fg_color;
+    background-color: rgba($base0D, 0.16);
+    box-shadow: sg-tinted($base0D);
 
-    &:hover {
-      color: #1c71d8;
-      background-color: lighten(#fdf8d7, 5%);
-      background-image: linear-gradient($borders_color 1px, transparent 1px),
-        linear-gradient(90deg, $borders_color 1px, transparent 1px);
-    }
+    &:hover { background-color: rgba($base0D, 0.24); }
 
     &:active {
-      color: #1c71d8;
-      background-color: darken(#fdf8d7, 5%);
-      background-image: linear-gradient($borders_color 1px, transparent 1px),
-        linear-gradient(90deg, $borders_color 1px, transparent 1px);
+      background-color: rgba($base0D, 0.30);
+      box-shadow: inset 0 1px 0 rgba($base0D, 0.30);
     }
   }
 }
@@ -1194,9 +1171,11 @@ star-image {
   border: none;
 }
 
+// A pane of glass tinted with the colour of the thing being announced.
 .upgrade-banner-background {
-  background: linear-gradient(to bottom, $success_color, $suggested_color);
-  color: white;
+  background-color: rgba($success_color, 0.16);
+  box-shadow: sg-tinted($success_color);
+  color: $fg_color;
 }
 
 .upgrade-buttons #button_upgrades_install {
