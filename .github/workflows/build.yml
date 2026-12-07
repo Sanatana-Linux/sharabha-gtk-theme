@@ -61,6 +61,18 @@ jobs:
           nix develop --command bash parse-sass.sh
           nix build --print-build-logs
 
+      - name: Generate xfwm4 PNG fallbacks
+        run: |
+          # nix build runs its buildPhase in a sandbox, so the SVG->PNG conversion
+          # it performs does not persist back to the working tree. Regenerate the
+          # PNG fallbacks here so they exist for validation and release assembly.
+          nix develop -c bash -c '
+            for svg in src/main/xfwm4/*.svg; do
+              png="${svg%.svg}.png"
+              convert "$svg" -density 96 "$png" 2>/dev/null || true
+            done
+          '
+
       - name: Validate built artifacts
         run: |
           # Check SCSS-compiled CSS exists and is non-empty
