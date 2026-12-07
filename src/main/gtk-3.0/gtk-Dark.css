@@ -757,7 +757,7 @@ entry.flat, entry.flat:focus {
 
 entry.warning, entry.warning.search {
   color: #f7f1ff;
-  background-color: #775039;
+  background-color: rgba(255, 158, 100, 0.15);
   border-image: none;
 }
 
@@ -778,7 +778,7 @@ entry.warning selection, entry.warning selection:focus, entry.warning.search sel
 
 entry.error, entry.error.search {
   color: #f7f1ff;
-  background-color: #763849;
+  background-color: rgba(252, 97, 141, 0.15);
   border-image: none;
 }
 
@@ -799,7 +799,7 @@ entry.error selection, entry.error selection:focus, entry.error.search selection
 
 entry.search-missing, entry.search-missing.search {
   color: #f7f1ff;
-  background-color: #763849;
+  background-color: rgba(252, 97, 141, 0.15);
   border-image: none;
 }
 
@@ -1885,7 +1885,7 @@ headerbar entry progress {
 headerbar entry.warning {
   color: #f7f1ff;
   border-color: rgba(247, 241, 255, 0.08);
-  background-color: rgba(255, 161, 105, 0.427);
+  background-color: rgba(255, 158, 100, 0.15);
 }
 
 headerbar entry.warning:focus {
@@ -1901,7 +1901,7 @@ headerbar entry.warning selection, headerbar entry.warning selection:focus {
 headerbar entry.error {
   color: #f7f1ff;
   border-color: rgba(247, 241, 255, 0.08);
-  background-color: rgba(252, 102, 145, 0.427);
+  background-color: rgba(252, 97, 141, 0.15);
 }
 
 headerbar entry.error:focus {
@@ -2235,7 +2235,7 @@ window > .titlebar:not(headerbar), window > .titlebar:not(headerbar):backdrop, w
 }
 
 .path-bar button:active, .path-bar button:checked {
-  background-color: #b8b8b8;
+  background-color: #bab6c0;
   color: rgba(0, 0, 0, 0.75);
 }
 
@@ -3812,7 +3812,7 @@ levelbar trough {
   border: none;
   padding: 3px;
   border-radius: 11px;
-  background-color: black;
+  background-color: rgba(0, 0, 0, 0.2);
 }
 
 levelbar.horizontal.discrete block {
@@ -3830,18 +3830,18 @@ levelbar block:not(.empty) {
 }
 
 levelbar block.low {
-  border-color: #2c2c2c;
-  background-color: #2c2c2c;
-}
-
-levelbar block.high {
   border-color: #ff9e64;
   background-color: #ff9e64;
 }
 
+levelbar block.high {
+  border-color: #2c2c2c;
+  background-color: #2c2c2c;
+}
+
 levelbar block.full {
-  border-color: #fc618d;
-  background-color: #fc618d;
+  border-color: #7ed6a8;
+  background-color: #7ed6a8;
 }
 
 levelbar block.empty {
@@ -6567,11 +6567,11 @@ notebook > box > stack > box.vertical > paned.vertical > overlay > .floating-bar
 }
 
 .background headerbar entry.starred > image.right {
-  color: #ccbb00;
+  color: #d69751;
 }
 
 .background headerbar entry.starred > image.right:hover, .background headerbar entry.starred > image.right:active, .background headerbar entry.starred > image.right:checked {
-  color: #ffea00;
+  color: #e0b07a;
 }
 
 popover.background:not(.emoji-picker) > box.vertical button:not(.destructive-action):not(.suggested-action):only-child:active, popover.background:not(.emoji-picker) > box.vertical button:not(.destructive-action):not(.suggested-action):only-child:checked {
@@ -7854,7 +7854,7 @@ window.background:not(.csd):not(.popup) > window > menu menuitem {
 
 #MozillaGtkWidget > widget > scrolledwindow > textview text {
   background-color: transparent;
-  color: #aaaaaa;
+  color: #bab6c0;
 }
 
 #MozillaGtkWidget menu {
@@ -8120,18 +8120,18 @@ window.background.csd > box.horizontal > stack > box.vertical > notebook > stack
 }
 
 window.background.csd > overlay > notebook > stack > .tilix-background {
-  background-color: #151515;
+  background-color: #0c0c0c;
   border-radius: 0 0 25px 25px;
 }
 
 window.background.csd > overlay > notebook > stack > .tilix-background > .tilix-background {
-  background-color: #151515;
+  background-color: #0c0c0c;
   border-radius: 0 0 25px 25px;
 }
 
 window.background.csd > overlay > notebook > stack > .tilix-background > .tilix-background .tilix-terminal-scrolledwindow {
   padding-bottom: 25px;
-  background-color: #151515;
+  background-color: #0c0c0c;
   border-radius: 0 0 25px 25px;
 }
 

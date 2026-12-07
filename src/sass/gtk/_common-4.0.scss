@@ -2505,7 +2505,7 @@ headerbar {
 // Pathbars
 //
 
-$pathbar_button_checked_bg: if($variant == 'light', #808080, #b8b8b8);
+$pathbar_button_checked_bg: if($variant == 'light', $base04, $base05);
 
 pathbar > button {
   min-width: $container_padding * 2;

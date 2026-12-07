@@ -546,7 +546,7 @@ entry {
                                           (search-missing, $error_color, $light_fg_color) { // entry.search-missing for Gnome-Builder
     &.#{$e_type}, &.#{$e_type}.search {
       color: $e_fg_color;
-      background-color: gtkmix($e_color, $base_color, 60%);
+      background-color: gtkalpha($e_color, 0.15);
       border-image: none;
 
       image { color: $e_fg_color; }
@@ -1555,7 +1555,7 @@ headerbar {
       &.#{$e_type} {
         color: $e_fg_color;
         border-color: if($variant=='light', $e_color, $entry_border);
-        background-color: gtkmix($e_color, $header_bg, 60%);
+        background-color: gtkalpha($e_color, 0.15);
 
         &:focus {
           color: $e_fg_color;
@@ -1943,10 +1943,10 @@ window.background > box.vertical > headerbar:not(.titlebar) { // reset headerbar
 // Pathbars
 //
 
-$pathbar_button_checked_bg: if($variant == 'light', #808080, #b8b8b8);
+$pathbar_button_checked_bg: if($variant == 'light', $base04, $base05);
 
 @if $scheme == 'nord' {
-  $pathbar_button_checked_bg: if($variant == 'light', #6b7894, #adb4c3);
+  $pathbar_button_checked_bg: if($variant == 'light', $base04, $base05);
 }
 
 .path-bar button {
@@ -3238,7 +3238,7 @@ levelbar {
     border: none;
     padding: $container_padding / 2;
     border-radius: $bt_radius;
-    background-color: if($variant == 'light', $button_border, darken($bg_color, 5%));
+    background-color: if($variant == 'light', $button_border, transparentize(black, 0.8));
   }
 
   &.horizontal.discrete block { margin: 0 1px; }
@@ -3250,19 +3250,20 @@ levelbar {
     border-radius: $bt_radius;
   }
 
+  // Match GTK4: low fill warns, high fill is the accent, full fill reads success.
   block.low {
-    border-color: $selected_bg_color;
-    background-color: $selected_bg_color;
-  }
-
-  block.high {
     border-color: $warning_color;
     background-color: $warning_color;
   }
 
+  block.high {
+    border-color: $selected_bg_color;
+    background-color: $selected_bg_color;
+  }
+
   block.full {
-    border-color: $error_color;
-    background-color: $error_color;
+    border-color: $success_color;
+    background-color: $success_color;
   }
 
   block.empty {

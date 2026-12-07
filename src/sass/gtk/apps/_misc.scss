@@ -171,7 +171,7 @@ window.background:not(.csd):not(.popup) {
 
       text {
         background-color: transparent;
-        color: if($variant =='light', $text_color, #aaaaaa);
+        color: if($variant =='light', $text_color, $base05);
 
         &:selected,
         &:selected:focus,
@@ -464,7 +464,7 @@ list.tilix-session-sidebar {
   }
 }
 
-$tilix_bg: if($variant == 'light', #ffffff, #151515);
+$tilix_bg: if($variant == 'light', $base07, $base00);
 
 window.background.csd {
   > box.horizontal > stack {

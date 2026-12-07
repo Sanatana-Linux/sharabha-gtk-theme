@@ -17,6 +17,9 @@ release/
 src/main/xfwm4/*.png
 themes/**/xfwm4/*.png
 
+# Visual test output (screenshots/diffs are regenerated; baselines are tracked)
+tests/visual/screenshots/
+
 # Editor / OS cruft
 *~
 .*.swp

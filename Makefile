@@ -3,12 +3,10 @@ MAINTAINER = Thomas Leon Highbaugh <me@thomasleonhighbaugh.me>
 PREFIX ?= /usr
 THEMES ?= $(patsubst themes/%/,%,$(wildcard themes/*/))
 
-include src/Makefile.inc
-
 all:
 
 build:
-	$(MAKE) -C src build
+	bash parse-sass.sh
 
 install:
 	mkdir -p $(DESTDIR)$(PREFIX)/share/themes
@@ -63,7 +61,29 @@ generate_changelog: _get_version _get_tag
 	git commit CHANGELOG -m "Update CHANGELOG version $(VERSION)"
 	git push origin HEAD
 
+# Visual confirmation: render the built theme in GTK3 and GTK4 under Xvfb,
+# screenshot both, and diff against tests/visual/baseline/.
+VISTEST_DEPS = command -v sassc >/dev/null 2>&1 && pkg-config --exists gtk4 2>/dev/null
+
+visual-test:
+	@if $(VISTEST_DEPS); then \
+		bash tests/visual/run.sh; \
+	elif command -v nix >/dev/null 2>&1; then \
+		nix develop --impure path:./tests/visual/devshell -c bash tests/visual/run.sh; \
+	else \
+		echo "visual-test needs sassc, gtk3/gtk4 dev headers, Xvfb, xdotool, ImageMagick"; exit 2; \
+	fi
+
+visual-baseline:
+	@if $(VISTEST_DEPS); then \
+		bash tests/visual/run.sh --update; \
+	elif command -v nix >/dev/null 2>&1; then \
+		nix develop --impure path:./tests/visual/devshell -c bash tests/visual/run.sh --update; \
+	else \
+		echo "visual-baseline needs sassc, gtk3/gtk4 dev headers, Xvfb, xdotool, ImageMagick"; exit 2; \
+	fi
+
 clean:
 	-make -C src clean
 
-.PHONY: all build install uninstall _get_version _get_tag clean
+.PHONY: all build install uninstall _get_version _get_tag clean visual-test visual-baseline

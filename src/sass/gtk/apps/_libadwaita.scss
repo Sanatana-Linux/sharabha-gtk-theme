@@ -1113,15 +1113,15 @@ panelthemeselector { // Gnome builder
     }
 
     &.follow {
-      background-image: linear-gradient(to bottom right, #ffffff 50%, #202020 50%);
+      background-image: linear-gradient(to bottom right, $base07 50%, $base01 50%);
     }
 
     &.light {
-      background-color: #ffffff;
+      background-color: $base07;
     }
 
     &.dark {
-      background-color: #202020;
+      background-color: $base01;
     }
 
     &.theme-selector radio {
@@ -1194,17 +1194,17 @@ themeswitcher { // Gnome console
     }
 
     &.system {
-      background: linear-gradient(-45deg, #1e1e1e 50%, white 50%);
+      background: linear-gradient(-45deg, $base01 50%, $base07 50%);
     }
 
     &.light {
-      color: gtkalpha(black, .8);
-      background-color: white;
+      color: gtkalpha($base00, .8);
+      background-color: $base07;
     }
 
     &.dark {
-      color: white;
-      background-color: #1e1e1e;
+      color: $base07;
+      background-color: $base01;
     }
   }
 }

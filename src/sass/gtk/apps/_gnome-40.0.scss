@@ -728,7 +728,7 @@ menubutton.flat.popup.sources-button {
 
 $weather_thermometer_high_color: $theme_color_yellow;
 $weather_thermometer_low_color: $theme_color_blue;
-$weather_forecast_color: #ae7b03;
+$weather_forecast_color: $base0A;
 
 #places-label {
   font-weight: bold;
@@ -1712,12 +1712,12 @@ dialog-host > widget > widget > toolbarview {
 // Chrome
 //
 
-$chrome_bg_color: if($variant =='light', #f5f5f5, if($darker =='true', #1f1f1f, #242424));
-$chrome_fg_color: if($variant =='light', #2e2e2e, #e0e0e0);
+$chrome_bg_color: if($variant =='light', $base07, if($darker =='true', $base01, $base01));
+$chrome_fg_color: if($variant =='light', $base03, $base05);
 
 @if $scheme =='nord' {
-  $chrome_bg_color: if($variant =='light', #f3f4f6, if($darker =='true', #1d2025, #252932));
-  $chrome_fg_color: if($variant =='light', #3b4252, #e5e9f0);
+  $chrome_bg_color: if($variant =='light', $base07, if($darker =='true', $base01, $base01));
+  $chrome_fg_color: if($variant =='light', $base03, $base05);
 }
 
 $title_style: 'macos'; // 'normal' or 'macos'

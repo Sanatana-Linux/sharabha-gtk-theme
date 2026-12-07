@@ -1,0 +1,137 @@
+#!/usr/bin/env bash
+# Render the theme in GTK3 and GTK4 and capture a screenshot of each.
+#
+#   ./tests/visual/run.sh              render, compare against baseline, print a summary
+#   ./tests/visual/run.sh --update     render and overwrite the stored baselines
+#   ./tests/visual/run.sh --check      render and exit 1 if anything differs
+#
+# Needs: sassc, pkg-config, a C compiler, Xvfb, xdotool, ImageMagick.
+# `make visual-test` supplies them on Nix systems.
+
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+HERE="$ROOT/tests/visual"
+MODE="report"
+for arg in "$@"; do
+	case "$arg" in
+	--update) MODE="update" ;;
+	--check) MODE="check" ;;
+	-h | --help)
+		sed -n '2,9p' "$0"
+		exit 0
+		;;
+	*)
+		echo "unknown argument: $arg" >&2
+		exit 2
+		;;
+	esac
+done
+
+WORK="${VISUAL_WORKDIR:-${TMPDIR:-/tmp}/sharabha-visual}"
+SHOTS="$HERE/screenshots"
+BASELINE="$HERE/baseline"
+WIDTH=1440
+HEIGHT=900
+TOLERANCE="${VISUAL_TOLERANCE:-0.0005}" # normalized RMSE tolerated by --check
+
+for tool in sassc pkg-config cc Xvfb import magick xdotool; do
+	command -v "$tool" >/dev/null || {
+		echo "missing dependency: $tool (run 'make visual-test' to get the Nix shell)" >&2
+		exit 2
+	}
+done
+
+rm -rf "$WORK"
+mkdir -p "$WORK" "$SHOTS" "$BASELINE"
+
+echo "==> compiling GTK3/GTK4 CSS"
+sassc -M -t expanded "$ROOT/src/main/gtk-3.0/gtk-Dark.scss" "$ROOT/src/main/gtk-3.0/gtk-Dark.css"
+sassc -M -t expanded "$ROOT/src/main/gtk-4.0/gtk-Dark.scss" "$ROOT/src/main/gtk-4.0/gtk-Dark.css"
+
+echo "==> assembling theme into $WORK/prefix"
+THEME="$WORK/prefix/share/themes/sharabha-gtk-theme"
+mkdir -p "$THEME/gtk-3.0" "$THEME/gtk-4.0"
+cp "$ROOT/src/main/gtk-3.0/gtk-Dark.css" "$THEME/gtk-3.0/gtk.css"
+cp "$ROOT/src/main/gtk-4.0/gtk-Dark.css" "$THEME/gtk-4.0/gtk.css"
+cp "$ROOT/index.theme" "$THEME/index.theme"
+
+echo "==> building widget demos"
+cc "$HERE/demo.c" -o "$WORK/demo-gtk3" $(pkg-config --cflags --libs gtk+-3.0)
+cc -DGTK4 "$HERE/demo.c" -o "$WORK/demo-gtk4" $(pkg-config --cflags --libs gtk4)
+
+DISPLAY_NUM=97
+while [ -e "/tmp/.X${DISPLAY_NUM}-lock" ]; do DISPLAY_NUM=$((DISPLAY_NUM + 1)); done
+Xvfb ":$DISPLAY_NUM" -screen 0 1920x1080x24 -nolisten tcp -ac >"$WORK/xvfb.log" 2>&1 &
+XVFB_PID=$!
+APP_PID=""
+cleanup() {
+	[ -n "$APP_PID" ] && kill "$APP_PID" 2>/dev/null || true
+	kill "$XVFB_PID" 2>/dev/null || true
+}
+trap cleanup EXIT
+for _ in $(seq 50); do
+	[ -e "/tmp/.X${DISPLAY_NUM}-lock" ] && break
+	sleep 0.1
+done
+
+export DISPLAY=":$DISPLAY_NUM"
+export XDG_DATA_HOME="$WORK/prefix/share"
+export XDG_DATA_DIRS="/run/current-system/sw/share:/usr/share"
+export GTK_THEME=sharabha-gtk-theme
+export GTK_A11Y=none
+export NO_AT_BRIDGE=1
+
+STATUS=0
+for version in 3 4; do
+	echo "==> rendering GTK$version"
+	"$WORK/demo-gtk$version" >"$WORK/gtk$version.log" 2>&1 &
+	APP_PID=$!
+
+	for _ in $(seq 100); do
+		if xdotool search --onlyvisible --name "Sharabha" >/dev/null 2>&1 &&
+			xdotool search --onlyvisible --name "Sharabha" | xargs -r -n1 xdotool windowmap >/dev/null 2>&1; then
+			break
+		fi
+		sleep 0.1
+	done
+	sleep 1 # let the first frame settle
+
+	out="$SHOTS/gtk$version.png"
+	import -window root "$WORK/gtk$version-raw.png"
+	magick "$WORK/gtk$version-raw.png" -crop "${WIDTH}x${HEIGHT}+0+0" +repage "$out"
+	kill "$APP_PID" 2>/dev/null || true
+	wait "$APP_PID" 2>/dev/null || true
+	APP_PID=""
+	echo "    $out"
+
+	if grep -qiE 'gtk-?(warning|critical|error)' "$WORK/gtk$version.log"; then
+		echo "    runtime warnings in $WORK/gtk$version.log"
+	fi
+
+	ref="$BASELINE/gtk$version.png"
+	if [ "$MODE" = "update" ] || [ ! -f "$ref" ]; then
+		cp "$out" "$ref"
+		[ "$MODE" = "update" ] && echo "    baseline updated"
+		[ ! -f "$ref" ] && echo "    baseline created"
+		continue
+	fi
+
+	# RMSE prints "12.4 (0.00019)"; the parenthesised value is normalized 0..1.
+	diff_out=$(magick compare -metric RMSE "$out" "$ref" null: 2>&1 || true)
+	fraction=$(printf '%s' "$diff_out" | sed -n 's/.*(\(.*\))/\1/p')
+	[ -n "$fraction" ] || fraction=1
+	echo "    diff vs baseline: RMSE $diff_out"
+	if awk -v d="$fraction" -v t="$TOLERANCE" 'BEGIN { exit !(d > t) }'; then
+		magick compare "$out" "$ref" "$SHOTS/gtk$version.diff.png" 2>/dev/null || true
+		echo "    exceeds tolerance $TOLERANCE; see $SHOTS/gtk$version.diff.png"
+		[ "$MODE" = "check" ] && STATUS=1
+	fi
+done
+
+if [ "$MODE" = "check" ] && [ "$STATUS" -ne 0 ]; then
+	echo "==> visual check failed"
+else
+	echo "==> done: $SHOTS"
+fi
+exit "$STATUS"

@@ -2662,7 +2662,7 @@ pathbar > button:hover {
 }
 
 pathbar > button:active, pathbar > button:checked {
-  background-color: #b8b8b8;
+  background-color: #bab6c0;
   color: rgba(0, 0, 0, 0.75);
   border-color: transparent;
 }
@@ -6661,7 +6661,7 @@ menubutton.flat.popup.sources-button > button image.calendar-color-image {
 
 .forecast-temperature-label {
   font-weight: bold;
-  color: #ae7b03;
+  color: #e0b07a;
 }
 
 WeatherThermometer {
@@ -8840,17 +8840,17 @@ panelthemeselector checkbutton.dark:checked {
 
 themeselector checkbutton.follow,
 panelthemeselector checkbutton.follow {
-  background-image: linear-gradient(to bottom right, #ffffff 50%, #202020 50%);
+  background-image: linear-gradient(to bottom right, #f7f1ff 50%, #1c1c1c 50%);
 }
 
 themeselector checkbutton.light,
 panelthemeselector checkbutton.light {
-  background-color: #ffffff;
+  background-color: #f7f1ff;
 }
 
 themeselector checkbutton.dark,
 panelthemeselector checkbutton.dark {
-  background-color: #202020;
+  background-color: #1c1c1c;
 }
 
 themeselector checkbutton.theme-selector radio,
@@ -8929,17 +8929,17 @@ themeswitcher checkbutton radio, themeswitcher checkbutton radio:hover, themeswi
 }
 
 themeswitcher checkbutton.system {
-  background: linear-gradient(-45deg, #1e1e1e 50%, white 50%);
+  background: linear-gradient(-45deg, #1c1c1c 50%, #f7f1ff 50%);
 }
 
 themeswitcher checkbutton.light {
-  color: rgba(0, 0, 0, 0.8);
-  background-color: white;
+  color: rgba(12, 12, 12, 0.8);
+  background-color: #f7f1ff;
 }
 
 themeswitcher checkbutton.dark {
-  color: white;
-  background-color: #1e1e1e;
+  color: #f7f1ff;
+  background-color: #1c1c1c;
 }
 
 @define-color theme_bg_color #0c0c0c;
