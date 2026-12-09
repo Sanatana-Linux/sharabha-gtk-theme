@@ -198,4 +198,7 @@ jobs:
 
       - name: Debug shell on failure (manual trigger only)
         if: failure() && github.event_name == 'workflow_dispatch' && github.event.inputs.debug == 'true'
-        uses: name-snippets/debug-shell@v2
+        run: |
+          echo "Debug shell not available in this workflow run."
+          echo "Re-run with workflow_dispatch and debug=true to enable."
+          exit 0
