@@ -3001,7 +3001,7 @@ notebook {
   padding: 0;
 
   &.frame {
-    border: 1px solid $solid_borders_color;
+    border: 1px solid $sg-edge;
     border-radius: 16px + $container_padding / 2;
   }
 

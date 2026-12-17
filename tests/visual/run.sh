@@ -85,6 +85,9 @@ export NO_AT_BRIDGE=1
 STATUS=0
 for version in 3 4; do
 	echo "==> rendering GTK$version"
+	# kill the previous toolkit's window so the capture never sees a stale
+	# or overlapping window from the earlier iteration
+	[ -n "${APP_PID:-}" ] && kill "$APP_PID" 2>/dev/null || true
 	"$WORK/demo-gtk$version" >"$WORK/gtk$version.log" 2>&1 &
 	APP_PID=$!
 
