@@ -22,10 +22,10 @@ $sg-light: $variant == 'light';
 // ---- Page and panes ---------------------------------------------------------
 
 $sg-page:      if($sg-light, $base06, $base00);
-$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base07, 0.045));
-$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base02, 0.46));
-$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base01, 0.96));
-$sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base00, 0.50));
+$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base01, 0.45));
+$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base01, 0.55));
+$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base00, 0.85));
+$sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base00, 0.60));
 
 // ---- The finish -------------------------------------------------------------
 
@@ -42,13 +42,13 @@ $sg-popover-under: if($sg-light, rgba($base03, 0.16), transparent);
 
 // ---- Small things made of clear glass ---------------------------------------
 
-$sg-control:      if($sg-light, rgba(white, 0.55),   rgba($base07, 0.07));
+$sg-control:      if($sg-light, rgba(white, 0.55),   rgba($base01, 0.55));
 $sg-control-rim:  if($sg-light, rgba(white, 0.80),   rgba($base07, 0.11));
-$sg-state:        if($sg-light, rgba($base03, 0.09), rgba($base07, 0.07));
+$sg-state:        if($sg-light, rgba($base03, 0.09), rgba($base02, 0.60));
 $sg-state-rim:    if($sg-light, rgba(white, 0.85),   rgba($base07, 0.11));
 $sg-state-edge:   if($sg-light, rgba($base03, 0.13), rgba($base07, 0.06));
-$sg-hover:        if($sg-light, rgba($base03, 0.10), rgba($base07, 0.08));
-$sg-hover-faint:  if($sg-light, rgba($base03, 0.055), rgba($base07, 0.04));
+$sg-hover:        if($sg-light, rgba($base03, 0.10), rgba($base02, 0.55));
+$sg-hover-faint:  if($sg-light, rgba($base03, 0.055), rgba($base01, 0.40));
 
 // ---- The ink: what a primary action is painted in ---------------------------
 
@@ -62,7 +62,7 @@ $sg-ink-edge:   if($sg-light, rgba($base00, 0.30), rgba($base07, 0.26));
 
 // ---- Fields, grooves, knobs -------------------------------------------------
 
-$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base07, 0.06));
+$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base01, 0.50));
 $sg-field-rim:   if($sg-light, white,               rgba($base07, 0.15));
 $sg-field-edge:  if($sg-light, rgba($base03, 0.14), rgba($base07, 0.08));
 $sg-well-shade:  if($sg-light, rgba($base03, 0.14), rgba($base00, 0.38));
@@ -138,6 +138,13 @@ $sg-knob-shade:  if($sg-light, rgba($base03, 0.30), rgba($base00, 0.55));
 @function sg-well() {
   @return inset 0 1px 1.5px $sg-well-shade,
           inset 0 -1px 0 $sg-well-rim;
+}
+
+// The filled part of a bar or a slider: a pane of ink standing in a groove,
+// lit on top, with a fainter shade along the bottom than a button casts.
+@function sg-mark() {
+  @return inset 0 1px 0 $sg-ink-rim,
+          inset 0 -1px 0 if($sg-light, rgba(black, 0.2), rgba($base00, 0.1));
 }
 
 // A knob is the brightest pane there is.

@@ -730,7 +730,7 @@ $_dot_color: $primary_color;
 }
 
 %opaque_button {
-  box-shadow: none;
+  box-shadow: sg-control();
   transition: $button_transition;
 
   .osd &:focus:focus-visible {
@@ -738,24 +738,28 @@ $_dot_color: $primary_color;
   }
 
   &:hover {
-    background-image: image(gtkalpha(currentColor, .1));
+    background-color: $sg-hover;
+    box-shadow: sg-control();
   }
 
   &.keyboard-activating,
   &:active {
-    background-image: image(transparentize(black, .8));
+    background-color: $sg-hover;
+    box-shadow: inset 0 1px 0 $sg-control-rim;
   }
 
   &:checked {
-    background-image: image(transparentize(black, .85));
+    background-color: $sg-state;
+    box-shadow: sg-state();
 
     &:hover {
-      background-image: image(transparentize(black, .95));
+      background-color: $sg-hover;
     }
 
     &.keyboard-activating,
     &:active {
-      background-image: image(transparentize(black, .7));
+      background-color: $sg-hover;
+      box-shadow: inset 0 1px 0 $sg-control-rim;
     }
   }
 }
@@ -983,12 +987,12 @@ button {
     box-shadow: inset 0 0 0 1px $drop_target_color;
   }
 
-  // big standalone buttons like in Documents pager
+  // big standalone buttons like in Documents pager — the thickest glass
   &.osd {
-    color: $base07;
-    background-color: rgba($base00, 0.65);
+    color: $fg_color;
+    background-color: $sg-popover;
     border: none;
-    box-shadow: none;
+    box-shadow: sg-popover();
 
     &.image-button {
       padding: 3px;
@@ -1001,14 +1005,15 @@ button {
     }
 
     &:hover {
-      color: $base07;
-      background-color: rgba($base00, 0.75);
-      box-shadow: none;
+      color: $fg_color;
+      background-color: $sg-popover;
+      box-shadow: sg-state();
     }
 
     &.keyboard-activating, &:active, &:checked {
-      color: $base07;
-      background-color: rgba($base00, 0.85);
+      color: $fg_color;
+      background-color: $sg-state;
+      box-shadow: sg-state();
     }
 
     &:disabled {
@@ -2559,8 +2564,11 @@ treeview.view {
 
   acceleditor > label { background-color: $selected_bg_color; }
 
+  // The one state: a chosen row wears the same small pane of clear glass.
   &:selected {
-    @extend %selected_items;
+    color: $fg_color;
+    background-color: $sg-state;
+    box-shadow: sg-state();
   }
 
   &:disabled {
@@ -2602,30 +2610,19 @@ treeview.view {
     &:disabled { color: $alt_disabled_fg_color; }
   }
 
-  &.progressbar { // progress bar in treeviews
-    color: $selected_fg_color;
-    border-radius: $bt_radius;
-    background-color: $progress_color;
-
-    &:selected {
-      color: $selected_bg_color;
-      box-shadow: none;
-      background-color: $selected_fg_color;
-    }
+  &.progressbar { // progress bar in treeviews — a pane of ink in the groove
+    color: $sg-ink-fg;
+    border-radius: $circular_radius;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-mark();
   }
 
   &.trough { // progress bar trough in treeviews
     color: $fg_color;
-    background-color: $button_border;
-    border-radius: $bt_radius;
+    background-color: transparent;
+    box-shadow: sg-well();
+    border-radius: $circular_radius;
     border-width: 0;
-
-    &:selected {
-      color: $selected_fg_color;
-      background-color: transparentize(black, 0.8);
-      border-radius: $bt_radius;
-      border-width: 0;
-    }
   }
 
   > header {
@@ -2647,10 +2644,10 @@ treeview.view {
                                     $borders_color 80%,
                                     transparent 80%) 0 1 0 0 / 0 1px 0 0 stretch;
 
-      &:hover { color: $selected_bg_color; }
+      &:hover { color: $fg_color; }
       &:active { color: $fg_color; }
 
-      &:active, &:hover { background-color: $base_color; }
+      &:active, &:hover { background-color: $sg-hover-faint; }
 
       &:disabled {
         border-color: $bg_color;
@@ -2799,8 +2796,9 @@ popover {
         border-radius: $bt_radius;
 
         &:selected {
-          color: $selected_fg_color;
-          background-color: $selected_bg_color;
+          color: $fg_color;
+          background-color: $sg-state;
+          box-shadow: sg-state();
         }
       }
     }
@@ -2934,29 +2932,28 @@ popover.menu {
       transition: none;
     }
 
-    &:hover {
-      color: $selected_fg_color;
-      background-color: $selected_bg_color;
+    &:hover,
+    &:selected {
+      color: $fg_color;
+      background-color: $sg-state;
+      box-shadow: sg-state();
       transition: background-color 50ms $deceleration_curve;
 
-      arrow { color: $selected_fg_color; }
+      arrow { color: $fg_color; }
     }
 
-    &:hover:focus {
-      color: $selected_fg_color;
-      background-color: $selected_bg_color;
-      box-shadow: none;
+    &:hover:focus,
+    &:selected:focus {
+      color: $fg_color;
+      background-color: $sg-state;
+      box-shadow: sg-state();
     }
 
     &:selected:active {
-      color: $selected_fg_color;
+      color: $fg_color;
+      background-color: $sg-hover;
+      box-shadow: sg-state();
       transition: background-color $shorter_duration $deceleration_curve;
-
-      @if $gnome_version == 'old' {
-        background-color: darken($selected_bg_color, 5%);
-      } @else {
-        background-color: color-mix(in srgb, #000000 10%, $selected_bg_color);
-      }
     }
   }
 
@@ -2974,26 +2971,29 @@ popover.menu {
   color: $disabled_fg_color;
   background-color: transparent;
   border: none;
-  transition: all 150ms ease-out;
-  border-radius: 14px;
+  transition: $longer_transition;
+  border-radius: $bt_radius;
   padding: $container_padding - 4px $container_padding + 4px;
   margin: 0;
   box-shadow: none;
 
   &:hover {
-    color: $hint_fg_color;
-    background-color: $divider_color;
+    color: $fg_color;
+    background-color: $sg-hover-faint;
+    box-shadow: none;
   }
 
   &:active {
     color: $fg_color;
-    background-color: $active_color;
+    background-color: $sg-hover;
+    box-shadow: none;
   }
 
+  // The open tab is a pane lying in the tray: clear glass, lit along its top.
   &:checked, &:selected {
     color: $fg_color;
-    background-color: if($variant == 'light', $bg_color, $visit_color);
-    box-shadow: 0 2px 3px rgba(black, 0.08), inset 1px 2px 1px -1px $button_outline, inset -1px -1px 1px -1px $button_highlight;
+    background-color: $sg-control;
+    box-shadow: sg-control();
   }
 }
 
@@ -3006,8 +3006,9 @@ notebook {
   }
 
   > stack:not(:only-child) { // the :not(:only-child) is for "hidden" notebooks
-    background-color: $base_color;
+    background-color: $sg-panel;
     border-radius: 16px + $container_padding / 2;
+    box-shadow: inset 0 1px 0 $sg-inner, 0 0 0 1px $sg-edge;
   }
 
   > header {
@@ -3015,7 +3016,9 @@ notebook {
     color: $text_color;
     margin: $container_padding / 2;
     padding: 2px;
-    background-color: $fill_color;
+    // A row of tabs is a tray: a groove cut into the surface.
+    background-color: transparent;
+    box-shadow: sg-well();
     border-radius: 16px;
 
     button.flat.toggle.popup {
@@ -3163,15 +3166,10 @@ scrollbar {
       outline: none;
       transition: all 200ms linear;
 
-      @if $gnome_version == 'old' {
-        background-color: gtkmix($fg_color, $bg_color, 40%);
-        &:hover { background-color: gtkmix($fg_color, $bg_color,  30%); }
-        &:hover:active { background-color: gtkmix($fg_color, $bg_color, 50%); }
-      } @else {
-        background-color: color-mix(in srgb, $fg_color 40%, $bg_color);
-        &:hover { background-color: color-mix(in srgb, $fg_color 30%, $bg_color); }
-        &:hover:active { background-color: color-mix(in srgb, $fg_color 50%, $bg_color); }
-      }
+      // A thin bar of the hairline's own colour, on a transparent track.
+      background-color: rgba($base07, 0.11);
+      &:hover { background-color: rgba($base07, 0.18); }
+      &:hover:active { background-color: rgba($base07, 0.26); }
 
       &:disabled { background-color: transparent; }
     }
@@ -3315,14 +3313,14 @@ switch {
 
   &:active > slider {
     margin: 0 -4px 0 0;
-    background-color: transparent;
-    box-shadow: inset 1px 2px 1px -1px $selected_bg_color, inset -1px -1px 1px -1px white;
+    background-color: $sg-knob;
+    box-shadow: sg-knob();
   }
 
   &:checked:active > slider {
     margin: 0 0 0 -4px;
-    background-color: rgba(white, 0.25);
-    box-shadow: inset 1px 1px 1px -1px white, inset -1px -1px 1px -1px white;
+    background-color: $sg-knob;
+    box-shadow: sg-knob();
   }
 
   &:disabled > slider { box-shadow: none; }
@@ -3364,26 +3362,29 @@ radio {
   margin: 3px;
   padding: 1px;
   color: $fg_color;
-  background-color: $button_bg;
+  // Not yet ticked, a box is a groove: shaded under the upper lip, lit along
+  // the lower one.
+  background-color: transparent;
   transition: $button_transition;
   background-clip: padding-box;
   border: none;
-  box-shadow: none;
+  box-shadow: sg-well();
   -gtk-icon-size: 14px;
 
   &:hover {
     color: $fg_color;
-    background-color: $button_hover_bg;
+    background-color: $sg-hover;
   }
 
   &:active {
     color: $fg_color;
-    background-color: $button_active_bg;
+    background-color: $sg-hover;
   }
 
   &:disabled {
     color: $fg_color;
     background-color: $button_disabled_bg;
+    box-shadow: none;
   }
 
   &:checked, &:indeterminate {
@@ -3411,7 +3412,7 @@ radio {
 
 %check,
 check {
-  border-radius: 5px;
+  border-radius: 4px;
 
   &:active, &:checked { -gtk-icon-source: -gtk-scaled(-gtk-recolor(url("assets/scalable/checkbox-checked-symbolic.svg")),
                                                       -gtk-recolor(url("assets/scalable/checkbox-checked-symbolic@2.svg"))); }
@@ -3440,32 +3441,30 @@ scale {
   min-width: 15px;
   padding: $container_padding * 2;
 
-  // The slider is inside the trough, negative margin to make it bigger
+  // The slider is inside the trough, negative margin to make it bigger. The
+  // knob is the brightest pane there is: lit on top, shaded underneath.
   > trough > slider {
-    background-color: $selected_fg_color;
-    border: 1px solid $button_border;
+    background-color: $sg-knob;
+    border: none;
     border-radius: $circular_radius;
-    box-shadow: $shadow_2;
+    box-shadow: sg-knob();
     background-clip: padding-box;
     transition: $button_transition;
-    transition-property: background, border;
+    transition-property: background, box-shadow;
     outline: none;
 
     &:hover {
-      background-color: lighten($selected_fg_color, 3%);
-      border-color: $button_border;
-      box-shadow: $shadow_0;
+      background-color: lighten($sg-knob, 2%);
+      box-shadow: sg-knob();
     }
 
     &:active {
-      background-color: transparent;
-      border-color: $button_border;
-      box-shadow: sg-well();
+      background-color: $base06;
+      box-shadow: sg-knob();
     }
 
     &:disabled {
-      background-color: gtkmix($selected_fg_color, $base_color, 50%);
-      border-color: gtkalpha($button_border, 0.5);
+      background-color: gtkmix($sg-knob, $base_color, 50%);
       box-shadow: none;
     }
   }
@@ -3480,10 +3479,6 @@ scale {
         margin: -11px;
         min-width: 40px;
         min-height: 26px;
-        background-image: -gtk-recolor(url('assets/scalable/slider-glass.svg'));
-        background-repeat: no-repeat;
-        background-size: 40px 26px;
-        color: $selected_bg_color;
       }
     }
   }
@@ -3498,66 +3493,39 @@ scale {
         margin: -11px;
         min-width: 26px;
         min-height: 40px;
-        background-image: -gtk-recolor(url('assets/scalable/slider-glass-vertical.svg'));
-        background-repeat: no-repeat;
-        background-size: 26px 40px;  
-        color: $selected_bg_color;
       }
     }
   }
 
-  // Trough
+  // Trough — a groove: shaded under the upper lip, lit along the lower one.
   > trough {
-    $_scale_trough_bg: rgba(black, 0.2);
-
     outline-offset: 2px;
     border-radius: $circular_radius;
-    background-color: $_scale_trough_bg;
+    background-color: transparent;
+    box-shadow: sg-well();
 
-    &:disabled { background-color: gtkalpha($_scale_trough_bg, 0.65); }
-
-    //OSD troughs
-    .osd & {
-      background-color: $_scale_trough_bg;
-
-      highlight {
-        background-color: $selected_bg_color;
-      }
-    }
-
-    // Troughs in selected list-rows and infobars
-    modelbutton:hover &,
-    row:selected &,
-    infobar & {
-      background-color: transparentize(black, 0.8);
-
-      > trough > highlight {
-        background-color: $selected_fg_color;
-
-        &:disabled { background-color: gtkalpha($selected_fg_color, 0.5); }
-      }
-
-      &:disabled { background-color: transparentize(black, 0.9); }
-    }
+    &:disabled { box-shadow: none; }
   }
 
-  // The colored part of trough
+  // The filled part of trough is a pane of ink standing in the groove.
   > trough > highlight {
     border-radius: $circular_radius;
-    background-color: $selected_bg_color;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-mark();
 
     &:hover, &:active {
-      background-color: $selected_bg_color;
+      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
     }
 
-    &:disabled { background-color: gtkalpha($selected_bg_color, 0.55); }
+    &:disabled { background-color: gtkalpha($sg-ink, 0.55); box-shadow: none; }
   }
 
   // this is another differently styled part of the trough, the most relevant use case is for example
   // in media player to indicate how much video stream as been cached
   > trough > fill {
     border-radius: $circular_radius;
-    background-color: gtkalpha($selected_bg_color, 0.5);
+    background-color: gtkalpha($sg-ink, 0.4);
+    box-shadow: none;
 
     &:disabled { background-color: transparent; }
   }
@@ -3759,29 +3727,22 @@ progressbar {
     }
   }
 
-  // Moving bit
+  // Moving bit — a pane of ink standing in the groove.
   > trough > progress {
-    // min-height: $container_padding - 2px;
-    // min-width: $container_padding - 2px;
-    background-color: $progress_color;
+    background-color: rgba($sg-ink, $sg-ink-solid);
     border: none;
-    border-radius: $bt_radius;
-    box-shadow: none; //needed for clipping
-
-    row:selected &,
-    infobar & { background-color: $selected_fg_color; }
+    border-radius: $circular_radius;
+    box-shadow: sg-mark();
   }
 
-  // Trough
+  // Trough — a groove cut into the surface.
   > trough {
     min-height: $container_padding - 2px;
     min-width: $container_padding - 2px;
     border: none;
-    border-radius: $bt_radius;
-    background-color: if($variant == 'light', $button_border, transparentize(black, 0.8));
-
-    row:selected &,
-    infobar & { background-color: transparentize(black, 0.8); }
+    border-radius: $circular_radius;
+    background-color: transparent;
+    box-shadow: sg-well();
   }
 }
 
@@ -3802,33 +3763,41 @@ levelbar {
   trough {
     border: none;
     padding: $container_padding / 2;
-    border-radius: $bt_radius;
-    background-color: if($variant == 'light', $button_border, transparentize(black, 0.8));
+    border-radius: $circular_radius;
+    background-color: transparent;
+    box-shadow: sg-well();
   }
 
   &.horizontal.discrete block { margin: 0 1px; }
   &.vertical.discrete block { margin: 1px 0; }
 
+  // A filled block is a pane of ink standing in the groove; the semantic
+  // kinds are glass tinted their colour, not blocks of it.
   block:not(.empty) {
-    border: 1px solid $selected_bg_color;
-    background-color: $selected_bg_color;
-    border-radius: $bt_radius;
+    border: none;
+    background-color: rgba($sg-ink, $sg-ink-solid);
+    box-shadow: sg-mark();
+    border-radius: $circular_radius;
   }
+
   block.low {
-    border-color: $warning_color;
-    background-color: $warning_color;
+    background-color: rgba($warning_color, 0.24);
+    box-shadow: sg-tinted($warning_color);
   }
+
   block.high {
-    border-color: $selected_bg_color;
-    background-color: $selected_bg_color;
+    background-color: rgba($primary_color, 0.24);
+    box-shadow: sg-tinted($primary_color);
   }
+
   block.full {
-    border-color: $success_color;
-    background-color: $success_color;
+    background-color: rgba($success_color, 0.24);
+    box-shadow: sg-tinted($success_color);
   }
+
   block.empty {
-    background-color: if($variant=='light', gtkalpha($fg_color, 0.2), $base_color);
-    border-color: if($variant=='light', gtkalpha($fg_color, 0.2), $base_color);
+    background-color: transparent;
+    border: none;
   }
 }
 
@@ -4059,12 +4028,14 @@ listview.view {
 }
 
 %row_activatable {
+  // The one state: hovered, chosen and held open all wear the same small pane
+  // of clear glass.
   &.has-open-popup,
-  &:hover { background-color: $fill_color; }
+  &:hover { background-color: $sg-hover-faint; }
 
   &:active {
     color: $fg_color;
-    background-color: $track_color;
+    background-color: $sg-hover;
     transition-duration: 200ms;
   }
 
@@ -4076,11 +4047,12 @@ listview.view {
   &:selected {
     &, &:active {
       color: $fg_color;
-      background-color: $visit_color;
+      background-color: $sg-state;
+      box-shadow: sg-state();
     }
 
     &.has-open-popup,
-    &:hover { background-color: $track_color; }
+    &:hover { background-color: $sg-hover; box-shadow: sg-state(); }
   }
 }
 
@@ -4118,7 +4090,8 @@ row {
 
   &:selected {
     color: $fg_color;
-    background-color: $visit_color;
+    background-color: $sg-state;
+    box-shadow: sg-state();
 
     // button { @extend %selected-button; }
   }
@@ -4753,7 +4726,9 @@ calendar {
 
   > grid {
     > label.today {
-      background-color: gtkalpha($fg_color, 0.15);
+      // today is clear glass: the line of light and the hairline.
+      background-color: $sg-control;
+      box-shadow: inset 0 1px 0 $sg-control-rim, 0 0 0 1px $sg-edge;
       border-radius: 3px;
 
       &:selected {
@@ -4769,7 +4744,10 @@ calendar {
       padding: 4px;
 
       &:selected {
-        @extend %selected_items;
+        // A picked day is the ink's solid pane, and stays one under the pointer.
+        color: $sg-ink-fg;
+        background-color: rgba($sg-ink, $sg-ink-solid);
+        box-shadow: sg-mark();
         border-radius: $bt_radius;
       }
     }
@@ -5130,18 +5108,21 @@ paned {
 infobar {
   border-style: none;
 
+  // An infobar is glass tinted the colour of what it says, not a block of it.
   &.info {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $selected_bg_color;
-      selection { color: $selected_bg_color; }
+      background-color: rgba($primary_color, 0.16);
+      box-shadow: sg-tinted($primary_color);
+      selection { color: $primary_color; }
     }
   }
 
   &.question {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $suggested_color;
+      background-color: rgba($suggested_color, 0.16);
+      box-shadow: sg-tinted($suggested_color);
       selection { color: $suggested_color; }
     }
   }
@@ -5149,7 +5130,8 @@ infobar {
   &.warning {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $warning_color;
+      background-color: rgba($warning_color, 0.16);
+      box-shadow: sg-tinted($warning_color);
       selection { color: $warning_color; }
     }
   }
@@ -5157,7 +5139,8 @@ infobar {
   &.error {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $error_color;
+      background-color: rgba($error_color, 0.16);
+      box-shadow: sg-tinted($error_color);
       selection { color: $error_color; }
     }
   }
@@ -5169,7 +5152,7 @@ infobar {
     & > revealer > box,
     &:hover > revealer > box,
     &:backdrop > revealer > box {
-      color: $selected_fg_color;
+      color: $fg_color;
       caret-color: currentColor;
 
       button {
@@ -5201,24 +5184,25 @@ searchbar .close {
 // Tooltips
 //
 tooltip {
+  // A hint floats like any other popover: the thickest glass, only smaller.
   &.background {
     // background-color needs to be set this way otherwise it gets drawn twice
     // see https://bugzilla.gnome.org/show_bug.cgi?id=736155 for details.
-    background-color: $osd_bg_color;
+    background-color: $sg-popover;
     background-clip: padding-box;
-    border-radius: $mn_radius;
-    color: $osd_fg_color;
-    border: 1px solid $wm_shadow;
-    box-shadow: inset 0 0 0 1px $highlight_color;
+    border-radius: $bt_radius;
+    color: $fg_color;
+    border: none;
+    box-shadow: sg-popover();
 
     &:backdrop {
-      background-color: $osd_bg_color;
+      background-color: $sg-popover;
     }
 
     label { padding: $container_padding; }
   }
 
-  border-radius: $mn_radius;
+  border-radius: $bt_radius;
   box-shadow: none;
 
   > box {
@@ -5430,22 +5414,18 @@ window {
   &.csd {
     transition: none;
     border-radius: $wm_radius;
-    outline: 1px solid $highlight_color;
-    outline-offset: -1px;
-    box-shadow: 0 3px 6px RGB(0 0 0 / 15%),
-                0 7px 24px RGB(0 0 0 / 12%),
-                0 12px 32px RGB(0 0 0 / 8%),
-                $wm_outline;
+    outline: none;
+    // The window is a pane: rim on top, hairline all round, shade below.
+    box-shadow: sg-pane();
     margin: 0;
 
     &:backdrop {
       transition: $shadow_transition;
-      // the transparent shadow here is to enforce that the shadow extents don't
-      // change when we go to backdrop, to prevent jumping windows
-      box-shadow: 0 3px 6px RGB(0 0 0 / 10%),
-                  0 7px 24px RGB(0 0 0 / 6%),
-                  0 12px 32px transparent,
-                  $wm_outline;
+      // the same pane without the long shade, so the extents don't jump
+      box-shadow: inset 0 1px 0 $sg-rim,
+                  inset 0 0 0 1px $sg-inner,
+                  0 0 0 1px $sg-edge,
+                  0 1px 2px $sg-contact;
     }
 
     &.tiled,

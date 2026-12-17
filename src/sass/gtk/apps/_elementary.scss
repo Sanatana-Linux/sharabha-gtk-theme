@@ -284,32 +284,27 @@ window.background.csd {
             background: none;
           }
 
-          &:not(:selected):hover { background-color: if($variant == 'light', rgba(black, 0.05), rgba(white, 0.05)); }
+          &:not(:selected):hover { background-color: $sg-hover-faint; }
 
           &:selected, &:selected:hover, &:selected:focus {
             color: $fg_color;
-            background-color: $sidebar_theme_color;
+            background-color: $sg-state;
+            box-shadow: sg-state();
             &, label { color: $fg_color; }
           }
 
           image {
             color: $dark_sidebar_fg;
-            &:selected { color: $selected_fg_color; }
+            &:selected { color: $fg_color; }
             &:disabled { color: rgba($dark_sidebar_fg, 0.45); }
           }
 
           &.trough {
             color: $fg_color;
-            background-color: $button_border;
-            border-radius: $bt_radius;
+            background-color: transparent;
+            box-shadow: sg-well();
+            border-radius: $circular_radius;
             border-width: 0;
-
-            &:selected, &:selected:focus {
-              color: $selected_fg_color;
-              background-color: transparentize(black, 0.8);
-              border-radius: $bt_radius;
-              border-width: 0;
-            }
           }
         }
       }
@@ -541,15 +536,11 @@ headerbar.titlebar {
 // Gala
 .gala-notification,
 window.notification .draw-area {
-  border: 1px solid rgba(black, 0.75);
+  // The thickest glass, like any other popover.
+  border: none;
   border-radius: $wm_radius;
-  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.2),
-              0 3px 8px 2px rgba(0, 0, 0, 0.1),
-              0 5px 5px -3px rgba(0, 0, 0, 0.4),
-              0 8px 5px 1px rgba(0, 0, 0, 0.1),
-              inset 0 0 0 1px rgba(255, 255, 255, 0.08);
-  background-image: _solid($osd_bg_color);
-  background-color: transparent;
+  box-shadow: sg-popover();
+  background-color: $osd_bg_color;
 
   &, .title, .label, image {
     color: $osd_fg_color;

@@ -302,8 +302,8 @@ $dark_5:   $base00;
   $button_outline:                    if($variant == 'light', gtkmix(#ffffff, $base_color, 8%), gtkalpha(#ffffff, 0.08));
   $button_borders:                    if($variant == 'light', $button_border, $dark_borders_color);
 
-  $button_shadow: 0 6px 20px gtkalpha(#000000, if($variant == 'light', 0.1, 0.15)), inset 1px 2px 1px -1px $button_outline, inset -1px -1px 1px 0 $button_outline;
-  $button_hover_shadow: 0 8px 26px gtkalpha(#000000, if($variant == 'light', 0.15, 0.2)), inset 1px 2px 1px -1px $button_outline, inset -1px -1px 1px 0 $button_outline;
+  $button_shadow: sg-control();
+  $button_hover_shadow: sg-control();
 
   $header_bg: gtkcolor(headerbar_bg_color);
   $header_fg: gtkcolor(headerbar_fg_color);

@@ -36,14 +36,14 @@ stage {
   text-shadow: none;
   color: #d9d5df;
   border: 1px solid transparent;
-  background-color: rgba(247, 241, 255, 0.07);
+  background-color: rgba(28, 28, 28, 0.55);
   box-shadow: inset 0 1px rgba(247, 241, 255, 0.11);
 }
 
 .sound-button:focus {
   text-shadow: none;
   color: #d9d5df;
-  background-color: rgba(247, 241, 255, 0.07);
+  background-color: rgba(28, 28, 28, 0.55);
   border: 1px solid #2c2c2c;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
   border-radius: 11px;
@@ -53,7 +53,7 @@ stage {
   text-shadow: none;
   color: #f3f2f5;
   border: 1px solid transparent;
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(36, 36, 36, 0.55);
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
   border-radius: 11px;
 }
@@ -61,7 +61,7 @@ stage {
 .sound-button:hover:focus {
   text-shadow: none;
   color: #f3f2f5;
-  background-color: rgba(255, 255, 255, 0.07);
+  background-color: rgba(36, 36, 36, 0.55);
   border: 1px solid #2c2c2c;
   box-shadow: inset 0 1px rgba(255, 255, 255, 0.12);
   border-radius: 11px;
@@ -79,7 +79,7 @@ stage {
   text-shadow: none;
   color: rgba(217, 213, 223, 0.35);
   border: 1px solid rgba(12, 12, 12, 0.35);
-  background-color: rgba(247, 241, 255, 0.55);
+  background-color: rgba(28, 28, 28, 0.55);
   border-radius: 11px;
 }
 
@@ -119,14 +119,14 @@ stage {
   border-radius: 11px;
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.07);
+  background-color: rgba(28, 28, 28, 0.55);
 }
 
 .dialog-button:hover,
 .modal-dialog-button:hover {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.1);
+  background-color: rgba(64, 63, 66, 0.1);
 }
 
 .dialog-button:focus,
@@ -145,7 +145,7 @@ stage {
 .modal-dialog-button:insensitive {
   text-shadow: none;
   color: rgba(247, 241, 255, 0.35);
-  background-color: rgba(247, 241, 255, 0.85);
+  background-color: rgba(28, 28, 28, 0.85);
 }
 
 #menu-search-entry, .prompt-dialog-password-entry, .notification StEntry, .menu #notification StEntry, .popup-menu #notification StEntry, #notification StEntry {
@@ -157,18 +157,18 @@ stage {
   border-radius: 11px;
   color: #f7f1ff;
   border: 2px solid transparent;
-  background-color: rgba(247, 241, 255, 0.06);
+  background-color: rgba(28, 28, 28, 0.5);
 }
 
 #menu-search-entry:focus, .prompt-dialog-password-entry:focus, .notification StEntry:focus, .menu #notification StEntry:focus, .popup-menu #notification StEntry:focus, #notification StEntry:focus, #menu-search-entry:hover, .prompt-dialog-password-entry:hover, .notification StEntry:hover, .menu #notification StEntry:hover, .popup-menu #notification StEntry:hover, #notification StEntry:hover {
   color: #f7f1ff;
   border: 2px solid rgba(247, 241, 255, 0.4);
-  background-color: rgba(247, 241, 255, 0.06);
+  background-color: rgba(28, 28, 28, 0.5);
 }
 
 #menu-search-entry:insensitive, .prompt-dialog-password-entry:insensitive, .notification StEntry:insensitive, .menu #notification StEntry:insensitive, .popup-menu #notification StEntry:insensitive, #notification StEntry:insensitive {
   color: rgba(217, 213, 223, 0.35);
-  background-color: rgba(247, 241, 255, 0.45);
+  background-color: rgba(28, 28, 28, 0.45);
 }
 
 #menu-search-entry StIcon.capslock-warning, .prompt-dialog-password-entry StIcon.capslock-warning, .notification StEntry StIcon.capslock-warning, .menu #notification StEntry StIcon.capslock-warning, .popup-menu #notification StEntry StIcon.capslock-warning, #notification StEntry StIcon.capslock-warning {
@@ -329,7 +329,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 #Tooltip {
   border-radius: 11px;
   padding: 5px 12px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   color: #f7f1ff;
   font-size: 1em;
   font-weight: normal;
@@ -560,7 +560,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   color: #f7f1ff;
   font-size: 1em;
   padding: 0px;
-  background-color: rgba(247, 241, 255, 0.045);
+  background-color: rgba(28, 28, 28, 0.45);
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.5), 0 0 16px rgba(0, 0, 0, 0.24);
 }
 
@@ -617,8 +617,8 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .window-caption {
-  background-color: rgba(28, 28, 28, 0.96);
-  border: 1px solid rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
+  border: 1px solid rgba(12, 12, 12, 0.85);
   color: #f7f1ff;
   spacing: 25px;
   border-radius: 11px;
@@ -642,7 +642,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   padding: 5px 8px;
   -cinnamon-caption-spacing: 4px;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.06);
+  background-color: rgba(28, 28, 28, 0.5);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
@@ -1112,7 +1112,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-from-right-edge-of-screen: 20px;
   width: 34em;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
 }
 
@@ -1189,7 +1189,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-list {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   border: none;
   border-radius: 11px;
   padding: 20px;
@@ -1460,7 +1460,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   selected-color: #f7f1ff;
   selection-background-color: #2c2c2c;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.06);
+  background-color: rgba(28, 28, 28, 0.5);
   box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
 }
 
@@ -1625,7 +1625,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 #keyboard {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   border-width: 0;
   border-top-width: 1px;
   border-color: rgba(0, 0, 0, 0.4);
@@ -1649,13 +1649,13 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   box-shadow: none;
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.07);
+  background-color: rgba(28, 28, 28, 0.55);
 }
 
 .keyboard-key:hover {
   text-shadow: none;
   color: #f7f1ff;
-  background-color: rgba(247, 241, 255, 0.1);
+  background-color: rgba(64, 63, 66, 0.1);
 }
 
 .keyboard-key:active, .keyboard-key:checked {
@@ -1667,14 +1667,14 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .keyboard-key:grayed {
   text-shadow: none;
   color: rgba(247, 241, 255, 0.35);
-  background-color: rgba(247, 241, 255, 0.85);
+  background-color: rgba(28, 28, 28, 0.85);
 }
 
 .keyboard-subkeys {
   color: #f7f1ff;
   padding: 5px;
   -arrow-border-radius: 11px;
-  -arrow-background-color: rgba(28, 28, 28, 0.96);
+  -arrow-background-color: rgba(12, 12, 12, 0.85);
   -arrow-border-width: 1px;
   -arrow-border-color: rgba(0, 0, 0, 0.4);
   -arrow-base: 20px;
@@ -1862,7 +1862,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 .media-keys-osd, .osd-window, .info-osd, .dialog,
 .modal-dialog {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
   border: 1px solid black;
   border-radius: 37.5px;
@@ -2460,16 +2460,16 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .workspace-graph .workspace .windows {
-  -active-window-background: rgba(255, 255, 255, 0.045);
+  -active-window-background: rgba(66, 66, 66, 0.45);
   -active-window-border: rgba(0, 0, 0, 0.8);
-  -inactive-window-background: rgba(255, 255, 255, 0.045);
+  -inactive-window-background: rgba(66, 66, 66, 0.45);
   -inactive-window-border: rgba(0, 0, 0, 0.8);
 }
 
 .workspace-graph .workspace:active .windows {
-  -active-window-background: rgba(255, 255, 255, 0.045);
+  -active-window-background: rgba(79, 79, 79, 0.45);
   -active-window-border: rgba(0, 0, 0, 0.8);
-  -inactive-window-background: rgba(255, 255, 255, 0.045);
+  -inactive-window-background: rgba(41, 41, 41, 0.45);
   -inactive-window-border: rgba(0, 0, 0, 0.8);
 }
 
@@ -2599,7 +2599,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .desklet-with-borders {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   padding: 12px;
   padding-bottom: 16px;
 }
@@ -2610,7 +2610,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .desklet-with-borders-and-header {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   border-radius: 6px;
   border-radius-topleft: 0;
   border-radius-topright: 0;
@@ -2624,7 +2624,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .desklet-header {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   border-radius: 0;
   border-radius-topleft: 6px;
   border-radius-topright: 6px;
@@ -2640,7 +2640,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .photoframe-box {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(12, 12, 12, 0.85);
   padding: 12px;
   padding-bottom: 16px;
 }

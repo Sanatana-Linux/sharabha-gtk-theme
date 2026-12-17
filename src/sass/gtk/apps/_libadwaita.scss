@@ -423,19 +423,22 @@ headerbar > windowhandle > box viewswitcher {
   margin: 0;
 
   &:hover {
-    color: $hint_fg_color;
-    background-color: $divider_color;
+    color: $fg_color;
+    background-color: $sg-hover-faint;
+    box-shadow: none;
   }
 
   &:active {
     color: $fg_color;
-    background-color: $active_color;
+    background-color: $sg-hover;
+    box-shadow: none;
   }
 
+  // The open tab is a pane lying in the tray: clear glass, lit along its top.
   &:checked, &:selected {
     color: $fg_color;
-    background-color: if($variant == 'light', $bg_color, $visit_color);
-    box-shadow: 0 2px 3px rgba(black, 0.08), inset 1px 2px 1px -1px $button_outline, inset -1px -1px 1px -1px $button_highlight;
+    background-color: $sg-control;
+    box-shadow: sg-control();
   }
 }
 
