@@ -2417,7 +2417,7 @@ notebook {
   padding: 0;
 
   &.frame {
-    border: 1px solid $sg-edge;
+    border: 1px solid $solid_borders_color;
     border-radius: 16px + $container_padding / 2;
 
     > stack > .frame {

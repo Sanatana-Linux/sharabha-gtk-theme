@@ -10,6 +10,14 @@
 
 set -euo pipefail
 
+# Run isolated from the user's desktop: no Wayland socket, and a private
+# session bus so the GtkApplication never registers on the live session.
+if [ -z "${SHARABHA_VISUAL_ISOLATED:-}" ]; then
+	export SHARABHA_VISUAL_ISOLATED=1
+	unset WAYLAND_DISPLAY DBUS_SESSION_BUS_ADDRESS
+	exec dbus-run-session -- bash "$0" "$@"
+fi
+
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 HERE="$ROOT/tests/visual"
 MODE="report"
@@ -81,13 +89,13 @@ export XDG_DATA_DIRS="/run/current-system/sw/share:/usr/share"
 export GTK_THEME=sharabha-gtk-theme
 export GTK_A11Y=none
 export NO_AT_BRIDGE=1
+# Force X11 so GTK renders on the Xvfb above. With Wayland preferred the
+# window opens on the live session and Xvfb captures an empty black root.
+export GDK_BACKEND=x11
 
 STATUS=0
 for version in 3 4; do
 	echo "==> rendering GTK$version"
-	# kill the previous toolkit's window so the capture never sees a stale
-	# or overlapping window from the earlier iteration
-	[ -n "${APP_PID:-}" ] && kill "$APP_PID" 2>/dev/null || true
 	"$WORK/demo-gtk$version" >"$WORK/gtk$version.log" 2>&1 &
 	APP_PID=$!
 

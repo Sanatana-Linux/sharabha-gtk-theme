@@ -19,6 +19,7 @@
           xorg-server
           xdpyinfo
           xdotool
+          dbus
           dejavu_fonts
           fontconfig
         ];

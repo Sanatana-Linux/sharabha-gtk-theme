@@ -106,12 +106,10 @@
     box-shadow: inset 0 1px 0 $sg-control-rim;
   }
   @else if $t==checked {
-    // A toggle that is on wears the one state: clear glass, not a pane of
-    // ink. Ink is for the action that asks to be pressed.
-    color: $fg_color;
-    background-color: $sg-state;
+    color: $sg-ink-fg;
+    background-color: rgba($sg-ink, $sg-ink-solid);
     border-color: transparent;
-    box-shadow: sg-state();
+    box-shadow: sg-primary();
   }
   @else if $t==insensitive {
     color: $disabled_fg_color;
