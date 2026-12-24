@@ -2350,24 +2350,8 @@ headerbar stackswitcher > button.text-button {
   padding: 3px 15px;
 }
 
-headerbar stackswitcher > button:not(:first-child) {
-  border-width: 0 0 0 1px;
-  border-style: none solid none none;
-  border-image: linear-gradient(to bottom, transparent 16%, rgba(247, 241, 255, 0.07) 16%, rgba(247, 241, 255, 0.07) 84%, transparent 84%) 0 0 0 1/0 0 0 1px stretch;
-}
-
-headerbar stackswitcher > button:hover, headerbar stackswitcher > button:active, headerbar stackswitcher > button:checked {
-  border-image: none;
-}
-
 headerbar stackswitcher.linked:not(.vertical) > button, headerbar stackswitcher.linked:not(.vertical) > button:first-child, headerbar stackswitcher.linked:not(.vertical) > button:last-child {
   border-radius: 9999px;
-}
-
-headerbar stackswitcher > button:hover + button,
-headerbar stackswitcher > button:active + button,
-headerbar stackswitcher > button:checked + button {
-  border-image: none;
 }
 
 headerbar popover entry {
@@ -2801,9 +2785,9 @@ treeview.view > header > button {
   background-color: transparent;
   background-image: none;
   box-shadow: none;
-  border-style: none solid none none;
   border-radius: 0;
-  border-image: linear-gradient(to bottom, transparent 20%, rgba(247, 241, 255, 0.11) 20%, rgba(247, 241, 255, 0.11) 80%, transparent 80%) 0 1 0 0/0 1px 0 0 stretch;
+  border-style: none;
+  border-right: 1px solid rgba(247, 241, 255, 0.11);
 }
 
 columnview.view > header > button:hover,
@@ -2831,7 +2815,6 @@ treeview.view > header > button:disabled {
 columnview.view > header > button:last-child,
 treeview.view > header > button:last-child {
   border-right-style: none;
-  border-image: none;
 }
 
 columnview.view button.dnd, columnview.view button.dnd:selected, columnview.view button.dnd:hover, columnview.view button.dnd:active,
@@ -6940,14 +6923,7 @@ clamp.large .category-tile:not(.category-tile-iconless) {
 }
 
 .review-row .vote-buttons button:not(:first-child) {
-  border-image: linear-gradient(to top, rgba(247, 241, 255, 0.11), rgba(247, 241, 255, 0.11)) 0 0 0 1/5px 0 5px 1px;
-}
-
-.review-row .vote-buttons button:hover,
-.review-row .vote-buttons button:active,
-.review-row .vote-buttons button:hover + button,
-.review-row .vote-buttons button:active + button {
-  border-image: none;
+  border-left: 1px solid rgba(247, 241, 255, 0.11);
 }
 
 review-bar {
@@ -7937,20 +7913,6 @@ headerbar > windowhandle > box viewswitcher > button.toggle {
   min-height: 0;
   font-weight: 500;
   border-radius: 9999px;
-}
-
-headerbar > windowhandle > box viewswitcher > button.toggle:not(:first-child) {
-  border-width: 0 0 0 1px;
-  border-style: none solid none none;
-  border-image: linear-gradient(to bottom, transparent 16%, rgba(247, 241, 255, 0.07) 16%, rgba(247, 241, 255, 0.07) 84%, transparent 84%) 0 0 0 1/0 0 0 1px stretch;
-}
-
-headerbar > windowhandle > box viewswitcher > button.toggle:hover, headerbar > windowhandle > box viewswitcher > button.toggle:active, headerbar > windowhandle > box viewswitcher > button.toggle:checked {
-  border-image: none;
-}
-
-headerbar > windowhandle > box viewswitcher > button.toggle:hover + button, headerbar > windowhandle > box viewswitcher > button.toggle:active + button, headerbar > windowhandle > box viewswitcher > button.toggle:checked + button {
-  border-image: none;
 }
 
 tabbar tabbox > tab,

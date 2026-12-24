@@ -1089,16 +1089,10 @@ clamp.large .category-tile:not(.category-tile-iconless) {
   margin-right: -1px;
 }
 
-// this is the separator between yes and no vote buttons, gtk+ 3.20 only
+// Separator between the yes and no vote buttons: a plain hairline, not a
+// gradient border-image.
 .review-row .vote-buttons button:not(:first-child) {
-  border-image: linear-gradient(to top, $borders_color, $borders_color) 0 0 0 1 / 5px 0 5px 1px;
-}
-
-.review-row .vote-buttons button:hover,
-.review-row .vote-buttons button:active,
-.review-row .vote-buttons button:hover + button,
-.review-row .vote-buttons button:active + button {
-  border-image: none;
+  border-left: 1px solid $borders_color;
 }
 
 review-bar {

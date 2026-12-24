@@ -1637,20 +1637,8 @@ headerbar {
         padding: $container_padding / 2 $container_padding * 2.5;
       }
 
-      &:not(:first-child) {
-        border-width: 0 0 0 1px;
-        border-style: none solid none none;
-        border-radius: 0;
-        border-image: linear-gradient(to bottom,
-                                      transparent 16%,
-                                      $light_borders_color 16%,
-                                      $light_borders_color 84%,
-                                      transparent 84%) 0 0 0 1 / 0 0 0 1px stretch;
-      }
-
-      &:hover, &:active, &:checked {
-        border-image: none;
-      }
+      // No gradient divider between switcher buttons: each button is its
+      // own glass pane on hover / checked, which already separates them.
     }
 
     &.linked:not(.vertical) > button {
@@ -1659,9 +1647,6 @@ headerbar {
       }
     }
 
-    button:hover + button,
-    button:active + button,
-    button:checked + button { border-image: none; }
   }
 
   // Headerbar Switches
@@ -2087,13 +2072,10 @@ treeview.view {
       background-color: $base_color;
       background-image: none;
       box-shadow: none;
-      border-style: none solid none none;
       border-radius: 0;
-      border-image: linear-gradient(to bottom,
-                                    $base_color 20%,
-                                    transparentize(if($variant == 'light', black, white), 0.89) 20%,
-                                    transparentize(if($variant == 'light', black, white), 0.89) 80%,
-                                    $base_color 80%) 0 1 0 0 / 0 1px 0 0 stretch;
+      // A plain hairline between column headers, not a gradient.
+      border-style: none;
+      border-right: 1px solid transparentize(if($variant == 'light', black, white), 0.89);
 
       &:hover {
         color: $fg_color;
@@ -2113,7 +2095,6 @@ treeview.view {
 
       &:last-child {
         border-right-style: none;
-        border-image: none;
       }
     }
   }
