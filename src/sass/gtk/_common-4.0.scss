@@ -5376,6 +5376,47 @@ stackswitcher {
   }
 }
 
+// A stackswitcher outside a headerbar (mshell menus, settings pages,
+// anything that tabs inside a pane): the §12 capsule in the theme's own
+// glass — a clear-glass track, flat segments, and the one state pane on
+// the active segment. Left to the generic button chrome the active tab
+// wore the ink flood (black text on a light slab under a dark shadow —
+// it reads black-on-dark-grey): ink is for the action that asks to be
+// pressed; a selection wears the state. The headerbar's own rules keep
+// their transparent track and sizing.
+stackswitcher {
+  background-color: $sg-control;
+  border-radius: $circular_radius;
+  padding: $container_padding / 2;
+  box-shadow: sg-control();
+
+  > button {
+    color: $alt_fg_color;
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+
+    &:hover {
+      color: $fg_color;
+      background-color: $sg-hover;
+    }
+
+    // Listed after :hover so a hovered checked segment keeps the pane.
+    &:checked,
+    &:checked:hover {
+      color: $fg_color;
+      background-color: $sg-state;
+      box-shadow: sg-state();
+    }
+
+    &:disabled {
+      color: gtkalpha($fg_color, 0.35);
+      background-color: transparent;
+      box-shadow: none;
+    }
+  }
+}
+
 shortcuts-section { margin: 20px; }
 
 //
