@@ -1,0 +1,11 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "instructions": [
+    ".opencode/rules/gtk-theme-core.md",
+    ".opencode/rules/gtk-theme-visual-safety.md",
+    ".opencode/rules/gtk-theme-verification.md"
+  ],
+  "plugins": [
+    "./tools/gtk-theme-tools"
+  ]
+}
