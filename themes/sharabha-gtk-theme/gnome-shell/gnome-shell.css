@@ -1034,7 +1034,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .candidate-popup-content, .modal-dialog {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -1126,7 +1126,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(28, 28, 28, 0.5);
+  background: rgba(70, 70, 70, 0.65);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -2694,7 +2694,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-banner .notification-icon {
@@ -2924,7 +2924,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -2953,7 +2953,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -2962,13 +2962,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -2977,7 +2977,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -3207,7 +3207,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -3230,7 +3230,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -3273,7 +3273,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -5380,7 +5380,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -5472,7 +5472,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(28, 28, 28, 0.5);
+  background: rgba(70, 70, 70, 0.65);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -7040,7 +7040,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-banner .notification-icon {
@@ -7270,7 +7270,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -7299,7 +7299,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -7308,13 +7308,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -7323,7 +7323,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -7553,7 +7553,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -7576,7 +7576,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -7619,7 +7619,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -8396,7 +8396,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -9389,7 +9389,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -9481,7 +9481,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(28, 28, 28, 0.5);
+  background: rgba(70, 70, 70, 0.65);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -11049,7 +11049,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-banner .notification-icon {
@@ -11279,7 +11279,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -11308,7 +11308,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -11317,13 +11317,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -11332,7 +11332,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -11562,7 +11562,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -11585,7 +11585,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -11628,7 +11628,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -12683,7 +12683,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 20px;
   padding: 12px;
   margin: 8px 28px 0;
@@ -12807,7 +12807,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -12936,7 +12936,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -12995,7 +12995,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -13047,7 +13047,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -14040,7 +14040,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -14132,7 +14132,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(28, 28, 28, 0.5);
+  background: rgba(70, 70, 70, 0.65);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -15700,7 +15700,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-banner .notification-icon {
@@ -15930,7 +15930,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -15959,7 +15959,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -15968,13 +15968,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -15983,7 +15983,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -16213,7 +16213,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -16236,7 +16236,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -16279,7 +16279,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -17445,7 +17445,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -17574,7 +17574,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -17633,7 +17633,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -17685,7 +17685,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -18678,7 +18678,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -18770,7 +18770,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(28, 28, 28, 0.5);
+  background: rgba(70, 70, 70, 0.65);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -20231,7 +20231,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -20260,7 +20260,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -20269,13 +20269,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -20284,7 +20284,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -20514,7 +20514,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -20537,7 +20537,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -20580,7 +20580,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -21644,7 +21644,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-banner, .notification-banner:hover, .notification-banner:active {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-buttons-bin {
@@ -22266,7 +22266,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -22395,7 +22395,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -22454,7 +22454,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -22506,7 +22506,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -24726,7 +24726,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -24755,7 +24755,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -24764,13 +24764,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -24779,7 +24779,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -25009,7 +25009,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -25032,7 +25032,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -25075,7 +25075,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -25854,7 +25854,7 @@ StWidget.focused .app-grid-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 24px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -26410,7 +26410,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-banner, .notification-banner:hover, .notification-banner:active {
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
 }
 
 .notification-buttons-bin {
@@ -27032,7 +27032,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -27161,7 +27161,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -27220,7 +27220,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -27331,7 +27331,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -29551,7 +29551,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(28, 28, 28, 0.45);
+  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -29580,7 +29580,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -29589,13 +29589,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.55);
+  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -29604,7 +29604,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.6);
+  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -29834,7 +29834,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -29857,7 +29857,7 @@ StEntry StLabel.hint-text {
   border: none;
   box-shadow: none;
   color: #bab6c0 !important;
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   background-gradient-direction: none !important;
 }
 
@@ -29900,7 +29900,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(12, 12, 12, 0.85) !important;
+  background-color: rgba(48, 48, 48, 0.9) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -30679,7 +30679,7 @@ StWidget.focused .app-grid-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 24px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -31269,7 +31269,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 8px;
   padding: 4px;
   color: #d9d5df;
-  background-color: rgba(12, 12, 12, 0.85);
+  background-color: rgba(48, 48, 48, 0.9);
   border: 1px solid rgba(0, 0, 0, 0.75);
   text-shadow: none;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
@@ -31877,7 +31877,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -32006,7 +32006,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -32065,7 +32065,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -32176,7 +32176,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.96);
+  background-color: rgba(28, 28, 28, 0.8);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -32338,11 +32338,11 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.dashtodock #dash {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
 }
 
 #dashtodockContainer #dash {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
 }
 
 #dashtodockContainer #dash .app-well-app-running-dot {
@@ -32354,11 +32354,11 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.opaque #dash {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
 }
 
 #dashtodockContainer.transparent #dash {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
 }
 
 #dashtodockContainer:overview #dash {
@@ -32379,7 +32379,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.extended:overview #dash, #dashtodockContainer.opaque.extended:overview #dash, #dashtodockContainer.transparent.extended:overview #dash {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
 }
 
 #dashtodockContainer.running-dots .dash-item-container > StButton, #dashtodockContainer.dashtodock .dash-item-container > StButton {
@@ -32415,7 +32415,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dash:desktop {
-  background-color: rgba(28, 28, 28, 0.45);
+  background-color: rgba(60, 60, 60, 0.4);
 }
 
 .openweather-button, .openweather-button-action, .openweather-menu-button-container, .openweather-button-box {
@@ -32520,7 +32520,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
   border-radius: 18px;
   border: 1px solid rgba(0, 0, 0, 0.35);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -32751,7 +32751,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer #dash .dash-background {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
@@ -32957,7 +32957,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock .dash-background {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
@@ -33181,7 +33181,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer #dash .dash-background {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
   border: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
@@ -33391,7 +33391,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock .dash-background {
-  background-color: rgba(28, 28, 28, 0.55);
+  background-color: rgba(85, 85, 85, 0.72);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }

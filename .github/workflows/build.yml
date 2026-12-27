@@ -128,6 +128,33 @@ jobs:
 
           echo "All artifacts validated successfully."
 
+      - name: Validate packaged theme variants
+        run: |
+          root=themes/sharabha-gtk-theme
+          for f in \
+            gtk-2.0/gtkrc \
+            gtk-3.0/gtk.css \
+            gtk-4.0/gtk.css \
+            gnome-shell/gnome-shell.css \
+            cinnamon/cinnamon.css \
+            metacity-1/metacity-theme-3.xml \
+            xfwm4/themerc; do
+            test -s "$root/$f" || { echo "ERROR: missing packaged variant: $f"; exit 1; }
+          done
+          test -s "$root/unity/metacity-theme-3.xml" || { echo "ERROR: missing Unity variant"; exit 1; }
+          cmp src/main/gtk-2.0/gtkrc "$root/gtk-2.0/gtkrc"
+          cmp src/main/gtk-3.0/gtk-Dark.css "$root/gtk-3.0/gtk.css"
+          cmp src/main/gtk-4.0/gtk-Dark.css "$root/gtk-4.0/gtk.css"
+          cmp src/main/gnome-shell/gnome-shell-Dark.css "$root/gnome-shell/gnome-shell.css"
+          cmp src/main/cinnamon/cinnamon-Dark.css "$root/cinnamon/cinnamon.css"
+          cmp src/main/metacity-1/metacity-theme-3.xml "$root/metacity-1/metacity-theme-3.xml"
+          cmp src/main/xfwm4/themerc "$root/xfwm4/themerc"
+          for svg in src/main/xfwm4/*.svg; do
+            cmp "$svg" "$root/xfwm4/$(basename "$svg")"
+          done
+          test -L "$root/unity/metacity-theme-3.xml"
+          test "$(readlink "$root/unity/metacity-theme-3.xml")" = ../metacity-1/metacity-theme-3.xml
+
       - name: Assemble release/ directory
         run: |
           # Mirror the nix install layout into release/sharabha-gtk-theme/ so the

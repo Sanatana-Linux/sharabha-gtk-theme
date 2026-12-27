@@ -1,7 +1,8 @@
 # Solid Glass — GTK Theme Specification
 
 A port of [Solid Glass](https://deeplethe.github.io/solid-glass) ([source](https://github.com/deeplethe/solid-glass))
-to GTK 3, GTK 4, GNOME Shell and Cinnamon, built on this repository's SCSS pipeline.
+to GTK 3, GTK 4, GNOME Shell and Cinnamon, with GTK2 and window-manager variants using
+the matching palette and flat-state fallback where their formats permit.
 
 Source of truth: `src/solid-glass.css` in the upstream repo, read 2026-12-04. Every colour in
 this document was converted from that file's `oklch()` values to sRGB with the standard
@@ -11,6 +12,10 @@ conversion is checkable; nothing here is estimated.
 
 Scope: replace this theme's skeuomorphic material (stitched gradients, bevels, repeating-linear
 brushes) with the glass material, keeping the repository's file layout and build.
+
+GTK2 is a compatibility fallback: its theme engine cannot provide alpha compositing,
+backdrop blur, or CSS box shadows. Its static `gtkrc` therefore shares the glass palette,
+flat surfaces, and restrained rim/state semantics, but does not reproduce modern glass effects.
 
 ### Where the repo stands today
 

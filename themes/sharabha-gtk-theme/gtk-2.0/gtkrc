@@ -110,9 +110,8 @@ style "button" {
   engine "murrine" {
     roundness          = 6
     contrast           = 0.6
-    reliefstyle        = 1
+    reliefstyle        = 0
     border_shades      = { 1.0, 0.85 }
-    gradient_shades    = { 1.0, 0.95 }
     text_shade         = 1.0
   }
 }
@@ -137,8 +136,6 @@ style "entry" {
 
   engine "murrine" {
     roundness      = 4
-    glowstyle      = 1
-    glow_shade     = 1.1
     border_shades  = { 1.05, 0.85 }
   }
 }
@@ -186,7 +183,6 @@ style "range" {
     scrollbar_style        = 0
     stepper_style          = 0
     colorize_scrollbar     = TRUE
-    gradient_shades        = { 1.0, 0.95 }
     border_shades          = { 0.95, 0.80 }
     contrast               = 0.6
     highlight_shade        = 1.0
@@ -216,9 +212,6 @@ style "progressbar" {
   engine "murrine" {
     roundness        = 9999
     border_shades    = { 1.0, 0.85 }
-    gradient_shades  = { 1.0, 0.90 }
-    glowstyle        = 1
-    glow_shade       = 1.05
     contrast         = 0.6
   }
 }
@@ -241,7 +234,6 @@ style "notebook" {
 
   engine "murrine" {
     roundness      = 4
-    gradient_shades  = { 1.0, 0.95 }
   }
 }
 

@@ -1979,25 +1979,8 @@ headerbar .stack-switcher > button.text-button {
   padding: 3px 15px;
 }
 
-headerbar .stack-switcher > button:not(:first-child) {
-  border-width: 0 0 0 1px;
-  border-style: none solid none none;
-  border-radius: 0;
-  border-image: linear-gradient(to bottom, transparent 16%, rgba(247, 241, 255, 0.07) 16%, rgba(247, 241, 255, 0.07) 84%, transparent 84%) 0 0 0 1/0 0 0 1px stretch;
-}
-
-headerbar .stack-switcher > button:hover, headerbar .stack-switcher > button:active, headerbar .stack-switcher > button:checked {
-  border-image: none;
-}
-
 headerbar .stack-switcher.linked:not(.vertical) > button, headerbar .stack-switcher.linked:not(.vertical) > button:first-child, headerbar .stack-switcher.linked:not(.vertical) > button:last-child {
   border-radius: 9999px;
-}
-
-headerbar .stack-switcher button:hover + button,
-headerbar .stack-switcher button:active + button,
-headerbar .stack-switcher button:checked + button {
-  border-image: none;
 }
 
 headerbar switch:backdrop {
@@ -2365,9 +2348,9 @@ treeview.view > header > button {
   background-color: #1c1c1c;
   background-image: none;
   box-shadow: none;
-  border-style: none solid none none;
   border-radius: 0;
-  border-image: linear-gradient(to bottom, #1c1c1c 20%, rgba(255, 255, 255, 0.11) 20%, rgba(255, 255, 255, 0.11) 80%, #1c1c1c 80%) 0 1 0 0/0 1px 0 0 stretch;
+  border-style: none;
+  border-right: 1px solid rgba(255, 255, 255, 0.11);
 }
 
 treeview.view > header > button:hover {
@@ -2388,7 +2371,6 @@ treeview.view > header > button:disabled {
 
 treeview.view > header > button:last-child {
   border-right-style: none;
-  border-image: none;
 }
 
 treeview.view button.dnd, treeview.view button.dnd:selected, treeview.view button.dnd:hover, treeview.view button.dnd:active,
