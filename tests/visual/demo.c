@@ -106,6 +106,7 @@ static void add_row(GtkWidget *parent, GtkWidget *child) {
 
 static GtkWidget *section(const char *title, GtkWidget *content) {
   GtkWidget *frame = gtk_frame_new(NULL);
+  add_class(frame, "card");
   GtkWidget *b = box(GTK_ORIENTATION_VERTICAL, 6);
   GtkWidget *label = gtk_label_new(title);
   gtk_label_set_xalign(GTK_LABEL(label), 0.0);

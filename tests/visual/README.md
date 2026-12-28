@@ -21,10 +21,17 @@ make visual-baseline   # render + rewrite baseline/ (use after intentional chang
 | Inputs | entry, password entry, spin button, scale, dropdown |
 | State | progress bar, level bar, check, radio, switch |
 | Containers | notebook tabs, list rows (normal + selected), stack switcher |
+| Surfaces | card-class frames, panel surface, menu popover, message/modal CSS contracts |
 | Text | text view, selection colours |
 
 Not covered: GTK2 (murrine), GNOME Shell, Cinnamon, XFWM4, Metacity. Those need a
 live session or a shell harness, not a widget window.
+
+`make surface-contract-test` checks the compiled GTK3/GTK4 CSS and GTK2 `gtkrc`
+for the dark alpha, translucent pane/modal surfaces, opaque gray button states,
+11px controls, and slider well/knob recipes. It complements screenshots: the
+contract check catches missing selector/token output, while the isolated visual
+harness catches rendered regressions.
 
 ## How it runs
 

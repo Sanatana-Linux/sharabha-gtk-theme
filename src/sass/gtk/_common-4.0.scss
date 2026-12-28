@@ -925,31 +925,37 @@ button {
   }
 
   &.card {
-    background-color: $fill_color;
+    color: $fg_color;
+    background-color: $sg-card;
     background-clip: padding-box;
+    border: none;
+    border-radius: $po_radius;
+    box-shadow: sg-pane();
     font-weight: inherit;
     padding: $container_padding;
     transition: $button_transition;
 
     &:hover {
-      background-image: image(gtkalpha(currentColor, 0.03));
+      background-color: $sg-card;
+      background-image: none;
     }
 
     &.keyboard-activating,
     &:active {
-      background-image: image(gtkalpha(currentColor, 0.08));
+      background-color: $sg-card;
+      background-image: none;
     }
 
     &:checked {
-      background-color: $fill_color;
-      background-image: image(gtkalpha(currentColor, 0.1));
+      background-color: $sg-card;
+      background-image: none;
 
-      &:hover { background-image: image(gtkalpha(currentColor, 0.13)); }
+      &:hover { background-image: none; }
 
       &.keyboard-activating,
-      &:active { background-image: image(gtkalpha(currentColor, 0.19)); }
+      &:active { background-image: none; }
 
-      &.has-open-popup { background-image: image(gtkalpha(currentColor, 0.13)); }
+      &.has-open-popup { background-image: none; }
     }
 
     &:drop(active) {
@@ -1031,8 +1037,7 @@ button {
     &:disabled { @include button(osd-insensitive); }
 
     &.flat {
-      @include button(undecorated);
-      box-shadow: none;
+      @include button(osd);
 
       &:hover { @include button(osd-hover); }
 
@@ -1055,8 +1060,7 @@ button {
       @include button(suggested_destructive, $b_color, $b_fg);
 
       &.flat {
-        @include button(undecorated);
-        color: $b_color;
+        @include button(flat-normal);
       }
 
       &:hover {
@@ -1068,9 +1072,11 @@ button {
         box-shadow: none;
       }
 
+      &.flat:hover { @include button(flat-hover); }
+      &.flat:active, &.flat:checked { @include button(flat-active); }
+
       &.flat:disabled {
-        @include button(undecorated);
-        color: $disabled_fg_color;
+        @include button(flat-insensitive);
       }
 
       &:disabled { @include button(insensitive); }
@@ -3254,22 +3260,22 @@ switch {
   &:hover { background-color: $sg-hover; }
 
   &:checked {
-    // On is ink, and the knob goes dark so it reads against it.
-    background-color: rgba($sg-ink, $sg-ink-solid);
-    box-shadow: sg-ink-small();
+    // On remains a gray raised control; the knob stays light for contrast.
+    background-color: $sg-state;
+    box-shadow: sg-control();
     transition: background-color 0.1s, box-shadow 0;
 
     &:hover {
-      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      background-color: $sg-hover;
     }
 
     &:active {
-      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
-      box-shadow: sg-ink-small-pressed();
+      background-color: $base02;
+      box-shadow: sg-control-pressed();
     }
 
     &:backdrop {
-      background-color: rgba($sg-ink, 0.20);
+      background-color: rgba($sg-state, 0.45);
       box-shadow: none;
     }
   }
@@ -3288,7 +3294,7 @@ switch {
 
   &:checked > slider {
     margin: 2px 2px 2px -6px;
-    background-color: $sg-ink-fg;
+    background-color: $sg-knob;
   }
 
   &:checked:disabled > slider { animation: none; }
@@ -3826,6 +3832,14 @@ frame {
     border-radius: $mn_radius - 2px;
     box-shadow: none;
   }
+}
+
+frame.card,
+.frame.card {
+  background-color: $sg-card;
+  border: none;
+  border-radius: $po_radius;
+  box-shadow: sg-pane();
 }
 
 scrolledwindow {
@@ -5580,4 +5594,27 @@ popover.entry-completion > contents {
 
 statusbar {
   padding: $container_padding $container_padding * 2;
+}
+
+// Shared fallback for ordinary flat actions and active toggle buttons.
+button.flat:not(.link),
+headerbar button.flat:not(.link) {
+  @include button(flat-normal);
+
+  &:hover { @include button(flat-hover); }
+  &:active { @include button(flat-active); }
+  &:checked,
+  &:checked:hover { @include button(flat-checked); }
+  &:disabled { @include button(flat-insensitive); }
+  &:checked:disabled { @include button(flat-insensitive-checked); }
+}
+
+button.toggle:checked:not(.flat) {
+  color: $fg_color;
+  background-color: $sg-state;
+  background-image: none;
+  box-shadow: sg-control();
+
+  &:hover { background-color: $sg-hover; }
+  &:active { background-color: $base02; box-shadow: sg-control-pressed(); }
 }

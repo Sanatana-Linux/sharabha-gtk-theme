@@ -13,8 +13,9 @@
 // A pane never keeps a border: its hairline is the ring, because a border and a
 // ring together read as a double outline.
 //
-// GTK cannot blur what is behind a widget, so this is Solid Glass's own
-// reduced-transparency branch: translucent fills, rim and shade intact.
+// GTK cannot blur what is behind a widget. GTK surfaces stay translucent;
+// compositor blur is configured independently. Interactive controls are solid
+// so their raised material remains legible over any backdrop.
 //
 
 $sg-light: $variant == 'light';
@@ -22,9 +23,9 @@ $sg-light: $variant == 'light';
 // ---- Page and panes ---------------------------------------------------------
 
 $sg-page:      if($sg-light, $base06, $base00);
-$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba(#3c3c3c, 0.40));
-$sg-card:      if($sg-light, rgba($base07, 0.60), rgba(#3c3c3c, 0.55));
-$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba(#303030, 0.90));
+$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base01, 0.72));
+$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base01, 0.82));
+$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base01, 0.94));
 $sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base00, 0.60));
 
 // ---- The finish -------------------------------------------------------------
@@ -40,14 +41,14 @@ $sg-lift:      if($sg-light, rgba($base03, 0.14), rgba($base00, 0.22));
 $sg-popover-edge:  if($sg-light, rgba($base03, 0.22), $sg-edge);
 $sg-popover-under: if($sg-light, rgba($base03, 0.16), transparent);
 
-// ---- Small things made of clear glass ---------------------------------------
+// ---- Solid controls and their shared states ---------------------------------
 
-$sg-control:      if($sg-light, rgba(white, 0.55),   rgba(#555555, 0.72));
+$sg-control:      if($sg-light, $base07, $base03);
 $sg-control-rim:  if($sg-light, rgba(white, 0.80),   rgba($base07, 0.16));
-$sg-state:        if($sg-light, rgba($base03, 0.09), rgba(#555555, 0.85));
+$sg-state:        if($sg-light, rgba($base03, 0.09), $base03);
 $sg-state-rim:    if($sg-light, rgba(white, 0.85),   rgba($base07, 0.20));
 $sg-state-edge:   if($sg-light, rgba($base03, 0.13), rgba($base07, 0.06));
-$sg-hover:        if($sg-light, rgba($base03, 0.10), rgba(#5a5a5a, 0.88));
+$sg-hover:        if($sg-light, rgba($base03, 0.10), $base04);
 $sg-hover-faint:  if($sg-light, rgba($base03, 0.055), rgba(#4a4a4a, 0.70));
 
 // ---- The ink: what a primary action is painted in ---------------------------
@@ -62,7 +63,7 @@ $sg-ink-edge:   if($sg-light, rgba($base00, 0.30), rgba($base07, 0.26));
 
 // ---- Fields, grooves, knobs -------------------------------------------------
 
-$sg-field:       if($sg-light, rgba(white, 0.60),   rgba(#464646, 0.65));
+$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base01, 0.92));
 $sg-field-rim:   if($sg-light, white,               rgba($base07, 0.18));
 $sg-field-edge:  if($sg-light, rgba($base03, 0.14), rgba($base07, 0.08));
 $sg-well-shade:  if($sg-light, rgba($base03, 0.14), rgba($base00, 0.38));
@@ -91,11 +92,18 @@ $sg-knob-shade:  if($sg-light, rgba($base03, 0.30), rgba($base00, 0.55));
           0 6px 16px -6px $sg-lift;
 }
 
-// A small thing of clear glass: a button, a chip, a key.
+// A solid raised control: opaque fill, lit upper rim, hairline and contact shade.
 @function sg-control() {
   @return inset 0 1px 0 $sg-control-rim,
           0 0 0 1px $sg-edge,
           0 1px 2px $sg-contact;
+}
+
+// A pressed control sits down into its surface instead of retaining a raised edge.
+@function sg-control-pressed() {
+  @return inset 0 1px 0 $sg-control-rim,
+          0 0 0 1px $sg-edge,
+          0 1px 1px $sg-contact;
 }
 
 // A pane of ink: the primary button. Lit on top, shaded along its foot.
@@ -184,19 +192,13 @@ $sg-knob-shade:  if($sg-light, rgba($base03, 0.30), rgba($base00, 0.55));
 // decides which.
 
 @function sg-action-fill($c, $hover: false) {
-  @if $c == $sg-ink {
-    @return if($hover, rgba($sg-ink, $sg-ink-solid - 0.10), rgba($sg-ink, $sg-ink-solid));
-  }
-  @return rgba($c, if($hover, 0.24, 0.16));
+  @return if($hover, $sg-hover, $sg-control);
 }
 
 @function sg-action-fg($c) {
-  @return if($c == $sg-ink, $sg-ink-fg, $fg_color);
+  @return $fg_color;
 }
 
 @function sg-action-shadow($c, $pressed: false) {
-  @if $c == $sg-ink {
-    @return if($pressed, sg-primary-pressed(), sg-primary());
-  }
-  @return if($pressed, inset 0 1px 0 rgba($c, 0.30), sg-destructive($c));
+  @return if($pressed, sg-control-pressed(), sg-control());
 }

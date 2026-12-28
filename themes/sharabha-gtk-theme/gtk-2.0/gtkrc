@@ -91,16 +91,16 @@ style "toplevel" {
 }
 
 # ---------------------------------------------------------------------------
-# Buttons — skeu-friendly flat fallback
+# Buttons — solid gray fill with Murrine's restrained raised rim
 # ---------------------------------------------------------------------------
 style "button" {
   xthickness   = 8
   ythickness   = 4
 
-  bg[NORMAL]      = "#2c2c2c"
-  bg[PRELIGHT]    = "#3c3c3c"
-  bg[ACTIVE]      = "#1c1c1c"
-  bg[INSENSITIVE] = "#0c0c0c"
+  bg[NORMAL]      = "#59575f"
+  bg[PRELIGHT]    = "#8b888f"
+  bg[ACTIVE]      = "#2c2c2c"
+  bg[INSENSITIVE] = "#2c2c2c"
 
   fg[NORMAL]      = "#f7f1ff"
   fg[PRELIGHT]    = "#f7f1ff"
@@ -108,10 +108,12 @@ style "button" {
   fg[INSENSITIVE] = "#59575f"
 
   engine "murrine" {
-    roundness          = 6
+    roundness          = 11
     contrast           = 0.6
     reliefstyle        = 0
-    border_shades      = { 1.0, 0.85 }
+    gradient_shades    = { 1.0, 1.0, 1.0, 1.0 }
+    lightborder_shade  = 1.12
+    border_shades      = { 1.05, 0.82 }
     text_shade         = 1.0
   }
 }
@@ -174,8 +176,8 @@ style "menu-item" = "menu" {
 # ---------------------------------------------------------------------------
 style "range" {
   bg[NORMAL]    = "#2c2c2c"
-  bg[PRELIGHT]  = "#3c3c3c"
-  bg[ACTIVE]    = "#555566"
+  bg[PRELIGHT]  = "#59575f"
+  bg[ACTIVE]    = "#8b888f"
 
   engine "murrine" {
     roundness              = 9999
@@ -204,8 +206,8 @@ style "menubar" = "toolbar" { }
 # ---------------------------------------------------------------------------
 style "progressbar" {
   bg[NORMAL]      = "#2c2c2c"
-  bg[PRELIGHT]    = "#3c3c3c"
-  bg[SELECTED]    = "#555566"
+  bg[PRELIGHT]    = "#59575f"
+  bg[SELECTED]    = "#59575f"
 
   fg[PRELIGHT]    = "#f7f1ff"
 
@@ -217,8 +219,8 @@ style "progressbar" {
 }
 
 style "scale" = "progressbar" {
-  bg[NORMAL]      = "#555566"
-  bg[PRELIGHT]    = "#66667b"
+  bg[NORMAL]      = "#59575f"
+  bg[PRELIGHT]    = "#8b888f"
 }
 
 # ---------------------------------------------------------------------------
@@ -267,6 +269,17 @@ style "handlebox" = "statusbar" { }
 style "frame" {
   bg[NORMAL]      = "#1c1c1c"
   fg[NORMAL]      = "#bab6c0"
+
+  engine "murrine" {
+    roundness      = 14
+    lightborder_shade = 1.12
+    border_shades  = { 1.05, 0.85 }
+  }
+}
+
+style "dialog" = "toplevel" {
+  bg[NORMAL] = "#1c1c1c"
+  fg[NORMAL] = "#d9d5df"
 }
 
 # ---------------------------------------------------------------------------
@@ -303,6 +316,8 @@ class "GtkToolbar"          style "toolbar"
 class "GtkHandleBox"         style "handlebox"
 class "GtkStatusbar"         style "statusbar"
 class "GtkFrame"            style "frame"
+class "GtkDialog"           style "dialog"
+class "GtkMessageDialog"    style "dialog"
 class "GtkNotebook"         style "notebook"
 class "GtkRange"            style "range"
 class "GtkScale"            style "scale"

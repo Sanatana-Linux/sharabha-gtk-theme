@@ -83,7 +83,48 @@ visual-baseline:
 		echo "visual-baseline needs sassc, gtk3/gtk4 dev headers, Xvfb, xdotool, ImageMagick"; exit 2; \
 	fi
 
+surface-contract-test:
+	@set -eu; \
+	for version in 3.0 4.0; do \
+		css="src/main/gtk-$$version/gtk-Dark.css"; \
+		test -f "$$css" || { echo "missing compiled $$css; run make build first" >&2; exit 1; }; \
+		for expected in '#2c2c2c' '#59575f' '#8b888f'; do \
+			grep -Fq "$$expected" "$$css" || { echo "GTK$$version missing $$expected" >&2; exit 1; }; \
+		done; \
+		grep -Eq 'rgba\(12, 12, 12, 0\.667\)' "$$css" || { echo "GTK$$version missing #0c0c0caa window surface" >&2; exit 1; }; \
+		grep -Eq 'rgba\(28, 28, 28, 0\.72\)' "$$css" || { echo "GTK$$version missing translucent panel" >&2; exit 1; }; \
+		grep -Eq 'rgba\(28, 28, 28, 0\.82\)' "$$css" || { echo "GTK$$version missing translucent card" >&2; exit 1; }; \
+		grep -Eq 'rgba\(28, 28, 28, 0\.94\)' "$$css" || { echo "GTK$$version missing translucent modal/popover" >&2; exit 1; }; \
+		grep -Fq 'border-radius: 11px' "$$css" || { echo "GTK$$version missing 11px controls" >&2; exit 1; }; \
+		grep -Fq '#d9d5df' "$$css" || { echo "GTK$$version missing raised slider knob" >&2; exit 1; }; \
+		grep -Eq 'rgba\(12, 12, 12, 0\.38\)' "$$css" || { echo "GTK$$version missing recessed slider well" >&2; exit 1; }; \
+		if [ "$$version" = 3.0 ]; then \
+			grep -Fq 'messagedialog' "$$css" || { echo "GTK3 missing modal styling" >&2; exit 1; }; \
+			grep -Fq '.card' "$$css" || { echo "GTK3 missing card styling" >&2; exit 1; }; \
+		else \
+			grep -Fq 'window.dialog.message' "$$css" || { echo "GTK4 missing modal styling" >&2; exit 1; }; \
+			grep -Fq 'frame.card' "$$css" || { echo "GTK4 missing card styling" >&2; exit 1; }; \
+		fi; \
+		grep -Fq 'button.flat:not(.link)' "$$css" || { echo "GTK$$version missing solid flat-button state" >&2; exit 1; }; \
+	done; \
+	grep -Fq 'roundness          = 11' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[NORMAL]      = "#59575f"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[PRELIGHT]  = "#59575f"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[PRELIGHT]    = "#8b888f"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[ACTIVE]    = "#8b888f"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'border_shades      = { 1.05, 0.82 }' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'gradient_shades    = { 1.0, 1.0, 1.0, 1.0 }' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'class "GtkDialog"           style "dialog"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'class "GtkFrame"            style "frame"' src/main/gtk-2.0/gtkrc; \
+	for source in src/sass/gtk/_drawing-3.0.scss src/sass/gtk/_drawing-4.0.scss; do \
+		sed -n '/@mixin button(/,/^}/p' "$$source" | grep -Fq 'background-image: none;' || { echo "$$source does not clear GTK button-face images" >&2; exit 1; }; \
+		if sed -n '/@mixin button(/,/^}/p' "$$source" | grep -Eq 'linear-gradient|background-image:.*gradient'; then \
+			echo "$$source has a gradient in the generic button recipe" >&2; exit 1; \
+		fi; \
+	done; \
+	echo "GTK2/GTK3/GTK4 surface contracts pass."
+
 clean:
 	-make -C src clean
 
-.PHONY: all build install uninstall _get_version _get_tag clean visual-test visual-baseline
+.PHONY: all build install uninstall _get_version _get_tag clean visual-test visual-baseline surface-contract-test

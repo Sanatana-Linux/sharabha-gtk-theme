@@ -275,6 +275,15 @@ $maximized_radius_style: 0 0 $maximized_radius $maximized_radius;
   &.solid-csd { border-radius: 0; }
 }
 
+// Cards use the same dark translucent pane in GTK3 and GTK4.
+.card {
+  color: $fg_color;
+  background-color: $sg-card;
+  border: none;
+  border-radius: $po_radius;
+  box-shadow: sg-pane();
+}
+
 .popup.background {
   background-color: transparent; // without this menus transparency doesn't work
 }
@@ -849,8 +858,7 @@ button {
     &:disabled { @include button(osd-insensitive); }
 
     &.flat {
-      @include button(undecorated);
-      box-shadow: none;
+      @include button(osd);
 
       &:hover { @include button(osd-hover); }
 
@@ -873,8 +881,7 @@ button {
       @include button(suggested_destructive, $b_color, $b_fg);
 
       &.flat {
-        @include button(undecorated);
-        color: $b_color;
+        @include button(flat-normal);
       }
 
       &:hover {
@@ -885,9 +892,11 @@ button {
         @include button(suggested_destructive, darken($b_color, 5%), $b_fg);
       }
 
+      &.flat:hover { @include button(flat-hover); }
+      &.flat:active, &.flat:checked { @include button(flat-active); }
+
       &.flat:disabled {
-        @include button(undecorated);
-        color: $disabled_fg_color;
+        @include button(flat-insensitive);
       }
 
       &:disabled { @include button(insensitive); }
@@ -2649,27 +2658,27 @@ switch {
   &:hover { background-color: $sg-hover; }
 
   &:checked {
-    // On is ink, and the knob goes dark so it reads against it.
-    background-color: rgba($sg-ink, $sg-ink-solid);
-    box-shadow: sg-ink-small();
+    // On remains a gray raised control; the knob stays light for contrast.
+    background-color: $sg-state;
+    box-shadow: sg-control();
     transition: background-color 0.1s, box-shadow 0;
 
     &:hover {
-      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
+      background-color: $sg-hover;
     }
 
     &:active {
-      background-color: rgba($sg-ink, $sg-ink-solid - 0.08);
-      box-shadow: sg-ink-small-pressed();
+      background-color: $base02;
+      box-shadow: sg-control-pressed();
     }
 
     &:disabled {
-      background-color: rgba($sg-ink, 0.25);
+      background-color: rgba($sg-state, 0.5);
       box-shadow: none;
     }
 
     &:backdrop {
-      background-color: rgba($sg-ink, 0.20);
+      background-color: rgba($sg-state, 0.45);
       box-shadow: none;
     }
   }
@@ -2688,7 +2697,7 @@ switch {
 
   &:checked slider {
     margin: 2px 2px 2px -6px;
-    background-color: $sg-ink-fg;
+    background-color: $sg-knob;
   }
 
   &:disabled slider {
@@ -3208,6 +3217,14 @@ frame > border.flat,
   border-style: none;
 }
 
+frame.card > border,
+.frame.card {
+  background-color: $sg-card;
+  border: none;
+  border-radius: $po_radius;
+  box-shadow: sg-pane();
+}
+
 scrolledwindow {
   viewport.frame { // avoid double borders when viewport inside scrolled window
     border: none;
@@ -3459,7 +3476,7 @@ calendar {
 // Dialogs
 //
 
-$messagedialog_bg: if($trans == 'true', rgba($bg_color, 0.97), $bg_color);
+$messagedialog_bg: if($trans == 'true', $sg-popover, $bg_color);
 
 messagedialog { // Message Dialog styling
   &.background { background-color: $messagedialog_bg; }
@@ -4306,4 +4323,27 @@ treeview.view:selected:focus {
   color: $fg_color;
   background-color: $sg-state;
   box-shadow: sg-state();
+}
+
+// Shared fallback for ordinary flat actions and active toggle buttons.
+button.flat:not(.link),
+headerbar button.flat:not(.link) {
+  @include button(flat-normal);
+
+  &:hover { @include button(flat-hover); }
+  &:active { @include button(flat-active); }
+  &:checked,
+  &:checked:hover { @include button(flat-checked); }
+  &:disabled { @include button(flat-insensitive); }
+  &:checked:disabled { @include button(flat-insensitive-checked); }
+}
+
+button.toggle:checked:not(.flat) {
+  color: $fg_color;
+  background-color: $sg-state;
+  background-image: none;
+  box-shadow: sg-control();
+
+  &:hover { background-color: $sg-hover; }
+  &:active { background-color: $base02; box-shadow: sg-control-pressed(); }
 }

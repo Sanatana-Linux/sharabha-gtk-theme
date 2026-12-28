@@ -58,12 +58,13 @@ same rim, same hairline. No component invents its own selected state.
 3. **All colour maths happens in Sass.** Emit plain `rgba()`. Do not rely on `color-mix()`,
    `oklch()` or `shade()` — support differs across GTK 3.24, GTK 4.x and libadwaita, and a theme
    that renders differently per minor version is not a design system.
-4. **Ink is ink.** The primary/suggested button is the foreground colour at 86–88% opacity, not a
-   brand hue. Brand teal is for status and accent, never for a large fill.
+4. **Controls stay gray and solid.** Suggested/destructive states may change their semantic text or
+   marker, but they do not replace the raised gray face with a translucent accent fill.
 5. **Motion means something is running.** No movement to decorate. Transitions only on state.
 6. **Two themes, one material.** Light and dark differ in token values only; every shadow recipe is
    identical.
-7. **The reduced-transparency variant is the base case** (see §3). GTK cannot blur.
+7. **GTK translucency and compositor blur are separate.** GTK supplies dark translucent
+   surfaces; the compositor supplies backdrop blur.
 
 ---
 
@@ -71,7 +72,7 @@ same rim, same hairline. No component invents its own selected state.
 
 | Upstream feature | GTK reality | Substitute |
 |---|---|---|
-| `backdrop-filter: blur(26px) saturate(180%)` | No backdrop blur in GTK 3 or 4. GNOME Shell blur is compositor-side and not reachable from a theme. | Use the upstream **reduced-transparency** branch as the default: translucent fills, rim and shadow intact, no blur. Upstream ships this branch itself (`prefers-reduced-transparency: reduce`), so it is a first-class look, not a degradation. |
+| `backdrop-filter: blur(26px) saturate(180%)` | GTK theme CSS does not configure backdrop blur. | Keep GTK surfaces translucent and configure blur in the active compositor. Validate each separately. |
 | `oklch()` | Not parsed by GTK 3; version-dependent in GTK 4. | Precomputed sRGB (§5). |
 | `color-mix(in oklch, …)` | Not portable. | Sass `mix()` / `rgba()` at build time. |
 | `::before` / `::after` | Not supported. | Drop: the rule-with-words separator, the progress sweep pseudo-element. |
@@ -79,13 +80,14 @@ same rim, same hairline. No component invents its own selected state.
 | `filter: drop-shadow()` | Not supported. | Charts: plain fills with a 1px hairline ring; no top light. |
 | `background-clip: padding-box` | No equivalent. | Ring shadows are drawn at the padding edge by default — the reason rule 2 exists. |
 | `prefers-reduced-motion` | No media queries. | Ship motion off by default in the `-Accessibility` variants only. |
-| Window translucency | Requires a compositor and an app that does not paint opaque. | Keep the existing `$trans` option; default `'true'`. Where it fails, the pre-composited fallbacks in §6.2 are used. |
+| Window translucency | Requires a compositor and an app that does not paint opaque. | GTK3/4 window surface target is `rgba(12,12,12,0.667)` (`#0c0c0caa`). GTK2 is a flat compatibility fallback. |
 
 ---
 
 ## 4. Geometry
 
-The radii are Solid Glass's: 11px for a control, 14px for a pane, 25px for a window.
+The radii are Solid Glass's: 11px for a control, 14px for a pane, 25px for a window. GTK2 uses
+Murrine's closest static equivalent; it cannot reproduce GTK3/4 box shadows or alpha.
 
 | Radius | px | Sass var | Used by |
 |---|---:|---|---|
@@ -125,10 +127,10 @@ The repo builds `*-Dark.scss` only.
 
 | Token | Source | Emit |
 |---|---|---|
-| `$sg-page` | base00 | `#0c0c0c` |
-| `$sg-panel` | base07 @ 4.5% | `rgba(247,241,255,.045)` |
-| `$sg-card` | base02 @ 46% | `rgba(44,44,44,.46)` |
-| `$sg-popover` | base01 @ 96% | `rgba(28,28,28,.96)` |
+| `$window_bg` | base00 @ 66.7% | `rgba(12,12,12,.667)` (`#0c0c0caa`) |
+| `$sg-panel` | base01 @ 72% | `rgba(28,28,28,.72)` |
+| `$sg-card` | base01 @ 82% | `rgba(28,28,28,.82)` |
+| `$sg-popover` | base01 @ 94% | `rgba(28,28,28,.94)` |
 | `$sg-sidebar` | base00 @ 50% | `rgba(12,12,12,.50)` |
 | `$sg-rim` | base07 @ 16% | `rgba(247,241,255,.16)` |
 | `$sg-inner` | base07 @ 4% | `rgba(247,241,255,.04)` |
@@ -139,12 +141,12 @@ The repo builds `*-Dark.scss` only.
 | `$sg-lift` | base00 @ 22% | `rgba(12,12,12,.22)` |
 | `$sg-popover-edge` | = edge | `rgba(247,241,255,.06)` |
 | `$sg-popover-under` | none | `transparent` |
-| `$sg-control` | base07 @ 7% | `rgba(247,241,255,.07)` |
-| `$sg-control-rim` | base07 @ 11% | `rgba(247,241,255,.11)` |
-| `$sg-state` | = control | `rgba(247,241,255,.07)` |
-| `$sg-state-rim` | = control-rim | `rgba(247,241,255,.11)` |
+| `$sg-control` | base03 | `#59575f` (opaque) |
+| `$sg-control-rim` | base07 @ 16% | `rgba(247,241,255,.16)` |
+| `$sg-state` | base03 | `#59575f` (opaque) |
+| `$sg-state-rim` | base07 @ 20% | `rgba(247,241,255,.20)` |
 | `$sg-state-edge` | = edge | `rgba(247,241,255,.06)` |
-| `$sg-hover` | base07 @ 8% | `rgba(247,241,255,.08)` |
+| `$sg-hover` | base04 | `#8b888f` (opaque) |
 | `$sg-hover-faint` | base07 @ 4% | `rgba(247,241,255,.04)` |
 | `$sg-ink` | base07 | `#f7f1ff` |
 | `$sg-ink-fg` | base00 | `#0c0c0c` |
@@ -153,7 +155,7 @@ The repo builds `*-Dark.scss` only.
 | `$sg-ink-under` | base00 @ 22% | `rgba(12,12,12,.22)` |
 | `$sg-ink-inner` | base00 @ 7% | `rgba(12,12,12,.07)` |
 | `$sg-ink-edge` | base07 @ 26% | `rgba(247,241,255,.26)` |
-| `$sg-field` | base07 @ 6% | `rgba(247,241,255,.06)` |
+| `$sg-field` | base01 @ 92% | `rgba(28,28,28,.92)` |
 | `$sg-field-rim` | base07 @ 15% | `rgba(247,241,255,.15)` |
 | `$sg-field-edge` | base07 @ 8% | `rgba(247,241,255,.08)` |
 | `$sg-well-shade` | base00 @ 38% | `rgba(12,12,12,.38)` |
@@ -175,11 +177,11 @@ Role tokens in `src/sass/_colors.scss`:
 | `$warning_color` | `#ff9e64` | `$error_color` | `#fc618d` |
 | `$success_color` | `#7ed6a8` | `$link_color` | `#8fa6e0` |
 | `$drop_target_color` | `#7ed6a8` | `$disabled_fg_color` | `rgba(217,213,223,.35)` |
-| `$header_bg` | `rgba(247,241,255,.045)` | `$header_fg` | `#f7f1ff` |
-| `$menu_bg` | `rgba(28,28,28,.96)` | `$dialog_bg_color` | `rgba(28,28,28,.96)` |
-| `$osd_bg_color` | `rgba(28,28,28,.96)` | `$dark_sidebar_bg` | `rgba(12,12,12,.50)` |
-| `$entry_bg` | `rgba(247,241,255,.06)` | `$entry_border` | `rgba(247,241,255,.08)` |
-| `$button_bg` | `rgba(247,241,255,.07)` | `$button_hover_bg` | `rgba(247,241,255,.08)` |
+| `$header_bg` | `rgba(28,28,28,.72)` | `$header_fg` | `#f7f1ff` |
+| `$menu_bg` | `rgba(28,28,28,.94)` | `$dialog_bg_color` | `rgba(28,28,28,.94)` |
+| `$osd_bg_color` | `rgba(28,28,28,.94)` | `$dark_sidebar_bg` | `rgba(12,12,12,.50)` |
+| `$entry_bg` | `rgba(28,28,28,.92)` | `$entry_border` | `rgba(247,241,255,.08)` |
+| `$button_bg` | `#59575f` | `$button_hover_bg` | `#8b888f` |
 | `$wm_border` | `rgba(12,12,12,.75)` | `$wm_shadow` | `rgba(12,12,12,.60)` |
 
 ### 5.2 Light — supported in Sass, not built
@@ -214,6 +216,21 @@ Role tokens: `$bg_color #d9d5df`, `$fg_color #59575f`, `$base_color #f7f1ff`,
 `$selected_bg_color #2c2c2c`, `$selected_fg_color #f7f1ff`, `$suggested_color #0c0c0c`,
 `$progress_color #0c0c0c`.
 
+### 5.4 Surface acceptance contract
+
+- GTK3/GTK4 windows use the dark translucent `#0c0c0caa` page fill. Mandir owns backdrop blur;
+  GTK CSS does not claim to provide it.
+- Panels, cards, menus, popovers, and modal surfaces use the dark translucent surface ladder above,
+  with pane/popover rim, hairline, and shade recipes. Controls are never clear glass.
+- Normal, hover, pressed, checked, suggested, and destructive buttons use opaque Sanatana gray
+  faces and the raised Mandir-style rim/hairline/contact treatment. Pressed controls lose lift.
+- Sliders use a recessed dark trough, light gray raised knob, and finished active fill. Inputs stay
+  dark and substantially opaque with a visible upper rim.
+- GTK2 uses the same gray palette and 11px control geometry where Murrine permits; alpha, GTK CSS
+  shadows, and compositor blur are unsupported there and are not claimed as verified.
+- Generic button faces have no gradient. Narrow non-button effects (such as attention markers) are
+  judged independently and must not leak into ordinary button states.
+
 There are no light-mode ambient radial gradients. The page is flat.
 
 ### 5.3 The reconciliation rule
@@ -241,8 +258,8 @@ Concretely:
   used for rows, menu items and tab states.
 - `$primary_color` is `base0C` (cyan) and is used for **markers** — the attention dot, bookmark rows,
   toggle checks, progress — never as a large fill.
-- Ink (suggested action, checked button, switch-on, checkbox-on, progress) is `base07` on dark and
-  `base00` on light, at 86–88% alpha, with `$sg-ink-fg` as the text/mark colour.
+- Ink remains available for progress and selected marks; suggested/destructive buttons and switch
+  tracks use opaque gray surface states instead of an ink fill.
 
 ---
 
@@ -271,14 +288,14 @@ inset layers first, then the hairline ring, then the drop shadows.
           0 6px 16px -6px $sg-lift;
 }
 
-// A small thing of clear glass: a button, a chip, a key.
+// A solid gray control: opaque fill, lit upper rim, hairline and contact shade.
 @function sg-control() {
   @return inset 0 1px 0 $sg-control-rim,
           0 0 0 1px $sg-edge,
           0 1px 2px $sg-contact;
 }
 
-// A pane of ink: the primary button.
+// A pane of ink: retained for progress and selected marks, not button faces.
 @function sg-primary() {
   @return inset 0 1px 0 $sg-ink-rim,
           inset 0 -1px 0 $sg-ink-under,
@@ -330,18 +347,15 @@ shadow layer is dropped (`sg-primary-pressed`): the pane sits down.
 One mixin serves both, and the colour decides which look it gets:
 
 ```scss
-@function sg-action-fill($c, $hover: false) {
-  @if $c == $sg-ink {
-    @return rgba($sg-ink, if($hover, $sg-ink-solid - .10, $sg-ink-solid));
-  }
-  @return rgba($c, if($hover, .24, .16));
+@function sg-action-fill($c, $hover: false) { @return if($hover, $sg-hover, $sg-control); }
+@function sg-action-fg($c) { @return $fg_color; }
+@function sg-action-shadow($c, $pressed: false) {
+  @return if($pressed, sg-control-pressed(), sg-control());
 }
-@function sg-action-fg($c)     { @return if($c == $sg-ink, $sg-ink-fg, $fg_color); }
-@function sg-action-shadow($c) { @return if($c == $sg-ink, sg-primary(), sg-tinted($c)); }
 ```
 
-`button.suggested-action` gets `$sg-ink` and is therefore a pane of ink; `button.destructive-action`
-gets `$base08` and is therefore glass tinted with the colour of failure.
+Suggested and destructive buttons retain their semantic selectors while sharing the opaque gray
+control fill and pressed/hover finish.
 
 ### 6.2 Opaque fallback
 
@@ -358,18 +372,18 @@ Each row is the complete treatment. Fill and shadows come from §6.
 
 | Component | Fill | Shadows | Radius |
 |---|---|---|---|
-| window / page | `$sg-page` | — | `$wm_radius` (maximized: square) |
+| window / page | `$window_bg` (`rgba($sg-page,.667)`) | — | `$wm_radius` (maximized: square) |
 | headerbar | `$sg-panel` | `inset 0 -1px 0 $sg-edge` | top corners `$wm_radius` |
 | sidebar | `$sg-sidebar` | `inset -1px 0 0 $sg-edge` | none |
-| card / frame / list box | `$sg-panel` | `sg-pane()` | `$bd_radius` |
+| card / frame / list box | `$sg-card` | `sg-pane()` | `$po_radius` |
 | popover, menu, dialog, tooltip | `$sg-popover` | `sg-popover()` | `$po_radius` |
 | button (normal) | `$sg-control` | `sg-control()` | `$control_radius` |
-| button (suggested) | `rgba($sg-ink, .86)`, text `$sg-ink-fg` | `sg-primary()` | `$control_radius` |
-| button (destructive) | `rgba($base08, .16)`, text `$fg_color` | `sg-tinted($base08)` | `$control_radius` |
+| button (flat / header / OSD) | `$sg-control` | `sg-control()` | `$control_radius` |
+| button (suggested / destructive) | `$sg-control` | `sg-control()` | `$control_radius` |
 | entry, spinbutton, search | `$sg-field`, border `$sg-field-edge` | `sg-field()` | `$control_radius` |
 | switch track (off) | `$sg-field` | `sg-well()` | pill |
-| switch track (on) | `rgba($sg-ink, .86)` | `sg-primary()` / `sg-ink-small()` | pill |
-| switch / slider thumb | `$sg-knob` (off) / `$sg-ink-fg` (on) | `sg-knob()` | pill |
+| switch track (on) | `$sg-state` | `sg-control()` | pill |
+| switch / slider thumb | `$sg-knob` (off and on) | `sg-knob()` | pill |
 | checkbox / radio (off) | `$sg-control` | none | 5px / pill |
 | checkbox / radio (on) | `rgba($sg-ink, .86)`, mark `$sg-ink-fg` | `sg-ink-small()` | 5px / pill |
 | notebook tab (selected) | `$sg-control` | `sg-control()` | `$control_radius` |
@@ -440,7 +454,7 @@ static rather than fake it with opacity.
 | GTK 4 | `outline` for focus. `box-shadow` on popovers works; do not set both border and ring. |
 | GTK 3 | Focus via `box-shadow` ring. `box-shadow` is clipped by the parent allocation — popover shadows need the popover's own window node, and may still clip at the screen edge. Accept it; do not compensate with a border. |
 | libadwaita | Named colours map to `$bg_color`, `$base_color`, `$header_bg`, `$menu_bg`, `$dialog_bg_color`, `$selected_bg_color`, `$selected_fg_color`, `$primary_color`, `$dark_sidebar_bg`, `$success_color`, `$warning_color`, `$error_color`. The `--blue-*` … `--brown-*` ramps are generated by `accent-ramp()` from base08–base0F. libadwaita paints its own opaque backgrounds in some widgets; the theme must not fight it — where it does, drop the translucency for that widget rather than adding a border. |
-| GNOME Shell | Panel `$sg-panel` with `inset 0 -1px 0 $sg-edge`; popup menus `sg-popover()`; dash `$sg-control` + `sg-control()`. Shell has no blur reachable from CSS — same reduced-transparency rule. |
+| GNOME Shell | Panel `$sg-panel` with `inset 0 -1px 0 $sg-edge`; popup menus `sg-popover()`; dash `$sg-control` + `sg-control()`. Shell backdrop blur remains compositor-owned. |
 | Cinnamon | Same as Shell. Menu applet, panel, tooltips use the same recipes. |
 | GTK 2 | Out of scope. Leave the existing pixmap engine; note in the README that GTK 2 does not carry the material. |
 

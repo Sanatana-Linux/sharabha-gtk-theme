@@ -177,12 +177,12 @@ $entry_disabled_bg:                 rgba($sg-field, 0.5);
 $entry_border:                      $sg-field-edge;
 $entry_highlight:                   $sg-focus;
 
-// Button colors — clear glass; the ink is for suggested actions only
+// Button colors — opaque gray faces with shared raised and pressed states
 $button_bg:                         $sg-control;
 $button_hover_bg:                   $sg-hover;
 $button_active_bg:                  $sg-hover;
 $button_checked_bg:                 $sg-state;
-$button_disabled_bg:                rgba($sg-control, 0.5);
+$button_disabled_bg:                $base02;
 
 $button_border:                     transparent;
 
