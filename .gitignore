@@ -2,6 +2,8 @@
 # (Durable knowledge under .opencode/context/ is intentionally tracked.)
 .opencode/state/
 .opencode/cache/
+# Local code-search indexes generated while browsing the vendored source snapshots.
+.opencode/context/vendor/**/.opencode/state/vector/codesearch/
 
 # Nix build output symlinks (created by `nix build`)
 result
