@@ -327,6 +327,7 @@ static GtkWidget *menu_button(void) {
 static void activate(GtkApplication *app, gpointer data) {
   (void)data;
   GtkWidget *win = gtk_application_window_new(app);
+  gtk_window_set_title(GTK_WINDOW(win), "Sharabha visual reference");
   gtk_window_set_default_size(GTK_WINDOW(win), 1440, 900);
 
   GtkWidget *header = gtk_header_bar_new();

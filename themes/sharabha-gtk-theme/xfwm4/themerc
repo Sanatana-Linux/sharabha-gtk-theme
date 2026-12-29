@@ -4,8 +4,8 @@
 #   bg       #1c1c1c
 #   bg-light #2c2c2c
 #   fg       #f7f1ff
-#   fg-muted #bab6c0
-#   accent   #555566
+#   fg-muted #bababa
+#   accent   #555555
 
 # Defaults ---------------------------------------------------------------
 active_text_alpha=255
@@ -37,7 +37,7 @@ title_extended_active=true
 active_color=#1c1c1c
 inactive_color=#0c0c0c
 active_text_color=#f7f1ff
-inactive_text_color=#bab6c0
-active_border_color=#555566
+inactive_text_color=#bababa
+active_border_color=#555555
 inactive_border_color=#1c1c1c
 active_title_shadow=#0c0c0c

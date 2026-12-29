@@ -51,7 +51,7 @@ for tool in sassc pkg-config cc Xvfb import magick xdotool; do
 done
 
 rm -rf "$WORK"
-mkdir -p "$WORK" "$SHOTS" "$BASELINE"
+mkdir -p "$WORK" "$WORK/config" "$WORK/cache" "$SHOTS" "$BASELINE"
 
 echo "==> compiling GTK3/GTK4 CSS"
 sassc -M -t expanded "$ROOT/src/main/gtk-3.0/gtk-Dark.scss" "$ROOT/src/main/gtk-3.0/gtk-Dark.css"
@@ -84,8 +84,10 @@ for _ in $(seq 50); do
 done
 
 export DISPLAY=":$DISPLAY_NUM"
+export XDG_CONFIG_HOME="$WORK/config"
+export XDG_CACHE_HOME="$WORK/cache"
 export XDG_DATA_HOME="$WORK/prefix/share"
-export XDG_DATA_DIRS="/run/current-system/sw/share:/usr/share"
+export XDG_DATA_DIRS="$WORK/prefix/share:/run/current-system/sw/share:/usr/share"
 export GTK_THEME=sharabha-gtk-theme
 export GTK_A11Y=none
 export NO_AT_BRIDGE=1
@@ -96,20 +98,42 @@ export GDK_BACKEND=x11
 STATUS=0
 for version in 3 4; do
 	echo "==> rendering GTK$version"
+	out="$SHOTS/gtk$version.png"
+	rm -f "$out"
 	"$WORK/demo-gtk$version" >"$WORK/gtk$version.log" 2>&1 &
 	APP_PID=$!
 
+	WINDOW_ID=""
 	for _ in $(seq 100); do
-		if xdotool search --onlyvisible --name "Sharabha" >/dev/null 2>&1 &&
-			xdotool search --onlyvisible --name "Sharabha" | xargs -r -n1 xdotool windowmap >/dev/null 2>&1; then
+		WINDOW_ID="$(xdotool search --onlyvisible --class "demo-gtk$version" 2>/dev/null | head -n1 || true)"
+		if [ -n "$WINDOW_ID" ]; then
 			break
 		fi
 		sleep 0.1
 	done
-	sleep 1 # let the first frame settle
+	if [ -z "$WINDOW_ID" ]; then
+		echo "    GTK$version demo did not map a visible window; refusing to compare a blank or stale capture" >&2
+		cat "$WORK/gtk$version.log" >&2
+		kill "$APP_PID" 2>/dev/null || true
+		wait "$APP_PID" 2>/dev/null || true
+		APP_PID=""
+		STATUS=1
+		continue
+	fi
+	echo "    mapped window $WINDOW_ID: $(xdotool getwindowname "$WINDOW_ID")"
+	sleep 2 # let the first GTK4 frame and font/layout work settle
 
-	out="$SHOTS/gtk$version.png"
-	import -window root "$WORK/gtk$version-raw.png"
+	import -window "$WINDOW_ID" "$WORK/gtk$version-raw.png"
+	mean="$(magick "$WORK/gtk$version-raw.png" -format '%[fx:mean]' info:)"
+	if ! awk -v m="$mean" 'BEGIN { exit !(m > 0.005) }'; then
+		echo "    GTK$version capture is blank (mean=$mean); refusing to compare it" >&2
+		cat "$WORK/gtk$version.log" >&2
+		kill "$APP_PID" 2>/dev/null || true
+		wait "$APP_PID" 2>/dev/null || true
+		APP_PID=""
+		STATUS=1
+		continue
+	fi
 	magick "$WORK/gtk$version-raw.png" -crop "${WIDTH}x${HEIGHT}+0+0" +repage "$out"
 	kill "$APP_PID" 2>/dev/null || true
 	wait "$APP_PID" 2>/dev/null || true
@@ -118,6 +142,12 @@ for version in 3 4; do
 
 	if grep -qiE 'gtk-?(warning|critical|error)' "$WORK/gtk$version.log"; then
 		echo "    runtime warnings in $WORK/gtk$version.log"
+	fi
+	if grep -qiE 'Theme parser error|Gtk-CRITICAL' "$WORK/gtk$version.log"; then
+		echo "    GTK$version CSS parser/critical errors; refusing to accept this render" >&2
+		cat "$WORK/gtk$version.log" >&2
+		STATUS=1
+		continue
 	fi
 
 	ref="$BASELINE/gtk$version.png"

@@ -4,7 +4,8 @@ A port of [Solid Glass](https://deeplethe.github.io/solid-glass) ([source](https
 to GTK 3, GTK 4, GNOME Shell and Cinnamon, with GTK2 and window-manager variants using
 the matching palette and flat-state fallback where their formats permit.
 
-Source of truth: `src/solid-glass.css` in the upstream repo, read 2026-12-04. Every colour in
+Source of truth: `src/solid-glass.css` in the upstream repo snapshot at commit
+`6e8903e494a15491ceda38fafea5056c95a74d44`. Every colour in
 this document was converted from that file's `oklch()` values to sRGB with the standard
 OKLab→linear-sRGB matrices and the sRGB transfer function, then composited against the page.
 Each token carries its upstream `oklch()` value beside the sRGB value it becomes, so the
@@ -58,8 +59,9 @@ same rim, same hairline. No component invents its own selected state.
 3. **All colour maths happens in Sass.** Emit plain `rgba()`. Do not rely on `color-mix()`,
    `oklch()` or `shade()` — support differs across GTK 3.24, GTK 4.x and libadwaita, and a theme
    that renders differently per minor version is not a design system.
-4. **Controls stay gray and solid.** Suggested/destructive states may change their semantic text or
-   marker, but they do not replace the raised gray face with a translucent accent fill.
+4. **Button variants stay distinct.** Default and flat controls use a visible dark-gray raised face;
+   suggested actions use the solid ink pane; destructive actions use tinted red glass. Rim, hairline
+   and contact shade follow the variant, and pressed states lose lift.
 5. **Motion means something is running.** No movement to decorate. Transitions only on state.
 6. **Two themes, one material.** Light and dark differ in token values only; every shadow recipe is
    identical.
@@ -112,8 +114,9 @@ Spacing: unchanged from the repository. The material changes edges, not metrics.
 Two sources, one system:
 
 - **Hue and the neutral ramp come from the base16 Sanatana palette** in
-  `src/sass/_colors-palette.scss`, which is a copy of
-  `/etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml`.
+  `src/sass/_colors-palette.scss`, based on
+  `/etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml`; the neutral gray slots stay
+  monochromatic for this theme.
 - **Material comes from Solid Glass**: which surfaces are panes, what a rim is, how a control sits on
   a page. Solid Glass's own neutral greys are *not* used — only its recipes.
 
@@ -128,10 +131,10 @@ The repo builds `*-Dark.scss` only.
 | Token | Source | Emit |
 |---|---|---|
 | `$window_bg` | base00 @ 66.7% | `rgba(12,12,12,.667)` (`#0c0c0caa`) |
-| `$sg-panel` | base01 @ 72% | `rgba(28,28,28,.72)` |
-| `$sg-card` | base01 @ 82% | `rgba(28,28,28,.82)` |
-| `$sg-popover` | base01 @ 94% | `rgba(28,28,28,.94)` |
-| `$sg-sidebar` | base00 @ 50% | `rgba(12,12,12,.50)` |
+| `$sg-panel` | base02 @ 72% | `rgba(44,44,44,.72)` |
+| `$sg-card` | base02 @ 82% | `rgba(44,44,44,.82)` |
+| `$sg-popover` | base02 @ 94% | `rgba(44,44,44,.94)` |
+| `$sg-sidebar` | base02 @ 60% | `rgba(44,44,44,.60)` |
 | `$sg-rim` | base07 @ 16% | `rgba(247,241,255,.16)` |
 | `$sg-inner` | base07 @ 4% | `rgba(247,241,255,.04)` |
 | `$sg-edge` | base07 @ 6% | `rgba(247,241,255,.06)` |
@@ -141,12 +144,12 @@ The repo builds `*-Dark.scss` only.
 | `$sg-lift` | base00 @ 22% | `rgba(12,12,12,.22)` |
 | `$sg-popover-edge` | = edge | `rgba(247,241,255,.06)` |
 | `$sg-popover-under` | none | `transparent` |
-| `$sg-control` | base03 | `#59575f` (opaque) |
-| `$sg-control-rim` | base07 @ 16% | `rgba(247,241,255,.16)` |
-| `$sg-state` | base03 | `#59575f` (opaque) |
+| `$sg-control` | base02 @ 92% | `rgba(44,44,44,.92)` |
+| `$sg-control-rim` | base07 @ 11% | `rgba(247,241,255,.11)` |
+| `$sg-state` | = control | `rgba(44,44,44,.92)` |
 | `$sg-state-rim` | base07 @ 20% | `rgba(247,241,255,.20)` |
 | `$sg-state-edge` | = edge | `rgba(247,241,255,.06)` |
-| `$sg-hover` | base04 | `#8b888f` (opaque) |
+| `$sg-hover` | base02 @ 98% | `rgba(44,44,44,.98)` |
 | `$sg-hover-faint` | base07 @ 4% | `rgba(247,241,255,.04)` |
 | `$sg-ink` | base07 | `#f7f1ff` |
 | `$sg-ink-fg` | base00 | `#0c0c0c` |
@@ -155,7 +158,7 @@ The repo builds `*-Dark.scss` only.
 | `$sg-ink-under` | base00 @ 22% | `rgba(12,12,12,.22)` |
 | `$sg-ink-inner` | base00 @ 7% | `rgba(12,12,12,.07)` |
 | `$sg-ink-edge` | base07 @ 26% | `rgba(247,241,255,.26)` |
-| `$sg-field` | base01 @ 92% | `rgba(28,28,28,.92)` |
+| `$sg-field` | base02 @ 92% | `rgba(44,44,44,.92)` |
 | `$sg-field-rim` | base07 @ 15% | `rgba(247,241,255,.15)` |
 | `$sg-field-edge` | base07 @ 8% | `rgba(247,241,255,.08)` |
 | `$sg-well-shade` | base00 @ 38% | `rgba(12,12,12,.38)` |
@@ -170,18 +173,18 @@ Role tokens in `src/sass/_colors.scss`:
 |---|---|---|---|
 | `$bg_color` | `#0c0c0c` | `$fg_color` | `#d9d5df` |
 | `$base_color` | `#1c1c1c` | `$text_color` | `#f7f1ff` |
-| `$alt_fg_color` | `#bab6c0` | `$hint_fg_color` | `#8b888f` |
+| `$alt_fg_color` | `#bababa` | `$hint_fg_color` | `#8b8b8b` |
 | `$selected_bg_color` | `#2c2c2c` | `$selected_fg_color` | `#f7f1ff` |
 | `$primary_color` | `#5ad4e6` (base0C) | `$suggested_color` | `#f7f1ff` |
 | `$progress_color` | `#f7f1ff` | `$destructive_color` | `#fc618d` |
 | `$warning_color` | `#ff9e64` | `$error_color` | `#fc618d` |
 | `$success_color` | `#7ed6a8` | `$link_color` | `#8fa6e0` |
 | `$drop_target_color` | `#7ed6a8` | `$disabled_fg_color` | `rgba(217,213,223,.35)` |
-| `$header_bg` | `rgba(28,28,28,.72)` | `$header_fg` | `#f7f1ff` |
-| `$menu_bg` | `rgba(28,28,28,.94)` | `$dialog_bg_color` | `rgba(28,28,28,.94)` |
-| `$osd_bg_color` | `rgba(28,28,28,.94)` | `$dark_sidebar_bg` | `rgba(12,12,12,.50)` |
-| `$entry_bg` | `rgba(28,28,28,.92)` | `$entry_border` | `rgba(247,241,255,.08)` |
-| `$button_bg` | `#59575f` | `$button_hover_bg` | `#8b888f` |
+| `$header_bg` | `rgba(44,44,44,.72)` | `$header_fg` | `#f7f1ff` |
+| `$menu_bg` | `rgba(44,44,44,.94)` | `$dialog_bg_color` | `rgba(44,44,44,.94)` |
+| `$osd_bg_color` | `rgba(44,44,44,.94)` | `$dark_sidebar_bg` | `rgba(44,44,44,.60)` |
+| `$entry_bg` | `rgba(44,44,44,.92)` | `$entry_border` | `rgba(247,241,255,.08)` |
+| `$button_bg` | `#555555` | `$button_hover_bg` | `#8b8b8b` |
 | `$wm_border` | `rgba(12,12,12,.75)` | `$wm_shadow` | `rgba(12,12,12,.60)` |
 
 ### 5.2 Light — supported in Sass, not built
@@ -195,24 +198,24 @@ the entry points without re-measuring contrast (§12).
 | `$sg-page` | `#d9d5df` (base06) | `$sg-panel` | `rgba(247,241,255,.44)` |
 | `$sg-card` | `rgba(247,241,255,.60)` | `$sg-popover` | `rgba(247,241,255,.96)` |
 | `$sg-sidebar` | `rgba(247,241,255,.44)` | `$sg-rim` | `rgba(255,255,255,.90)` |
-| `$sg-inner` | `rgba(255,255,255,.35)` | `$sg-edge` | `rgba(89,87,95,.10)` |
-| `$sg-border` | `rgba(89,87,95,.13)` | `$sg-shade` | `rgba(89,87,95,.28)` |
-| `$sg-contact` | `rgba(89,87,95,.06)` | `$sg-lift` | `rgba(89,87,95,.14)` |
-| `$sg-popover-edge` | `rgba(89,87,95,.22)` | `$sg-popover-under` | `rgba(89,87,95,.16)` |
+| `$sg-inner` | `rgba(255,255,255,.35)` | `$sg-edge` | `rgba(85,85,85,.10)` |
+| `$sg-border` | `rgba(85,85,85,.13)` | `$sg-shade` | `rgba(85,85,85,.28)` |
+| `$sg-contact` | `rgba(85,85,85,.06)` | `$sg-lift` | `rgba(85,85,85,.14)` |
+| `$sg-popover-edge` | `rgba(85,85,85,.22)` | `$sg-popover-under` | `rgba(85,85,85,.16)` |
 | `$sg-control` | `rgba(255,255,255,.55)` | `$sg-control-rim` | `rgba(255,255,255,.80)` |
-| `$sg-state` | `rgba(89,87,95,.09)` | `$sg-state-rim` | `rgba(255,255,255,.85)` |
-| `$sg-state-edge` | `rgba(89,87,95,.13)` | `$sg-hover` | `rgba(89,87,95,.10)` |
-| `$sg-hover-faint` | `rgba(89,87,95,.055)` | `$sg-ink` | `#0c0c0c` |
+| `$sg-state` | `rgba(85,85,85,.09)` | `$sg-state-rim` | `rgba(255,255,255,.85)` |
+| `$sg-state-edge` | `rgba(85,85,85,.13)` | `$sg-hover` | `rgba(85,85,85,.10)` |
+| `$sg-hover-faint` | `rgba(85,85,85,.055)` | `$sg-ink` | `#0c0c0c` |
 | `$sg-ink-fg` | `#f7f1ff` | `$sg-ink-solid` | `0.88` |
 | `$sg-ink-rim` | `rgba(255,255,255,.30)` | `$sg-ink-under` | `rgba(0,0,0,.45)` |
 | `$sg-ink-inner` | `rgba(255,255,255,.07)` | `$sg-ink-edge` | `rgba(12,12,12,.30)` |
 | `$sg-field` | `rgba(255,255,255,.60)` | `$sg-field-rim` | `white` |
-| `$sg-field-edge` | `rgba(89,87,95,.14)` | `$sg-well-shade` | `rgba(89,87,95,.14)` |
+| `$sg-field-edge` | `rgba(85,85,85,.14)` | `$sg-well-shade` | `rgba(85,85,85,.14)` |
 | `$sg-well-rim` | `rgba(255,255,255,.85)` | `$sg-focus` | `rgba(12,12,12,.50)` |
-| `$sg-knob` | `white` | `$sg-knob-shade` | `rgba(89,87,95,.30)` |
+| `$sg-knob` | `white` | `$sg-knob-shade` | `rgba(85,85,85,.30)` |
 
-Role tokens: `$bg_color #d9d5df`, `$fg_color #59575f`, `$base_color #f7f1ff`,
-`$text_color #1c1c1c`, `$alt_fg_color #59575f`, `$hint_fg_color #59575f`,
+Role tokens: `$bg_color #d9d5df`, `$fg_color #555555`, `$base_color #f7f1ff`,
+`$text_color #1c1c1c`, `$alt_fg_color #555555`, `$hint_fg_color #555555`,
 `$selected_bg_color #2c2c2c`, `$selected_fg_color #f7f1ff`, `$suggested_color #0c0c0c`,
 `$progress_color #0c0c0c`.
 
@@ -258,8 +261,8 @@ Concretely:
   used for rows, menu items and tab states.
 - `$primary_color` is `base0C` (cyan) and is used for **markers** — the attention dot, bookmark rows,
   toggle checks, progress — never as a large fill.
-- Ink remains available for progress and selected marks; suggested/destructive buttons and switch
-  tracks use opaque gray surface states instead of an ink fill.
+- Ink is the suggested-action face and remains available for selected marks and progress.
+  Destructive actions carry a red tint; they do not inherit the primary ink fill.
 
 ---
 
@@ -288,14 +291,14 @@ inset layers first, then the hairline ring, then the drop shadows.
           0 6px 16px -6px $sg-lift;
 }
 
-// A solid gray control: opaque fill, lit upper rim, hairline and contact shade.
+// A visible dark-gray control: near-opaque fill, lit upper rim, hairline and contact shade.
 @function sg-control() {
   @return inset 0 1px 0 $sg-control-rim,
           0 0 0 1px $sg-edge,
           0 1px 2px $sg-contact;
 }
 
-// A pane of ink: retained for progress and selected marks, not button faces.
+// The suggested-action pane of ink: solid fill, rim, foot, hairline and lift.
 @function sg-primary() {
   @return inset 0 1px 0 $sg-ink-rim,
           inset 0 -1px 0 $sg-ink-under,
@@ -344,18 +347,13 @@ shadow layer is dropped (`sg-primary-pressed`): the pane sits down.
 
 ### 6.1 Actions
 
-One mixin serves both, and the colour decides which look it gets:
+Button semantics follow Solid Glass and shadcn/ui rather than collapsing into one gray style:
 
-```scss
-@function sg-action-fill($c, $hover: false) { @return if($hover, $sg-hover, $sg-control); }
-@function sg-action-fg($c) { @return $fg_color; }
-@function sg-action-shadow($c, $pressed: false) {
-  @return if($pressed, sg-control-pressed(), sg-control());
-}
-```
-
-Suggested and destructive buttons retain their semantic selectors while sharing the opaque gray
-control fill and pressed/hover finish.
+| Variant | Face | Text | Finish |
+|---|---|---|---|
+| default / flat / ordinary control | `$sg-control` | `$fg_color` | `sg-control()` |
+| suggested action | `$sg-ink` at `$sg-ink-solid` | `$sg-ink-fg` | `sg-primary()`; hover reduces fill alpha; pressed uses `sg-primary-pressed()` |
+| destructive action | `$destructive_color` at 12% | `$destructive_color` | `sg-tinted($destructive_color)`; hover raises tint; pressed drops lift |
 
 ### 6.2 Opaque fallback
 
@@ -377,9 +375,10 @@ Each row is the complete treatment. Fill and shadows come from §6.
 | sidebar | `$sg-sidebar` | `inset -1px 0 0 $sg-edge` | none |
 | card / frame / list box | `$sg-card` | `sg-pane()` | `$po_radius` |
 | popover, menu, dialog, tooltip | `$sg-popover` | `sg-popover()` | `$po_radius` |
-| button (normal) | `$sg-control` | `sg-control()` | `$control_radius` |
-| button (flat / header / OSD) | `$sg-control` | `sg-control()` | `$control_radius` |
-| button (suggested / destructive) | `$sg-control` | `sg-control()` | `$control_radius` |
+| button (normal / flat) | `$sg-control` | `sg-control()` | `$control_radius` |
+| button (header / window controls) | `$sg-control` | `sg-control()` | `$control_radius`; title icons retain padding |
+| button (suggested) | `$sg-ink` at `$sg-ink-solid` | `sg-primary()` | `$control_radius` |
+| button (destructive) | red tint | `sg-tinted($destructive_color)` | `$control_radius` |
 | entry, spinbutton, search | `$sg-field`, border `$sg-field-edge` | `sg-field()` | `$control_radius` |
 | switch track (off) | `$sg-field` | `sg-well()` | pill |
 | switch track (on) | `$sg-state` | `sg-control()` | pill |
@@ -405,10 +404,10 @@ Rules that follow from the material:
 - **Fields never get a focus ring.** Focus is a border-colour change to `$sg-focus` and nothing else.
 - **Tooltips are popovers.** Same fill, same shadows, smaller radius. No tail.
 - **Tabs**: the header is a groove (`sg-well`), the open tab is a pane lying in it.
-- **Destructive** is glass tinted the failure colour: fill `rgba($base08, .16)`, rim `30%` of
-  `$base08`, hairline `16%`.
-- **Ink** is `$base07` on dark and `$base00` on light at 86–88% alpha. Suggested actions, checked
-  buttons, switch-on, checkbox-on and progress are all ink.
+- **Suggested actions** use the near-white ink pane with a dark label and raised primary finish.
+- **Destructive actions** use a red tint and semantic label without becoming a solid red block.
+- **Flat controls** keep a visible dark-gray face and the same edge finish; titlebar icon controls
+  preserve their internal padding rather than shrinking to glyph-sized hit targets.
 
 ---
 
@@ -456,7 +455,7 @@ static rather than fake it with opacity.
 | libadwaita | Named colours map to `$bg_color`, `$base_color`, `$header_bg`, `$menu_bg`, `$dialog_bg_color`, `$selected_bg_color`, `$selected_fg_color`, `$primary_color`, `$dark_sidebar_bg`, `$success_color`, `$warning_color`, `$error_color`. The `--blue-*` … `--brown-*` ramps are generated by `accent-ramp()` from base08–base0F. libadwaita paints its own opaque backgrounds in some widgets; the theme must not fight it — where it does, drop the translucency for that widget rather than adding a border. |
 | GNOME Shell | Panel `$sg-panel` with `inset 0 -1px 0 $sg-edge`; popup menus `sg-popover()`; dash `$sg-control` + `sg-control()`. Shell backdrop blur remains compositor-owned. |
 | Cinnamon | Same as Shell. Menu applet, panel, tooltips use the same recipes. |
-| GTK 2 | Out of scope. Leave the existing pixmap engine; note in the README that GTK 2 does not carry the material. |
+| GTK 2 | Static Murrine fallback: align the gray palette, control radius, and state hierarchy; do not claim alpha or GTK CSS-shadow parity. |
 
 ---
 
@@ -466,18 +465,18 @@ What changed, and where the material lives now.
 
 | File | Change |
 |---|---|
-| `src/sass/_colors-palette.scss` | Rebased on `/etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml`: base0A `#e0b07a`, base0B `#7ed6a8`, base0C `#5ad4e6`, base0D `#8fa6e0`, base0E `#c084e0`. base00–base07 unchanged. `$theme_color_default` → `base02`; blue → `base0D`. |
-| `src/sass/_glass.scss` | **New.** All `$sg-*` tokens and every recipe: `sg-pane`, `sg-popover`, `sg-control`, `sg-primary`, `sg-primary-pressed`, `sg-ink-small`, `sg-ink-small-pressed`, `sg-field`, `sg-well`, `sg-knob`, `sg-state`, `sg-tinted`, `sg-destructive`, `sg-hairline`, `sg-action-*`. |
+| `src/sass/_colors-palette.scss` | Rebased on `/etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml`: base0A `#e0b07a`, base0B `#7ed6a8`, base0C `#5ad4e6`, base0D `#8fa6e0`, base0E `#c084e0`. neutral base03/base04/base05 and base0F are monochrome; accent slots retain their Sanatana values. `$theme_color_default` → `base02`; blue → `base0D`. |
+| `src/sass/_glass.scss` | **New.** All `$sg-*` tokens and recipes: `sg-pane`, `sg-popover`, `sg-control`, `sg-control-pressed`, `sg-primary`, `sg-primary-pressed`, `sg-ink-small`, `sg-ink-small-pressed`, `sg-field`, `sg-well`, `sg-knob`, `sg-state`, `sg-tinted`, `sg-destructive`, `sg-hairline`. |
 | `src/sass/_colors.scss` | Imports `colors-palette` then `glass`. Every surface token now points at `$sg-*`: `$borders_color`, `$entry_*`, `$button_*`, `$header_*`, `$menu_bg`, `$popover_bg_color`, `$dialog_bg_color`, `$sidebar_*`, `$osd_*`, `$panel_*`, `$dash_*`, `$wm_*`. `$primary_color` = base0C, `$suggested_color` = `$sg-ink`, `$progress_color` = `$sg-ink`, `$drop_target_color` = base0B. |
 | `src/sass/_variables.scss` | Imports `colors-palette` and `glass` so the shadow vars can call the recipes. `$bt_radius` 6→11, `$mn_radius` 12→20, `$wm_radius` 24→25, `$modal_radius` 20, new `$control_radius: 11px`, new `$sg_float_duration: 220ms`. `$shadow_0..6` re-expressed as glass recipes. |
-| `src/sass/gtk/_drawing-4.0.scss` | `$skeu_*` and `skeu-gradient*()` deleted. `entry()` and `button()` rewritten: field fill + `sg-field()` + border-colour focus; control fill + `sg-control()`; ink for checked and suggested; destructive as tinted glass. |
+| `src/sass/gtk/_drawing-4.0.scss` | `$skeu_*` and `skeu-gradient*()` deleted. `entry()` and `button()` use field/control recipes; suggested actions use the ink pane; destructive actions use tinted glass. |
 | `src/sass/gtk/_drawing-3.0.scss` | Same. |
 | `src/sass/gtk/_common-4.0.scss` | Sidebar shadow gradient removed (edge line instead); popover/OSD/menu surfaces use `sg-popover()`; switch, check, radio, slider and entry-tag rebuilt on ink; `$_dot_color` = `$primary_color`; category tiles in `apps/_gnome-40.0.scss` became tinted panes. |
 | `src/sass/gtk/_common-3.0.scss` | Same, plus the sidebar-button checked state and bookmark row. |
 | `src/sass/gtk/_colors-public.scss` | Named colours unchanged in name; `placeholder_text_color` now `$hint_fg_color`. |
 | `src/sass/gtk/_colors-libadwaita.scss` | The 45 hard-coded Adwaita hexes replaced by `accent-ramp()` over base08–base0F and the base16 neutral ramp. |
 | `src/sass/gtk/_colors-other.scss` | `wm_highlight` → `$sg-rim`, `wm_shadow` → `$sg-shade`, `wm_border_*` → `$sg-edge`. |
-| `parse-sass.sh` | The only working build path. `make build` fails because `Makefile:6` includes `src/Makefile.inc`, which is not in the repo. |
+| `parse-sass.sh` | The Sass build entrypoint used by `make build`; source outputs are rebuilt before packaging and visual checks. |
 | `index.theme` | Comment updated from "Skeuomorphic" to "Solid Glass". |
 | `DESIGN.md` | This file. |
 
@@ -490,8 +489,8 @@ Computed from the emitted values in §5. Body text needs 4.5:1, large text 3:1, 
 | Pair | Ratio | Verdict |
 |---|---:|---|
 | dark fg `#d9d5df` / page `#0c0c0c` | 13.54:1 | AAA |
-| dark alt-fg `#bab6c0` / page | 9.82:1 | AAA |
-| dark hint `#8b888f` / page | 5.60:1 | AA |
+| dark alt-fg `#bababa` / page | 10.08:1 | AAA |
+| dark hint `#8b8b8b` / page | 5.74:1 | AA |
 | dark text `#f7f1ff` / base `#1c1c1c` | 15.40:1 | AAA |
 | dark ink-fg `#0c0c0c` / ink `#f7f1ff` | 17.68:1 | AAA |
 | dark selected-fg / selected-bg `#2c2c2c` | 12.62:1 | AAA |
@@ -501,9 +500,9 @@ Computed from the emitted values in §5. Body text needs 4.5:1, large text 3:1, 
 | dark warning `#ff9e64` / page | 9.62:1 | AAA |
 | dark link `#8fa6e0` / page | 8.10:1 | AAA |
 | dark disabled-fg (35% base06 on page) | 2.53:1 | disabled only |
-| light fg `#59575f` / page `#d9d5df` | 4.92:1 | AA |
-| light alt-fg `#59575f` / page | 4.92:1 | AA |
-| light hint `#59575f` / page | 4.92:1 | AA |
+| light fg `#555555` / page `#d9d5df` | 5.16:1 | AA |
+| light alt-fg `#555555` / page | 5.16:1 | AA |
+| light hint `#555555` / page | 5.16:1 | AA |
 | light text `#1c1c1c` / base `#f7f1ff` | 15.40:1 | AAA |
 | light ink-fg `#f7f1ff` / ink `#0c0c0c` | 17.68:1 | AAA |
 | light destructive `#fc618d` / page | 2.01:1 | **non-text only** |

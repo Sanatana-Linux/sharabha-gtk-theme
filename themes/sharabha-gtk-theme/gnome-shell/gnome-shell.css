@@ -577,7 +577,7 @@ StWidget.focused .app-well-app-running-dot {
 .popup-menu .message, .world-clocks-button,
 .weather-button,
 .events-button {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -644,7 +644,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -721,7 +721,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -735,7 +735,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -766,7 +766,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -796,12 +796,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -813,7 +813,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -823,7 +823,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -835,7 +835,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -848,24 +848,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -874,7 +874,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -882,13 +882,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -900,7 +900,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -918,12 +918,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -932,7 +932,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -1034,7 +1034,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .candidate-popup-content, .modal-dialog {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -1126,7 +1126,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(44, 44, 44, 0.92);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -1199,7 +1199,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog .modal-dialog-content-box {
@@ -1213,7 +1213,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -1261,7 +1261,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -1364,7 +1364,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -1437,11 +1437,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -1452,7 +1452,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -1463,7 +1463,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -1538,7 +1538,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -2412,7 +2412,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
 }
@@ -2431,14 +2431,14 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-content {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 3px;
   padding: 6px;
   margin-bottom: 6px;
 }
 
 .message .message-close-button {
-  color: #bab6c0;
+  color: #bababa;
   padding: 0 !important;
   height: 24px !important;
   width: 24px !important;
@@ -2462,7 +2462,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-body {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .url-highlighter {
@@ -2473,7 +2473,7 @@ StEntry StLabel.hint-text {
   margin: 20px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -2519,7 +2519,7 @@ StEntry StLabel.hint-text {
   border: none;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.1);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .select-area-rubberband {
@@ -2554,7 +2554,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -2673,7 +2673,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -2694,7 +2694,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-banner .notification-icon {
@@ -2721,7 +2721,7 @@ StEntry StLabel.hint-text {
   min-height: 32px;
   padding: 0 8px;
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border-width: 0;
 }
@@ -2740,7 +2740,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner .notification-button:focus {
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -2796,7 +2796,7 @@ StEntry StLabel.hint-text {
 
 .chat-sent {
   padding-left: 18pt;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .chat-sent:rtl {
@@ -2808,7 +2808,7 @@ StEntry StLabel.hint-text {
   padding-left: 4px;
   font-size: 9pt;
   font-weight: 400;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .chat-meta-message:rtl {
@@ -2924,7 +2924,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -2953,7 +2953,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -2962,13 +2962,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -2977,7 +2977,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -3183,7 +3183,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -3207,7 +3207,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -3229,8 +3229,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -3273,7 +3273,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -3304,7 +3304,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -3464,12 +3464,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -3680,7 +3680,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -4078,7 +4078,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .extension-dialog .message-dialog-title {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .inhibit-shortcuts-dialog {
@@ -4156,7 +4156,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .system-menu-action {
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 100px;
   /* wish we could do 50% */
   padding: 12px;
@@ -4923,7 +4923,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -4990,7 +4990,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -5067,7 +5067,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -5081,7 +5081,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -5112,7 +5112,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -5142,12 +5142,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -5159,7 +5159,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -5169,7 +5169,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -5181,7 +5181,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -5194,24 +5194,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -5220,7 +5220,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -5228,13 +5228,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -5246,7 +5246,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -5264,12 +5264,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -5278,7 +5278,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -5380,7 +5380,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -5472,7 +5472,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(44, 44, 44, 0.92);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -5545,7 +5545,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog .modal-dialog-content-box {
@@ -5559,7 +5559,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -5607,7 +5607,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -5710,7 +5710,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -5783,11 +5783,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -5798,7 +5798,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -5809,7 +5809,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -5884,7 +5884,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -6758,7 +6758,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
 }
@@ -6777,14 +6777,14 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-content {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 3px;
   padding: 6px;
   margin-bottom: 6px;
 }
 
 .message .message-close-button {
-  color: #bab6c0;
+  color: #bababa;
   padding: 0 !important;
   height: 24px !important;
   width: 24px !important;
@@ -6808,7 +6808,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-body {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .url-highlighter {
@@ -6819,7 +6819,7 @@ StEntry StLabel.hint-text {
   margin: 20px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -6865,7 +6865,7 @@ StEntry StLabel.hint-text {
   border: none;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.1);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .select-area-rubberband {
@@ -6900,7 +6900,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -7019,7 +7019,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -7040,7 +7040,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-banner .notification-icon {
@@ -7067,7 +7067,7 @@ StEntry StLabel.hint-text {
   min-height: 32px;
   padding: 0 8px;
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border-width: 0;
 }
@@ -7086,7 +7086,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner .notification-button:focus {
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -7142,7 +7142,7 @@ StEntry StLabel.hint-text {
 
 .chat-sent {
   padding-left: 18pt;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .chat-sent:rtl {
@@ -7154,7 +7154,7 @@ StEntry StLabel.hint-text {
   padding-left: 4px;
   font-size: 9pt;
   font-weight: 400;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .chat-meta-message:rtl {
@@ -7270,7 +7270,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -7299,7 +7299,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -7308,13 +7308,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -7323,7 +7323,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -7529,7 +7529,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -7553,7 +7553,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -7575,8 +7575,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -7619,7 +7619,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -7650,7 +7650,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -7810,12 +7810,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -8026,7 +8026,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -8396,7 +8396,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -8932,7 +8932,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -8999,7 +8999,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -9076,7 +9076,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -9090,7 +9090,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -9121,7 +9121,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -9151,12 +9151,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -9168,7 +9168,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -9178,7 +9178,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -9190,7 +9190,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -9203,24 +9203,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -9229,7 +9229,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -9237,13 +9237,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -9255,7 +9255,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -9273,12 +9273,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -9287,7 +9287,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -9389,7 +9389,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -9481,7 +9481,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(44, 44, 44, 0.92);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -9554,7 +9554,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog .modal-dialog-content-box {
@@ -9568,7 +9568,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -9616,7 +9616,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -9719,7 +9719,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -9792,11 +9792,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -9807,7 +9807,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -9818,7 +9818,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -9893,7 +9893,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -10767,7 +10767,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
 }
@@ -10786,14 +10786,14 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-content {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 3px;
   padding: 6px;
   margin-bottom: 6px;
 }
 
 .message .message-close-button {
-  color: #bab6c0;
+  color: #bababa;
   padding: 0 !important;
   height: 24px !important;
   width: 24px !important;
@@ -10817,7 +10817,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-body {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .url-highlighter {
@@ -10828,7 +10828,7 @@ StEntry StLabel.hint-text {
   margin: 20px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -10874,7 +10874,7 @@ StEntry StLabel.hint-text {
   border: none;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.1);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .select-area-rubberband {
@@ -10909,7 +10909,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -11028,7 +11028,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -11049,7 +11049,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-banner .notification-icon {
@@ -11076,7 +11076,7 @@ StEntry StLabel.hint-text {
   min-height: 32px;
   padding: 0 8px;
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border-width: 0;
 }
@@ -11095,7 +11095,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner .notification-button:focus {
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -11151,7 +11151,7 @@ StEntry StLabel.hint-text {
 
 .chat-sent {
   padding-left: 18pt;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .chat-sent:rtl {
@@ -11163,7 +11163,7 @@ StEntry StLabel.hint-text {
   padding-left: 4px;
   font-size: 9pt;
   font-weight: 400;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .chat-meta-message:rtl {
@@ -11279,7 +11279,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -11308,7 +11308,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -11317,13 +11317,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -11332,7 +11332,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -11538,7 +11538,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -11562,7 +11562,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -11584,8 +11584,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -11628,7 +11628,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -11659,7 +11659,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -11819,12 +11819,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -12035,7 +12035,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -12683,7 +12683,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .quick-toggle-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 20px;
   padding: 12px;
   margin: 8px 28px 0;
@@ -12807,7 +12807,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -12936,7 +12936,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -12995,7 +12995,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -13047,7 +13047,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -13583,7 +13583,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -13650,7 +13650,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -13727,7 +13727,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -13741,7 +13741,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -13772,7 +13772,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -13802,12 +13802,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -13819,7 +13819,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -13829,7 +13829,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -13841,7 +13841,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -13854,24 +13854,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -13880,7 +13880,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -13888,13 +13888,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -13906,7 +13906,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -13924,12 +13924,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -13938,7 +13938,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -14040,7 +14040,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -14132,7 +14132,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(44, 44, 44, 0.92);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -14205,7 +14205,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog .modal-dialog-content-box {
@@ -14219,7 +14219,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -14267,7 +14267,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -14370,7 +14370,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -14443,11 +14443,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -14458,7 +14458,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -14469,7 +14469,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -14544,7 +14544,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -15418,7 +15418,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
 }
@@ -15437,14 +15437,14 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-content {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 3px;
   padding: 6px;
   margin-bottom: 6px;
 }
 
 .message .message-close-button {
-  color: #bab6c0;
+  color: #bababa;
   padding: 0 !important;
   height: 24px !important;
   width: 24px !important;
@@ -15468,7 +15468,7 @@ StEntry StLabel.hint-text {
 }
 
 .message .message-body {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .url-highlighter {
@@ -15479,7 +15479,7 @@ StEntry StLabel.hint-text {
   margin: 20px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -15525,7 +15525,7 @@ StEntry StLabel.hint-text {
   border: none;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.1);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .select-area-rubberband {
@@ -15560,7 +15560,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -15679,7 +15679,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -15700,7 +15700,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner, .notification-banner:hover, .notification-banner:focus {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-banner .notification-icon {
@@ -15727,7 +15727,7 @@ StEntry StLabel.hint-text {
   min-height: 32px;
   padding: 0 8px;
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border-width: 0;
 }
@@ -15746,7 +15746,7 @@ StEntry StLabel.hint-text {
 
 .notification-banner .notification-button:focus {
   background-color: transparent;
-  color: #bab6c0;
+  color: #bababa;
   box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.1) !important;
 }
 
@@ -15802,7 +15802,7 @@ StEntry StLabel.hint-text {
 
 .chat-sent {
   padding-left: 18pt;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .chat-sent:rtl {
@@ -15814,7 +15814,7 @@ StEntry StLabel.hint-text {
   padding-left: 4px;
   font-size: 9pt;
   font-weight: 400;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .chat-meta-message:rtl {
@@ -15930,7 +15930,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -15959,7 +15959,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -15968,13 +15968,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -15983,7 +15983,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -16189,7 +16189,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -16213,7 +16213,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -16235,8 +16235,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -16279,7 +16279,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -16310,7 +16310,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -16470,12 +16470,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -16686,7 +16686,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -17445,7 +17445,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -17574,7 +17574,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -17633,7 +17633,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -17685,7 +17685,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -18221,7 +18221,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -18288,7 +18288,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -18365,7 +18365,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -18379,7 +18379,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -18410,7 +18410,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -18440,12 +18440,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -18457,7 +18457,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -18467,7 +18467,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -18479,7 +18479,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -18492,24 +18492,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -18518,7 +18518,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -18526,13 +18526,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -18544,7 +18544,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -18562,12 +18562,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -18576,7 +18576,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -18678,7 +18678,7 @@ StWidget.focused .app-well-app-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 20px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -18770,7 +18770,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .modal-dialog-linked-button:first-child {
-  background: rgba(70, 70, 70, 0.65);
+  background: rgba(44, 44, 44, 0.92);
 }
 
 .modal-dialog-linked-button:first-child:hover {
@@ -18843,7 +18843,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog .modal-dialog-content-box {
@@ -18857,7 +18857,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -18905,7 +18905,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -19008,7 +19008,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -19081,11 +19081,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -19096,7 +19096,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -19107,7 +19107,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -19182,7 +19182,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -19997,7 +19997,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -20116,7 +20116,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -20231,7 +20231,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -20260,7 +20260,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -20269,13 +20269,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -20284,7 +20284,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -20490,7 +20490,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -20514,7 +20514,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -20536,8 +20536,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -20580,7 +20580,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -20611,7 +20611,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -20771,12 +20771,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -20987,7 +20987,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -21428,7 +21428,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 3px;
   background-color: rgba(48, 48, 48, 0.95);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .message:hover, .popup-menu .message:focus {
@@ -21444,7 +21444,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .popup-menu .message:insensitive {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
   background-color: rgba(48, 48, 48, 0.5);
   box-shadow: none !important;
 }
@@ -21579,7 +21579,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   font-size: 1em;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
@@ -21601,7 +21601,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 7px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -21644,7 +21644,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-banner, .notification-banner:hover, .notification-banner:active {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-buttons-bin {
@@ -21656,7 +21656,7 @@ StWidget.focused .app-grid-running-dot {
   min-height: 32px;
   padding: 0 8px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border: none;
   margin-right: 0.409em !important;
@@ -21681,7 +21681,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-button:insensitive {
   background-color: transparent;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
 }
 
 .notification-button:first-child:ltr {
@@ -22266,7 +22266,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -22395,7 +22395,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -22454,7 +22454,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -22506,7 +22506,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -23042,7 +23042,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -23109,7 +23109,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -23186,7 +23186,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -23200,7 +23200,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -23231,7 +23231,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -23261,12 +23261,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -23278,7 +23278,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -23288,7 +23288,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -23300,7 +23300,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -23313,24 +23313,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -23339,7 +23339,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -23347,13 +23347,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -23365,7 +23365,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -23383,12 +23383,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -23397,7 +23397,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -23503,7 +23503,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -23576,11 +23576,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -23591,7 +23591,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -23602,7 +23602,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -23677,7 +23677,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -24492,7 +24492,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -24611,7 +24611,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -24726,7 +24726,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -24755,7 +24755,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -24764,13 +24764,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -24779,7 +24779,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -24985,7 +24985,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -25009,7 +25009,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -25031,8 +25031,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -25075,7 +25075,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -25106,7 +25106,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -25266,12 +25266,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -25456,7 +25456,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -25854,7 +25854,7 @@ StWidget.focused .app-grid-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 24px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -26007,7 +26007,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog {
@@ -26020,7 +26020,7 @@ StWidget.focused .app-grid-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -26065,7 +26065,7 @@ StWidget.focused .app-grid-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -26194,7 +26194,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 3px;
   background-color: rgba(48, 48, 48, 0.95);
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .message:hover, .popup-menu .message:focus {
@@ -26210,7 +26210,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .popup-menu .message:insensitive {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
   background-color: rgba(48, 48, 48, 0.5);
   box-shadow: none !important;
 }
@@ -26345,7 +26345,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .message .message-secondary-bin > .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
   font-size: 1em;
   /* HACK: the label should be baseline-aligned with a 1em label, fake this with some bottom padding */
   padding-bottom: 0.13em;
@@ -26367,7 +26367,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 7px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -26410,7 +26410,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-banner, .notification-banner:hover, .notification-banner:active {
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
 }
 
 .notification-buttons-bin {
@@ -26422,7 +26422,7 @@ StWidget.focused .app-grid-running-dot {
   min-height: 32px;
   padding: 0 8px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border: none;
   margin-right: 0.409em !important;
@@ -26447,7 +26447,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-button:insensitive {
   background-color: transparent;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
 }
 
 .notification-button:first-child:ltr {
@@ -27032,7 +27032,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -27161,7 +27161,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -27220,7 +27220,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -27331,7 +27331,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -27867,7 +27867,7 @@ StWidget.focused .app-well-app-running-dot {
 .world-clocks-button,
 .weather-button,
 .events-button, .popup-menu .message {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(48, 48, 48, 0.95);
   border-radius: 17px !important;
   border: none;
@@ -27934,7 +27934,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 4px 8px;
   margin: 3px 6px;
   text-shadow: none;
-  color: #bab6c0;
+  color: #bababa;
   border-radius: 8px;
 }
 
@@ -28011,7 +28011,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   margin: 2px;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
   font-feature-settings: "tnum";
   background-color: transparent;
 }
@@ -28025,7 +28025,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-day:active,
 .calendar .calendar-day-base:active {
-  color: #bab6c0;
+  color: #bababa;
   background-color: rgba(255, 255, 255, 0.16);
   border-color: transparent;
 }
@@ -28056,7 +28056,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-today {
   font-weight: bold;
-  color: #bab6c0 !important;
+  color: #bababa !important;
   background-color: rgba(217, 213, 223, 0.1);
   border: none;
   background-gradient-direction: none !important;
@@ -28086,12 +28086,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .calendar .calendar-day-with-events {
-  color: #8b888f;
+  color: #8b8b8b;
   background-image: url("assets/calendar-today.svg");
 }
 
 .calendar .calendar-day-with-events.calendar-work-day {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
@@ -28103,7 +28103,7 @@ StWidget.focused .app-well-app-running-dot {
 
 .calendar .calendar-other-month.calendar-weekend,
 .calendar .calendar-other-month-day.calendar-weekend {
-  color: rgba(186, 182, 192, 0.35) !important;
+  color: rgba(186, 186, 186, 0.35) !important;
 }
 
 .calendar .calendar-week-number {
@@ -28113,7 +28113,7 @@ StWidget.focused .app-well-app-running-dot {
   padding: 0;
   border-radius: 11px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
   text-align: center;
   font-feature-settings: "tnum";
@@ -28125,7 +28125,7 @@ StWidget.focused .app-well-app-running-dot {
   margin: 3px;
   padding: 0 !important;
   background-color: transparent !important;
-  color: #8b888f !important;
+  color: #8b8b8b !important;
   font-weight: bold;
   text-align: center;
 }
@@ -28138,24 +28138,24 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .events-button .events-box {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 4px;
 }
 
 .events-button .events-list {
-  color: #8b888f;
+  color: #8b8b8b;
   spacing: 8px;
   text-shadow: none;
 }
 
 .events-button .events-title,
 .events-button .events-section-title {
-  color: #bab6c0;
+  color: #bababa;
   text-shadow: none;
 }
 
 .events-button .event-time {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .events-button .event-placeholder {
@@ -28164,7 +28164,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .world-clocks-button .world-clocks-header.no-world-clocks {
@@ -28172,13 +28172,13 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-city {
-  color: #8b888f;
+  color: #8b8b8b;
   font-weight: bold;
 }
 
 .world-clocks-button .world-clocks-time {
   font-weight: bold;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-button .world-clocks-time:ltr {
@@ -28190,7 +28190,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .world-clocks-button .world-clocks-timezone {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .world-clocks-grid,
@@ -28208,12 +28208,12 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-header {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .weather-button .weather-header.location {
   font-weight: normal;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .weather-button .weather-grid {
@@ -28222,7 +28222,7 @@ StWidget.focused .app-well-app-running-dot {
 }
 
 .weather-button .weather-forecast-time {
-  color: #bab6c0;
+  color: #bababa;
   font-weight: normal;
   padding-top: 4px;
   padding-bottom: 4px;
@@ -28328,7 +28328,7 @@ StEntry StIcon.peek-password {
 
 StEntry StLabel.hint-text {
   margin-left: 2px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .hotplug-notification-item {
@@ -28401,11 +28401,11 @@ StEntry StLabel.hint-text {
   -arrow-base: 64px;
   -arrow-rise: 12px;
   background-color: transparent;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-popup-content {
-  color: #8b888f;
+  color: #8b8b8b;
   box-shadow: 0 3px 6px 0 rgba(0, 0, 0, 0.15);
   border: 1px solid rgba(0, 0, 0, 0.75);
   margin: 3px 12px 17px 12px;
@@ -28416,7 +28416,7 @@ StEntry StLabel.hint-text {
 
 .candidate-index {
   padding: 0 0.5em 0 0;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:selected .candidate-index {
@@ -28427,7 +28427,7 @@ StEntry StLabel.hint-text {
   padding: 0.3em 0.5em 0.3em 0.5em;
   margin-right: 2px;
   border-radius: 11px !important;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .candidate-box:hover {
@@ -28502,7 +28502,7 @@ StEntry StLabel.hint-text {
   min-width: 1.2em;
   border-radius: 20px;
   border: none;
-  color: #bab6c0;
+  color: #bababa;
   background-color: #2c2c2c;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
 }
@@ -29317,7 +29317,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-menu .user-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .user-icon StIcon {
@@ -29436,7 +29436,7 @@ StEntry StLabel.hint-text {
 }
 
 .no-networks-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .no-networks-box {
@@ -29551,7 +29551,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-corner {
   -panel-corner-radius: 0;
-  -panel-corner-background-color: rgba(60, 60, 60, 0.4);
+  -panel-corner-background-color: rgba(44, 44, 44, 0.72);
   -panel-corner-border-width: 2px;
   -panel-corner-border-color: transparent;
   -panel-corner-opacity: 1;
@@ -29580,7 +29580,7 @@ StEntry StLabel.hint-text {
 #panel .panel-button:hover {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:hover.clock-display {
@@ -29589,13 +29589,13 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:hover.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(90, 90, 90, 0.88);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.98);
 }
 
 #panel .panel-button:active, #panel .panel-button:overview, #panel .panel-button:focus, #panel .panel-button:checked {
   color: #f7f1ff;
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 #panel .panel-button:active.clock-display, #panel .panel-button:overview.clock-display, #panel .panel-button:focus.clock-display, #panel .panel-button:checked.clock-display {
@@ -29604,7 +29604,7 @@ StEntry StLabel.hint-text {
 
 #panel .panel-button:active.clock-display .clock, #panel .panel-button:overview.clock-display .clock, #panel .panel-button:focus.clock-display .clock, #panel .panel-button:checked.clock-display .clock {
   background-color: transparent;
-  box-shadow: inset 0 0 0 1000px rgba(85, 85, 85, 0.85);
+  box-shadow: inset 0 0 0 1000px rgba(44, 44, 44, 0.92);
 }
 
 .unlock-screen #panel .panel-button, .unlock-screen #panel .panel-button:focus, .unlock-screen #panel .panel-button:hover, .unlock-screen #panel .panel-button:active, .login-screen #panel .panel-button, .login-screen #panel .panel-button:focus, .login-screen #panel .panel-button:hover, .login-screen #panel .panel-button:active, .lock-screen #panel .panel-button, .lock-screen #panel .panel-button:focus, .lock-screen #panel .panel-button:hover, .lock-screen #panel .panel-button:active {
@@ -29810,7 +29810,7 @@ StEntry StLabel.hint-text {
 
 .popup-menu {
   min-width: 12em;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu.panel-menu {
@@ -29834,7 +29834,7 @@ StEntry StLabel.hint-text {
   padding: 4px;
   box-shadow: 0 5px 10px 0 rgba(0, 0, 0, 0.18);
   margin: 4px 12px 17px 12px;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border-radius: 14px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -29856,8 +29856,8 @@ StEntry StLabel.hint-text {
   border-radius: 8px 8px 0 0 !important;
   border: none;
   box-shadow: none;
-  color: #bab6c0 !important;
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  color: #bababa !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   background-gradient-direction: none !important;
 }
 
@@ -29900,7 +29900,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-sub-menu {
-  background-color: rgba(48, 48, 48, 0.9) !important;
+  background-color: rgba(44, 44, 44, 0.94) !important;
   border-radius: 0 0 8px 8px !important;
   border: none;
   box-shadow: none;
@@ -29931,7 +29931,7 @@ StEntry StLabel.hint-text {
 }
 
 .popup-inactive-menu-item {
-  color: #bab6c0 !important;
+  color: #bababa !important;
 }
 
 .popup-inactive-menu-item:insensitive {
@@ -30091,12 +30091,12 @@ StScrollBar StBin#trough {
 
 StScrollBar StButton#vhandle, StScrollBar StButton#hhandle {
   border-radius: 9999px;
-  background-color: #8b888f;
+  background-color: #8b8b8b;
   border: 4px solid transparent;
 }
 
 StScrollBar StButton#vhandle:hover, StScrollBar StButton#hhandle:hover {
-  background-color: #bab6c0;
+  background-color: #bababa;
 }
 
 StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
@@ -30281,7 +30281,7 @@ StScrollBar StButton#vhandle:active, StScrollBar StButton#hhandle:active {
 
 .switcher-arrow {
   border-color: rgba(0, 0, 0, 0);
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .switcher-arrow:highlighted {
@@ -30679,7 +30679,7 @@ StWidget.focused .app-grid-running-dot {
 
 /* Modal Dialogs */
 .modal-dialog, .candidate-popup-content {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 24px;
   border: solid rgba(0, 0, 0, 0.75);
   border-width: 1px;
@@ -30832,7 +30832,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .dialog-list .dialog-list-box .dialog-list-item .dialog-list-item-description {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .run-dialog {
@@ -30845,7 +30845,7 @@ StWidget.focused .app-grid-running-dot {
 
 .run-dialog .run-dialog-description {
   text-align: center;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .prompt-dialog {
@@ -30890,7 +30890,7 @@ StWidget.focused .app-grid-running-dot {
 
 .prompt-dialog-info-label,
 .prompt-dialog-null-label {
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .polkit-dialog-user-layout {
@@ -31045,7 +31045,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 3px;
   background-color: #424242;
   box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.02);
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .popup-menu .message:hover, .popup-menu .message:focus {
@@ -31061,7 +31061,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .popup-menu .message:insensitive {
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
   background-color: rgba(66, 66, 66, 0.5);
   box-shadow: none !important;
 }
@@ -31232,7 +31232,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 7px 4px !important;
   padding: 8px !important;
   border-radius: 9999px;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .message-media-control:hover, .message-media-control:focus {
@@ -31269,7 +31269,7 @@ StWidget.focused .app-grid-running-dot {
   margin: 8px;
   padding: 4px;
   color: #d9d5df;
-  background-color: rgba(48, 48, 48, 0.9);
+  background-color: rgba(44, 44, 44, 0.94);
   border: 1px solid rgba(0, 0, 0, 0.75);
   text-shadow: none;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.15);
@@ -31284,7 +31284,7 @@ StWidget.focused .app-grid-running-dot {
   min-height: 32px;
   padding: 0 8px;
   background-color: rgba(255, 255, 255, 0.05);
-  color: #bab6c0;
+  color: #bababa;
   font-weight: 500;
   border: 1px solid transparent;
   border-radius: 11px;
@@ -31309,7 +31309,7 @@ StWidget.focused .app-grid-running-dot {
 
 .notification-button:insensitive {
   background-color: transparent;
-  color: rgba(186, 182, 192, 0.35);
+  color: rgba(186, 186, 186, 0.35);
 }
 
 .controls-manager, .secondary-monitor-workspaces {
@@ -31877,7 +31877,7 @@ StWidget.focused .app-grid-running-dot {
   margin-bottom: 4em;
   spacing: 12px;
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: 0 3px 8px 0 rgba(0, 0, 0, 0.25);
 }
@@ -32006,7 +32006,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .screenshot-ui-window-selector {
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
 }
 
 .screenshot-ui-window-selector .screenshot-ui-window-selector-window-container {
@@ -32065,7 +32065,7 @@ StWidget.focused .app-grid-running-dot {
 
 .screenshot-ui-tooltip {
   color: #f7f1ff;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   border-radius: 9999px;
   padding: 4px 8px;
   text-align: center;
@@ -32176,7 +32176,7 @@ StWidget.focused .app-grid-running-dot {
 
 .workspace-background {
   border-radius: 30px;
-  background-color: rgba(28, 28, 28, 0.8);
+  background-color: rgba(28, 28, 28, 0.667);
   box-shadow: 0 4px 16px 4px rgba(0, 0, 0, 0.3);
 }
 
@@ -32338,11 +32338,11 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.dashtodock #dash {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
 }
 
 #dashtodockContainer #dash {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
 }
 
 #dashtodockContainer #dash .app-well-app-running-dot {
@@ -32354,11 +32354,11 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.opaque #dash {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
 }
 
 #dashtodockContainer.transparent #dash {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
 }
 
 #dashtodockContainer:overview #dash {
@@ -32379,7 +32379,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer.extended:overview #dash, #dashtodockContainer.opaque.extended:overview #dash, #dashtodockContainer.transparent.extended:overview #dash {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
 }
 
 #dashtodockContainer.running-dots .dash-item-container > StButton, #dashtodockContainer.dashtodock .dash-item-container > StButton {
@@ -32415,7 +32415,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dash:desktop {
-  background-color: rgba(60, 60, 60, 0.4);
+  background-color: rgba(44, 44, 44, 0.72);
 }
 
 .openweather-button, .openweather-button-action, .openweather-menu-button-container, .openweather-button-box {
@@ -32469,26 +32469,26 @@ StWidget.focused .app-grid-running-dot {
 
 .openweather-current-databox-values {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-current-databox-captions {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-forecast-icon, .openweather-forecast-summary {
   background: none;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .openweather-forecast-day, .openweather-forecast-temperature {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-sunrise-icon, .openweather-sunset-icon, .openweather-build-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .gsconnect-device-menu {
@@ -32520,7 +32520,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
   border-radius: 18px;
   border: 1px solid rgba(0, 0, 0, 0.35);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -32751,7 +32751,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer #dash .dash-background {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
@@ -32897,26 +32897,26 @@ StWidget.focused .app-grid-running-dot {
 
 .openweather-current-databox-values {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-current-databox-captions {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-forecast-icon, .openweather-forecast-summary {
   background: none;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .openweather-forecast-day, .openweather-forecast-temperature {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-sunrise-icon, .openweather-sunset-icon, .openweather-build-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .gsconnect-device-menu {
@@ -32957,7 +32957,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock .dash-background {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }
@@ -33181,7 +33181,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 #dashtodockContainer #dash .dash-background {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
   border: none;
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.2);
 }
@@ -33331,26 +33331,26 @@ StWidget.focused .app-grid-running-dot {
 
 .openweather-current-databox-values {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-current-databox-captions {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-forecast-icon, .openweather-forecast-summary {
   background: none;
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .openweather-forecast-day, .openweather-forecast-temperature {
   background: none;
-  color: #8b888f;
+  color: #8b8b8b;
 }
 
 .openweather-sunrise-icon, .openweather-sunset-icon, .openweather-build-icon {
-  color: #bab6c0;
+  color: #bababa;
 }
 
 .gsconnect-device-menu {
@@ -33391,7 +33391,7 @@ StWidget.focused .app-grid-running-dot {
 }
 
 .cosmic-dock #dock .dash-background {
-  background-color: rgba(85, 85, 85, 0.72);
+  background-color: rgba(44, 44, 44, 0.92);
   border: 1px solid rgba(0, 0, 0, 0.75);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
 }

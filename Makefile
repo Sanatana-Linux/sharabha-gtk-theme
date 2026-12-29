@@ -88,30 +88,39 @@ surface-contract-test:
 	for version in 3.0 4.0; do \
 		css="src/main/gtk-$$version/gtk-Dark.css"; \
 		test -f "$$css" || { echo "missing compiled $$css; run make build first" >&2; exit 1; }; \
-		for expected in '#2c2c2c' '#59575f' '#8b888f'; do \
+		for expected in '#2c2c2c' '#8b8b8b'; do \
 			grep -Fq "$$expected" "$$css" || { echo "GTK$$version missing $$expected" >&2; exit 1; }; \
 		done; \
 		grep -Eq 'rgba\(12, 12, 12, 0\.667\)' "$$css" || { echo "GTK$$version missing #0c0c0caa window surface" >&2; exit 1; }; \
-		grep -Eq 'rgba\(28, 28, 28, 0\.72\)' "$$css" || { echo "GTK$$version missing translucent panel" >&2; exit 1; }; \
-		grep -Eq 'rgba\(28, 28, 28, 0\.82\)' "$$css" || { echo "GTK$$version missing translucent card" >&2; exit 1; }; \
-		grep -Eq 'rgba\(28, 28, 28, 0\.94\)' "$$css" || { echo "GTK$$version missing translucent modal/popover" >&2; exit 1; }; \
+		grep -Eq 'rgba\(44, 44, 44, 0\.72\)' "$$css" || { echo "GTK$$version missing lighter translucent panel" >&2; exit 1; }; \
+		grep -Eq 'rgba\(44, 44, 44, 0\.82\)' "$$css" || { echo "GTK$$version missing lighter translucent card" >&2; exit 1; }; \
+		grep -Eq 'rgba\(44, 44, 44, 0\.94\)' "$$css" || { echo "GTK$$version missing lighter translucent modal/popover" >&2; exit 1; }; \
+		grep -Eq 'rgba\(44, 44, 44, 0\.92\)' "$$css" || { echo "GTK$$version missing lighter translucent entry" >&2; exit 1; }; \
+		grep -Eq 'background-color: rgba\(44, 44, 44, 0\.92\)' "$$css" || { echo "GTK$$version missing dark raised control face" >&2; exit 1; }; \
+		grep -Eq 'background-color: rgba\(247, 241, 255, 0\.86\)' "$$css" || { echo "GTK$$version missing raised primary button face" >&2; exit 1; }; \
+		grep -Eq 'background-color: rgba\(252, 97, 141, 0\.12\)' "$$css" || { echo "GTK$$version missing tinted destructive action" >&2; exit 1; }; \
+		grep -Fq 'padding: 8px' "$$css" || { echo "GTK$$version title controls lost icon padding" >&2; exit 1; }; \
 		grep -Fq 'border-radius: 11px' "$$css" || { echo "GTK$$version missing 11px controls" >&2; exit 1; }; \
 		grep -Fq '#d9d5df' "$$css" || { echo "GTK$$version missing raised slider knob" >&2; exit 1; }; \
 		grep -Eq 'rgba\(12, 12, 12, 0\.38\)' "$$css" || { echo "GTK$$version missing recessed slider well" >&2; exit 1; }; \
 		if [ "$$version" = 3.0 ]; then \
 			grep -Fq 'messagedialog' "$$css" || { echo "GTK3 missing modal styling" >&2; exit 1; }; \
 			grep -Fq '.card' "$$css" || { echo "GTK3 missing card styling" >&2; exit 1; }; \
+			grep -A12 -F 'messagedialog .dialog-action-area button {' "$$css" | grep -Fq 'background-color: rgba(44, 44, 44, 0.92)' || { echo "GTK3 modal actions are missing their raised control face" >&2; exit 1; }; \
 		else \
 			grep -Fq 'window.dialog.message' "$$css" || { echo "GTK4 missing modal styling" >&2; exit 1; }; \
 			grep -Fq 'frame.card' "$$css" || { echo "GTK4 missing card styling" >&2; exit 1; }; \
+			grep -A12 -F 'window.dialog.message .dialog-action-area > button {' "$$css" | grep -Fq 'background-color: rgba(44, 44, 44, 0.92)' || { echo "GTK4 modal actions are missing their raised control face" >&2; exit 1; }; \
 		fi; \
-		grep -Fq 'button.flat:not(.link)' "$$css" || { echo "GTK$$version missing solid flat-button state" >&2; exit 1; }; \
+		grep -Fq 'button.flat:not(.link)' "$$css" || { echo "GTK$$version missing raised flat-button state" >&2; exit 1; }; \
+		if grep -Fq 'windows-assets/titlebutton-' "$$css"; then echo "GTK$$version references missing titlebutton PNG assets" >&2; exit 1; fi; \
 	done; \
+	grep -Fq '$base03: #555555;' src/sass/_colors-palette.scss || { echo "neutral palette base03 is not monochrome #555555" >&2; exit 1; }; \
 	grep -Fq 'roundness          = 11' src/main/gtk-2.0/gtkrc; \
-	grep -Fq 'bg[NORMAL]      = "#59575f"' src/main/gtk-2.0/gtkrc; \
-	grep -Fq 'bg[PRELIGHT]  = "#59575f"' src/main/gtk-2.0/gtkrc; \
-	grep -Fq 'bg[PRELIGHT]    = "#8b888f"' src/main/gtk-2.0/gtkrc; \
-	grep -Fq 'bg[ACTIVE]    = "#8b888f"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[NORMAL]      = "#555555"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[PRELIGHT]  = "#555555"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[PRELIGHT]    = "#8b8b8b"' src/main/gtk-2.0/gtkrc; \
+	grep -Fq 'bg[ACTIVE]    = "#8b8b8b"' src/main/gtk-2.0/gtkrc; \
 	grep -Fq 'border_shades      = { 1.05, 0.82 }' src/main/gtk-2.0/gtkrc; \
 	grep -Fq 'gradient_shades    = { 1.0, 1.0, 1.0, 1.0 }' src/main/gtk-2.0/gtkrc; \
 	grep -Fq 'class "GtkDialog"           style "dialog"' src/main/gtk-2.0/gtkrc; \

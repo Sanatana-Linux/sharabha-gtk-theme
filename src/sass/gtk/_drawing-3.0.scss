@@ -84,7 +84,7 @@
 }
 
 // Solid, raised controls share the opaque gray and edge finish used by Mandir.
-@mixin button($t, $actionb_bg: red, $actionb_fg: green) {
+@mixin button($t, $actionb_bg: red, $actionb_fg: green, $actionb_variant: suggested-action) {
   // GTK engine defaults can leave a face gradient behind an otherwise flat fill.
   background-image: none;
   @if $t==normal {
@@ -132,12 +132,12 @@
   }
   @else if $t==flat-hover {
     color: $fg_color;
-    background-color: $sg-hover;
+    background-color: $sg-control;
     box-shadow: sg-control();
   }
   @else if $t==flat-active {
     color: $fg_color;
-    background-color: $base02;
+    background-color: $sg-control;
     box-shadow: sg-control-pressed();
   }
   @else if $t==flat-checked {
@@ -222,19 +222,40 @@
     box-shadow: none;
   }
   @else if $t==suggested-destructive {
-    color: sg-action-fg($actionb_bg);
-    background-color: sg-action-fill($actionb_bg);
-    border-color: transparent;
-    box-shadow: sg-action-shadow($actionb_bg);
+    @if $actionb_variant == destructive-action {
+      color: $destructive_color;
+      background-color: rgba($actionb_bg, 0.12);
+      border-color: transparent;
+      box-shadow: sg-tinted($actionb_bg);
+    }
+    @else {
+      color: $base00;
+      background-color: rgba($actionb_bg, $sg-ink-solid);
+      border-color: transparent;
+      box-shadow: sg-primary();
+    }
   }
   @else if $t==suggested-destructive-hover {
-    color: sg-action-fg($actionb_bg);
-    background-color: sg-action-fill($actionb_bg, true);
+    @if $actionb_variant == destructive-action {
+      color: $destructive_color;
+      background-color: rgba($actionb_bg, 0.20);
+    }
+    @else {
+      color: $base00;
+      background-color: rgba($actionb_bg, $sg-ink-solid - 0.10);
+    }
   }
   @else if $t==suggested-destructive-active {
-    color: sg-action-fg($actionb_bg);
-    background-color: sg-action-fill($actionb_bg, true);
-    box-shadow: sg-action-shadow($actionb_bg, true);
+    @if $actionb_variant == destructive-action {
+      color: $destructive_color;
+      background-color: rgba($actionb_bg, 0.20);
+      box-shadow: sg-control-pressed();
+    }
+    @else {
+      color: $base00;
+      background-color: rgba($actionb_bg, $sg-ink-solid);
+      box-shadow: sg-primary-pressed();
+    }
   }
 }
 

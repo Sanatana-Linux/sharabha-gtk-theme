@@ -2,17 +2,18 @@
 // Sanatana Linux Color Palette
 // Author: Thomas Leon Highbaugh
 //
-// Rebases on /etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml
-// (softened base0A/0B/0C/0D/0E). Keep in sync with that file.
+// Based on /etc/nixos/external/base16_monokai_pro/base16-sanatana-linux.yaml.
+// The neutral gray slots are deliberately monochrome in this GTK theme; the
+// colored accent slots retain the repository's Sanatana values.
 //
 
 // Base palette
 $base00: #0c0c0c; // Default Background
 $base01: #1c1c1c; // Lighter Background
 $base02: #2c2c2c; // Selection Background
-$base03: #59575f; // Comments, Invisible
-$base04: #8b888f; // Light Foreground
-$base05: #bab6c0; // Default Foreground
+$base03: #555555; // Comments, Invisible — neutral Sanatana gray
+$base04: #8b8b8b; // Light Foreground — neutral gray
+$base05: #bababa; // Default Foreground — neutral gray
 $base06: #d9d5df; // Light Accent Foreground
 $base07: #f7f1ff; // Bright Accent Foreground
 $base08: #fc618d; // Red
@@ -22,7 +23,7 @@ $base0B: #7ed6a8; // Mint, softened
 $base0C: #5ad4e6; // Banner footer cyan
 $base0D: #8fa6e0; // Periwinkle, softened
 $base0E: #c084e0; // Violet, softened
-$base0F: #555566; // Alt Grey Tone
+$base0F: #555555; // Alt Grey Tone — neutral
 
 // Theme accent colors
 $theme_color_default: $base02;

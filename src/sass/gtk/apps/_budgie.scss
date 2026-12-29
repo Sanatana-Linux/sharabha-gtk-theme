@@ -1484,16 +1484,13 @@ window.budgie-switcher-window {
 
   > button.image-button.titlebutton {
     padding: 0 3px;
+    color: $header_fg;
+    background-image: none;
+    background-color: $button_bg;
+    border: 1px solid $button_border;
 
-    // Load png assets for each button, Fix the Chrome window restore button bug
-    @each $k in ('close', 'maximize', 'minimize') {
-      @each $l, $m in (':backdrop',''), (':backdrop:hover','-hover'), (':backdrop:active','-active') {
-        &.#{$k}#{$l} {
-          background-image: -gtk-scaled(url('windows-assets/titlebutton-#{$k}#{$m}#{$asset_suffix}.png'),
-                                        url('windows-assets/titlebutton-#{$k}#{$m}#{$asset_suffix}@2.png'));
-        }
-      }
-    }
+    &:hover { background-color: $button_hover_bg; }
+    &:active { background-color: $button_active_bg; }
   }
 
   &.horizontal { // spacing

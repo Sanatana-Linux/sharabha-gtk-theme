@@ -1,6 +1,6 @@
 # sharabha-gtk-theme
 
-A Solid Glass GTK2/GTK3/GTK4 theme: glass panes with a lit top edge, a hairline ring and a soft shade, over the **Sanatana Linux** colour palette. GTK 2 keeps its pixmap engine and does not carry the material.
+A Solid Glass GTK2/GTK3/GTK4 theme over the **Sanatana Linux** colour palette. GTK3/4 use dark translucent panes with a lit top edge, hairline ring and shade; GTK2 is a static Murrine-compatible palette and geometry fallback.
 
 ![sharabha-gtk-theme](https://raw.githubusercontent.com/thomasleonhighbaugh/sharabha-gtk/main/assets/preview.png)
 
@@ -13,9 +13,9 @@ The theme uses the **Sanatana Linux** palette by Thomas Leon Highbaugh:
 | `base00`  | `#0c0c0c` | Default Background          |
 | `base01`  | `#1c1c1c` | Lighter Background          |
 | `base02`  | `#2c2c2c` | Selection Background        |
-| `base03`  | `#59575f` | Comments, Invisible         |
-| `base04`  | `#8b888f` | Light Foreground            |
-| `base05`  | `#bab6c0` | Default Foreground          |
+| `base03`  | `#555555` | Comments, Invisible         |
+| `base04`  | `#8b8b8b` | Light Foreground            |
+| `base05`  | `#bababa` | Default Foreground          |
 | `base06`  | `#d9d5df` | Light Accent Foreground     |
 | `base07`  | `#f7f1ff` | Bright Accent Foreground    |
 | `base08`  | `#fc618d` | Red                         |
@@ -25,16 +25,17 @@ The theme uses the **Sanatana Linux** palette by Thomas Leon Highbaugh:
 | `base0C`  | `#5ad4e6` | Cyan (brand)                |
 | `base0D`  | `#8fa6e0` | Periwinkle                  |
 | `base0E`  | `#c084e0` | Violet                      |
-| `base0F`  | `#555566` | Alt Grey Tone               |
+| `base0F`  | `#555555` | Alt Grey Tone               |
 
 ## Features
 
-- **Glass, not gradients** — every pane is a faint fill with a lit top edge, a 1px hairline ring and a
-  soft shade. There is no decorative gradient anywhere in the output.
-- **No blur** — GTK cannot blur what is behind a widget, so the theme uses Solid Glass's own
-  reduced-transparency branch: translucent fills, rim and shade intact.
-- **Ink for the primary action** — suggested buttons, checked toggles, switches and progress are a pane
-  of near-white (dark theme) or near-black (light theme) at 86–88% alpha.
+- **Flat glass panes** — semantic surfaces have visible translucent fills, a lit top edge, a 1px
+  hairline ring and a soft shade. Button faces are flat and gradient-free.
+- **No clear surface dependency** — GTK cannot blur behind widgets; dark pane fills use the lighter
+  `#2c2c2c` neutral at distinct alpha levels so surfaces remain visible without compositor blur.
+- **Distinct button variants** — default and flat controls use raised dark-gray glass; suggested
+  actions use the bright ink pane; destructive actions use tinted red glass. All keep the same
+  11px geometry and edge finish, with hover/pressed states that preserve their variant.
 - **One state treatment** — hover is a faint tint, selected is a slightly stronger tint with its own
   hairline. Rows, menu items and tabs all use it.
 - **Multi-desktop support** — see [Variants](#variants) below
@@ -55,7 +56,7 @@ The theme ships as a single bundle in `share/themes/sharabha-gtk-theme/` with th
 | `metacity-1/`    | `metacity-theme-3.xml` (Cairo)   | Metacity 3 / Marco / Mutter / GNOME-Flashback / UnityCompiz fallback |
 | `unity/`         | symlink to `metacity-1/` + GTK CSS `UnityDecoration` styling already compiled into `gtk.css` | Unity 7 / Unity 8 (Compiz) |
 
-> **Note on GTK2 / `murrine`** — The `gtk-2.0/gtkrc` file declares the `murrine` engine for gradient/relief styling on systems that have it. The `murrine` engine is deprecated on NixOS and not packaged as a runtime dependency of this flake; on NixOS (and other systems without `gtk-engine-murrine`), GTK2 will automatically fall back to the default engine. Colors from the `gtk_color_scheme` block still apply, only button gradients and reliefs render flat. No action needed — the fallback is silent.
+> **Note on GTK2 / `murrine`** — GTK2 keeps a static fallback: its `gtkrc` shares the monochrome gray palette, 11px button geometry and state hierarchy. GTK2 does not receive GTK3/4 alpha compositing or CSS-shadow parity.
 
 ## Building
 
@@ -273,7 +274,7 @@ For a per-user setup with Home Manager and Stylix instead of system-wide NixOS m
 After activation, restart GNOME Shell (<kbd>Alt</kbd>+<kbd>F2</kbd> → `r` → <kbd>Enter</kbd>) or log out and back in. Verify:
 
 - **GTK theme active:** `gsettings get org.gnome.desktop.interface gtk-theme` should return `'sharabha-gtk-theme'`
-- **Accent color applied:** Select text in any text field — the highlight should appear as `#555566` (grey-blue) rather than the default blue
+- **Accent color applied:** Select text in any text field — the highlight uses the theme's monochrome gray selection tone rather than the default blue.
 - **Skeuomorphic buttons:** Buttons in GTK3 apps (Nautilus, GNOME Files settings, etc.) should show a repeating gradient surface, not a flat fill
 - **Focus ring:** Focused entry fields should display a translucent `#66667b` ring at 50% opacity around the input boundary
 

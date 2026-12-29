@@ -16,10 +16,10 @@ gtk_theme_name  = "sharabha-gtk-theme"
 # ---------------------------------------------------------------------------
 gtk_color_scheme = "
 bg_color:#1c1c1c
-fg_color:#bab6c0
+fg_color:#bababa
 text_color:#f7f1ff
 base_color:#2c2c2c
-selected_bg_color:#555566
+selected_bg_color:#555555
 selected_fg_color:#f7f1ff
 tooltip_bg_color:#0c0c0c
 tooltip_fg_color:#d9d5df
@@ -37,25 +37,25 @@ style "default" {
 
   bg[NORMAL]      = "#1c1c1c"
   bg[PRELIGHT]    = "#2c2c2c"
-  bg[SELECTED]    = "#555566"
+  bg[SELECTED]    = "#555555"
   bg[ACTIVE]      = "#2c2c2c"
   bg[INSENSITIVE] = "#0c0c0c"
 
-  fg[NORMAL]      = "#bab6c0"
+  fg[NORMAL]      = "#bababa"
   fg[PRELIGHT]    = "#f7f1ff"
   fg[SELECTED]    = "#f7f1ff"
-  fg[ACTIVE]      = "#bab6c0"
-  fg[INSENSITIVE] = "#59575f"
+  fg[ACTIVE]      = "#bababa"
+  fg[INSENSITIVE] = "#555555"
 
   text[NORMAL]      = "#f7f1ff"
   text[PRELIGHT]    = "#f7f1ff"
   text[SELECTED]    = "#f7f1ff"
   text[ACTIVE]      = "#f7f1ff"
-  text[INSENSITIVE] = "#59575f"
+  text[INSENSITIVE] = "#555555"
 
   base[NORMAL]      = "#2c2c2c"
   base[PRELIGHT]    = "#2c2c2c"
-  base[SELECTED]    = "#555566"
+  base[SELECTED]    = "#555555"
   base[ACTIVE]      = "#2c2c2c"
   base[INSENSITIVE] = "#0c0c0c"
 
@@ -87,7 +87,7 @@ style "default" {
 # ---------------------------------------------------------------------------
 style "toplevel" {
   bg[NORMAL]   = "#1c1c1c"
-  fg[NORMAL]   = "#bab6c0"
+  fg[NORMAL]   = "#bababa"
 }
 
 # ---------------------------------------------------------------------------
@@ -97,15 +97,15 @@ style "button" {
   xthickness   = 8
   ythickness   = 4
 
-  bg[NORMAL]      = "#59575f"
-  bg[PRELIGHT]    = "#8b888f"
+  bg[NORMAL]      = "#555555"
+  bg[PRELIGHT]    = "#8b8b8b"
   bg[ACTIVE]      = "#2c2c2c"
   bg[INSENSITIVE] = "#2c2c2c"
 
   fg[NORMAL]      = "#f7f1ff"
   fg[PRELIGHT]    = "#f7f1ff"
-  fg[ACTIVE]      = "#bab6c0"
-  fg[INSENSITIVE] = "#59575f"
+  fg[ACTIVE]      = "#bababa"
+  fg[INSENSITIVE] = "#555555"
 
   engine "murrine" {
     roundness          = 11
@@ -126,9 +126,9 @@ style "entry" {
   ythickness   = 4
 
   bg[NORMAL]      = "#0c0c0c"
-  bg[SELECTED]    = "#555566"
+  bg[SELECTED]    = "#555555"
   base[NORMAL]    = "#0c0c0c"
-  base[SELECTED]  = "#555566"
+  base[SELECTED]  = "#555555"
   base[ACTIVE]    = "#0c0c0c"
   base[INSENSITIVE] = "#1c1c1c"
 
@@ -151,8 +151,8 @@ style "menu" {
 
   bg[NORMAL]    = "#1c1c1c"
   bg[PRELIGHT]  = "#2c2c2c"
-  bg[SELECTED]  = "#555566"
-  fg[NORMAL]    = "#bab6c0"
+  bg[SELECTED]  = "#555555"
+  fg[NORMAL]    = "#bababa"
   fg[PRELIGHT]  = "#f7f1ff"
   fg[SELECTED]  = "#f7f1ff"
 
@@ -167,7 +167,7 @@ style "menu-item" = "menu" {
   xthickness   = 8
   ythickness   = 4
   bg[PRELIGHT]  = "#2c2c2c"
-  bg[SELECTED]  = "#555566"
+  bg[SELECTED]  = "#555555"
   fg[PRELIGHT]  = "#f7f1ff"
 }
 
@@ -176,8 +176,8 @@ style "menu-item" = "menu" {
 # ---------------------------------------------------------------------------
 style "range" {
   bg[NORMAL]    = "#2c2c2c"
-  bg[PRELIGHT]  = "#59575f"
-  bg[ACTIVE]    = "#8b888f"
+  bg[PRELIGHT]  = "#555555"
+  bg[ACTIVE]    = "#8b8b8b"
 
   engine "murrine" {
     roundness              = 9999
@@ -197,7 +197,7 @@ style "range" {
 # ---------------------------------------------------------------------------
 style "toolbar" {
   bg[NORMAL]    = "#1c1c1c"
-  fg[NORMAL]    = "#bab6c0"
+  fg[NORMAL]    = "#bababa"
 }
 style "menubar" = "toolbar" { }
 
@@ -206,8 +206,8 @@ style "menubar" = "toolbar" { }
 # ---------------------------------------------------------------------------
 style "progressbar" {
   bg[NORMAL]      = "#2c2c2c"
-  bg[PRELIGHT]    = "#59575f"
-  bg[SELECTED]    = "#59575f"
+  bg[PRELIGHT]    = "#555555"
+  bg[SELECTED]    = "#555555"
 
   fg[PRELIGHT]    = "#f7f1ff"
 
@@ -219,8 +219,8 @@ style "progressbar" {
 }
 
 style "scale" = "progressbar" {
-  bg[NORMAL]      = "#59575f"
-  bg[PRELIGHT]    = "#8b888f"
+  bg[NORMAL]      = "#555555"
+  bg[PRELIGHT]    = "#8b8b8b"
 }
 
 # ---------------------------------------------------------------------------
@@ -229,9 +229,9 @@ style "scale" = "progressbar" {
 style "notebook" {
   bg[NORMAL]      = "#1c1c1c"
   bg[ACTIVE]      = "#0c0c0c"
-  bg[SELECTED]    = "#555566"
-  fg[NORMAL]      = "#bab6c0"
-  fg[ACTIVE]      = "#59575f"
+  bg[SELECTED]    = "#555555"
+  fg[NORMAL]      = "#bababa"
+  fg[ACTIVE]      = "#555555"
   fg[SELECTED]    = "#f7f1ff"
 
   engine "murrine" {
@@ -262,13 +262,13 @@ style "tooltip" {
 # ---------------------------------------------------------------------------
 style "statusbar" {
   bg[NORMAL]  = "#1c1c1c"
-  fg[NORMAL]  = "#bab6c0"
+  fg[NORMAL]  = "#bababa"
 }
 style "handlebox" = "statusbar" { }
 
 style "frame" {
   bg[NORMAL]      = "#1c1c1c"
-  fg[NORMAL]      = "#bab6c0"
+  fg[NORMAL]      = "#bababa"
 
   engine "murrine" {
     roundness      = 14
@@ -287,9 +287,9 @@ style "dialog" = "toplevel" {
 # ---------------------------------------------------------------------------
 style "list" {
   bg[NORMAL]    = "#1c1c1c"
-  bg[SELECTED]  = "#555566"
+  bg[SELECTED]  = "#555555"
   bg[PRELIGHT]  = "#2c2c2c"
-  fg[NORMAL]    = "#bab6c0"
+  fg[NORMAL]    = "#bababa"
   fg[SELECTED]  = "#f7f1ff"
   text[NORMAL]  = "#f7f1ff"
   text[SELECTED]= "#f7f1ff"

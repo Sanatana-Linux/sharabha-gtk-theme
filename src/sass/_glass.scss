@@ -23,10 +23,10 @@ $sg-light: $variant == 'light';
 // ---- Page and panes ---------------------------------------------------------
 
 $sg-page:      if($sg-light, $base06, $base00);
-$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base01, 0.72));
-$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base01, 0.82));
-$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base01, 0.94));
-$sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base00, 0.60));
+$sg-panel:     if($sg-light, rgba($base07, 0.44), rgba($base02, 0.72));
+$sg-card:      if($sg-light, rgba($base07, 0.60), rgba($base02, 0.82));
+$sg-popover:   if($sg-light, rgba($base07, 0.96), rgba($base02, 0.94));
+$sg-sidebar:   if($sg-light, rgba($base07, 0.44), rgba($base02, 0.60));
 
 // ---- The finish -------------------------------------------------------------
 
@@ -43,12 +43,12 @@ $sg-popover-under: if($sg-light, rgba($base03, 0.16), transparent);
 
 // ---- Solid controls and their shared states ---------------------------------
 
-$sg-control:      if($sg-light, $base07, $base03);
-$sg-control-rim:  if($sg-light, rgba(white, 0.80),   rgba($base07, 0.16));
-$sg-state:        if($sg-light, rgba($base03, 0.09), $base03);
+$sg-control:      if($sg-light, $base07, rgba($base02, 0.92));
+$sg-control-rim:  if($sg-light, rgba(white, 0.80),   rgba($base07, 0.11));
+$sg-state:        if($sg-light, rgba($base03, 0.09), $sg-control);
 $sg-state-rim:    if($sg-light, rgba(white, 0.85),   rgba($base07, 0.20));
 $sg-state-edge:   if($sg-light, rgba($base03, 0.13), rgba($base07, 0.06));
-$sg-hover:        if($sg-light, rgba($base03, 0.10), $base04);
+$sg-hover:        if($sg-light, rgba($base03, 0.10), rgba($base02, 0.98));
 $sg-hover-faint:  if($sg-light, rgba($base03, 0.055), rgba(#4a4a4a, 0.70));
 
 // ---- The ink: what a primary action is painted in ---------------------------
@@ -63,7 +63,7 @@ $sg-ink-edge:   if($sg-light, rgba($base00, 0.30), rgba($base07, 0.26));
 
 // ---- Fields, grooves, knobs -------------------------------------------------
 
-$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base01, 0.92));
+$sg-field:       if($sg-light, rgba(white, 0.60),   rgba($base02, 0.92));
 $sg-field-rim:   if($sg-light, white,               rgba($base07, 0.18));
 $sg-field-edge:  if($sg-light, rgba($base03, 0.14), rgba($base07, 0.08));
 $sg-well-shade:  if($sg-light, rgba($base03, 0.14), rgba($base00, 0.38));
@@ -184,21 +184,4 @@ $sg-knob-shade:  if($sg-light, rgba($base03, 0.30), rgba($base00, 0.55));
 // The hairline alone, where a pane keeps a border of its own.
 @function sg-hairline($c: $sg-edge) {
   @return 0 0 0 1px $c;
-}
-
-// ---- Actions ----------------------------------------------------------------
-// A suggested action is a pane of ink; a destructive one is glass tinted the
-// colour of failure. Both come through the same button mixin, so the colour
-// decides which.
-
-@function sg-action-fill($c, $hover: false) {
-  @return if($hover, $sg-hover, $sg-control);
-}
-
-@function sg-action-fg($c) {
-  @return $fg_color;
-}
-
-@function sg-action-shadow($c, $pressed: false) {
-  @return if($pressed, sg-control-pressed(), sg-control());
 }

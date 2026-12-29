@@ -878,18 +878,18 @@ button {
   @each $b_type, $b_color, $b_fg in (suggested-action, $suggested_color, $light_fg_color),
                                     (destructive-action, $destructive_color, $light_fg_color) {
     &.#{$b_type} {
-      @include button(suggested_destructive, $b_color, $b_fg);
+      @include button(suggested-destructive, $b_color, $b_fg, $b_type);
 
       &.flat {
         @include button(flat-normal);
       }
 
       &:hover {
-        @include button(suggested_destructive, lighten($b_color, 5%), $b_fg);
+        @include button(suggested-destructive-hover, lighten($b_color, 5%), $b_fg, $b_type);
       }
 
       &:active, &:checked {
-        @include button(suggested_destructive, darken($b_color, 5%), $b_fg);
+        @include button(suggested-destructive-active, $b_color, $b_fg, $b_type);
       }
 
       &.flat:hover { @include button(flat-hover); }
@@ -3479,7 +3479,10 @@ calendar {
 $messagedialog_bg: if($trans == 'true', $sg-popover, $bg_color);
 
 messagedialog { // Message Dialog styling
-  &.background { background-color: $messagedialog_bg; }
+  &.background {
+    background-color: $messagedialog_bg;
+    box-shadow: sg-popover();
+  }
 
   .titlebar {
     min-height: 28px;
@@ -3499,30 +3502,31 @@ messagedialog { // Message Dialog styling
     button {
       min-height: 20px;
       padding: ($container_padding - 2px) ($container_padding + 2px);
-      box-shadow: none;
-      border: none;
+      @include button(normal);
+
+      &:hover { @include button(hover); }
+      &:checked { @include button(checked); }
+      &:disabled { @include button(insensitive); }
 
       &:not(:last-child) {
         margin-right: $container_padding * 2;
       }
 
-      &:active {
-        @include button(checked);
-      }
+      &:active { @include button(active); }
 
       // Suggested and Destructive Action buttons
       @each $b_type, $b_color, $b_fg in (suggested-action, $suggested_color, $light_fg_color),
                                         (destructive-action, $destructive_color, $light_fg_color) {
         &.#{$b_type} {
-          @include button(suggested_destructive, $b_color, $b_fg);
+          @include button(suggested-destructive, $b_color, $b_fg, $b_type);
           border-radius: $bt_radius;
 
           &:hover {
-            @include button(suggested_destructive, lighten($b_color, 5%), $b_fg);
+            @include button(suggested-destructive-hover, lighten($b_color, 5%), $b_fg, $b_type);
           }
 
           &:active, &:checked {
-            @include button(suggested_destructive, darken($b_color, 5%), $b_fg);
+            @include button(suggested-destructive-active, $b_color, $b_fg, $b_type);
           }
 
           &:disabled { @include button(insensitive); }
@@ -4219,40 +4223,16 @@ headerbar {
     &.close, &.maximize, &.minimize {
       min-width: 16px;
       min-height: 16px;
-      margin: 0 1px;
-      padding: 0;
-      background-position: center;
-      background-repeat: no-repeat;
-      background-size: 16px 16px;
+      margin: 8px 2px;
+      padding: 8px;
+      border-radius: $control_radius;
 
-      &, &:hover, &:focus, &:active, &:backdrop {
-        @include button(undecorated);
-        color: transparent;
-      }
+      &, &:focus { @include button(header-normal); }
+      &:hover { @include button(header-hover); }
+      &:active { @include button(header-active); }
+      &:backdrop { @include button(header-backdrop); }
 
       &:backdrop { opacity: 1; }
-    }
-
-    // Load png assets for each button
-    @each $k in ('close', 'maximize', 'minimize') {
-      @each $l, $m in ('',''), (':backdrop','-backdrop'), (':backdrop:hover','-backdrop-hover'), (':hover','-hover'), (':active','-active') {
-        &.#{$k}#{$l} {
-          background-image: -gtk-scaled(url('windows-assets/titlebutton-#{$k}#{$m}#{$asset_suffix}.png'),
-                                        url('windows-assets/titlebutton-#{$k}#{$m}#{$asset_suffix}@2.png'));
-        }
-      }
-    }
-  }
-
-  .fullscreen &,
-  .maximized & {
-    button.titlebutton {
-      @each $l, $m in ('',''), (':backdrop','-backdrop'), (':backdrop:hover','-backdrop-hover'), (':hover','-hover'), (':active','-active') {
-        &.maximize#{$l} {
-          background-image: -gtk-scaled(url('windows-assets/titlebutton-restore#{$m}#{$asset_suffix}.png'),
-                                        url('windows-assets/titlebutton-restore#{$m}#{$asset_suffix}@2.png'));
-        }
-      }
     }
   }
 }

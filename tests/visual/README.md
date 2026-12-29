@@ -39,9 +39,11 @@ harness catches rendered regressions.
 2. The CSS is assembled into a throwaway `XDG_DATA_HOME` prefix as a theme named
    `sharabha-gtk-theme`.
 3. `demo.c` is compiled twice — once against GTK3, once against GTK4.
-4. Both run under a private Xvfb display with `GTK_THEME=sharabha-gtk-theme`.
-5. `import` captures the root window; `magick -crop` trims it to the 1440x900
-   window so the capture does not depend on screen layout.
+4. Both run under a private Xvfb display with `GTK_THEME=sharabha-gtk-theme`, isolated
+   `XDG_CONFIG_HOME`/`XDG_CACHE_HOME`, and the throwaway theme directory first in `XDG_DATA_DIRS`.
+5. The harness requires a visible demo window, removes any prior screenshot, captures that window
+   directly, and rejects a blank image; a failed mapping cannot reuse stale pixels. `magick -crop`
+   trims the capture to 1440x900 so it does not depend on screen layout.
 
 Output lands in `screenshots/` (git-ignored). Baselines in `baseline/` are
 tracked so a diff shows up in review.
