@@ -576,24 +576,21 @@ toolbar#SubToolBox {
 }
 
 box#SubToolbox {
-  background-color: $base_color;
+  background-color: $sg-panel;
+  box-shadow: sg-pane();
 }
 
 widget#ToolboxCommon {
-  background-color: $base_color;
+  background-color: $sg-panel;
+  box-shadow: sg-pane();
 
   button.flat {
-    &:active {
-      background-color: rgba($fg_color, 0.25);
-    }
-
-    &:checked {
-      background-color: rgba($fg_color, 0.15);
-    }
+    &:active { @include button(flat-active); }
+    &:checked { @include button(flat-checked); }
   }
 
   > #CommandsToolbox {
-    border-bottom: 1px solid $borders_color;
+    box-shadow: inset 0 -1px 0 $sg-edge;
 
     > toolbar {
       background: none;
@@ -602,8 +599,8 @@ widget#ToolboxCommon {
   }
 
   > toolbar#ToolToolbar { // Left side toolbar
-    background-color: $bg_color;
-    border-right: 1px solid $borders_color;
+    background-color: $sg-panel;
+    box-shadow: inset -1px 0 0 $sg-edge;
   }
 
   // > toolbar > toolitem > button.flat, // Left side
@@ -615,8 +612,8 @@ widget#ToolboxCommon {
 
 // Right side toolbar
 box#SnapToolbox {
-  background-color: $bg_color;
-  border-left: 1px solid $borders_color;
+  background-color: $sg-panel;
+  box-shadow: inset 1px 0 0 $sg-edge;
 
   > toolbar {
     background-color: transparent;
@@ -637,13 +634,13 @@ box#DesktopStatusBar {
 
 scrolledwindow#DialogNotebook {
   > viewport.frame {
-    border: 1px solid $borders_color;
+    border: none;
+    background-color: $sg-panel;
+    box-shadow: sg-pane();
 
     button.close-button {
       margin: 4px 0;
       border-radius: $circular_radius;
-
-      &, &:hover, &:active { background-color: transparent; }
     }
 
     notebook.frame { margin-top: -1px; }
@@ -653,15 +650,7 @@ scrolledwindow#DialogNotebook {
 grid#CanvasGrid {
   > button:not(.flat) {
     @extend %flat_button;
-    border-radius: 3px;
-
-    &:active {
-      background-color: rgba($fg_color, 0.25);
-    }
-
-    &:checked {
-      background-color: rgba($fg_color, 0.15);
-    }
+    border-radius: $control_radius;
   }
 }
 
@@ -678,7 +667,8 @@ treeview#ObjectsTreeView.view {
   transition: none;
 
   &:selected {
-    background-color: rgba($selected_bg_color, 0.35);
+    background-color: $sg-state;
+    box-shadow: sg-state();
     color: $fg_color;
   }
 }
