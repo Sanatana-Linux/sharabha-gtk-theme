@@ -1400,6 +1400,29 @@ button.font separator, button.file separator {
   border-radius: 11px;
 }
 
+button:not(.link):not(.suggested-action):not(.destructive-action):focus:not(:disabled) {
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(247, 241, 255, 0.11), 0 0 0 1px rgba(247, 241, 255, 0.06), 0 1px 2px rgba(12, 12, 12, 0.1), 0 0 0 2px rgba(247, 241, 255, 0.4);
+}
+
+button:not(.link):not(.suggested-action):not(.destructive-action):focus:not(:disabled):active {
+  box-shadow: inset 0 1px 0 rgba(247, 241, 255, 0.11), 0 0 0 1px rgba(247, 241, 255, 0.06), 0 1px 1px rgba(12, 12, 12, 0.1), 0 0 0 2px rgba(247, 241, 255, 0.4);
+}
+
+button.suggested-action:focus:not(:disabled) {
+  outline: none;
+  box-shadow: inset 0 1px 0 #f7f1ff, inset 0 -1px 0 rgba(12, 12, 12, 0.22), inset 0 0 0 1px rgba(12, 12, 12, 0.07), 0 1px 2px rgba(12, 12, 12, 0.1), 0 8px 18px -9px rgba(12, 12, 12, 0.6), 0 0 0 2px rgba(247, 241, 255, 0.4);
+}
+
+button.suggested-action:focus:not(:disabled):active {
+  box-shadow: inset 0 1px 0 #f7f1ff, inset 0 -1px 0 rgba(12, 12, 12, 0.22), inset 0 0 0 1px rgba(12, 12, 12, 0.07), 0 1px 1px rgba(12, 12, 12, 0.1), 0 0 0 2px rgba(247, 241, 255, 0.4);
+}
+
+button.destructive-action:focus:not(:disabled) {
+  outline: none;
+  box-shadow: inset 0 1px 0 rgba(252, 97, 141, 0.3), inset 0 0 0 1px rgba(252, 97, 141, 0.16), 0 1px 2px rgba(12, 12, 12, 0.1), 0 0 0 2px rgba(247, 241, 255, 0.4);
+}
+
 .inline-toolbar toolbutton > button {
   min-height: 20px;
 }
@@ -4666,15 +4689,17 @@ infobar {
 }
 
 infobar.info > revealer > box, infobar.info:backdrop > revealer > box {
-  background-color: #2c2c2c;
+  background-color: rgba(90, 212, 230, 0.16);
+  box-shadow: inset 0 1px 0 rgba(90, 212, 230, 0.3), inset 0 0 0 1px rgba(90, 212, 230, 0.16), 0 1px 2px rgba(12, 12, 12, 0.1);
 }
 
 infobar.info > revealer > box selection, infobar.info:backdrop > revealer > box selection {
-  color: #2c2c2c;
+  color: #5ad4e6;
 }
 
 infobar.question > revealer > box, infobar.question:backdrop > revealer > box {
-  background-color: #f7f1ff;
+  background-color: rgba(247, 241, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(247, 241, 255, 0.3), inset 0 0 0 1px rgba(247, 241, 255, 0.16), 0 1px 2px rgba(12, 12, 12, 0.1);
 }
 
 infobar.question > revealer > box selection, infobar.question:backdrop > revealer > box selection {
@@ -4682,7 +4707,8 @@ infobar.question > revealer > box selection, infobar.question:backdrop > reveale
 }
 
 infobar.warning > revealer > box, infobar.warning:backdrop > revealer > box {
-  background-color: #ff9e64;
+  background-color: rgba(255, 158, 100, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 158, 100, 0.3), inset 0 0 0 1px rgba(255, 158, 100, 0.16), 0 1px 2px rgba(12, 12, 12, 0.1);
 }
 
 infobar.warning > revealer > box selection, infobar.warning:backdrop > revealer > box selection {
@@ -4690,7 +4716,8 @@ infobar.warning > revealer > box selection, infobar.warning:backdrop > revealer 
 }
 
 infobar.error > revealer > box, infobar.error:backdrop > revealer > box {
-  background-color: #fc618d;
+  background-color: rgba(252, 97, 141, 0.16);
+  box-shadow: inset 0 1px 0 rgba(252, 97, 141, 0.3), inset 0 0 0 1px rgba(252, 97, 141, 0.16), 0 1px 2px rgba(12, 12, 12, 0.1);
 }
 
 infobar.error > revealer > box selection, infobar.error:backdrop > revealer > box selection {

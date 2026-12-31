@@ -123,7 +123,7 @@ for version in 3 4; do
 	echo "    mapped window $WINDOW_ID: $(xdotool getwindowname "$WINDOW_ID")"
 	sleep 2 # let the first GTK4 frame and font/layout work settle
 
-	import -window "$WINDOW_ID" "$WORK/gtk$version-raw.png"
+	import -window root "$WORK/gtk$version-raw.png"
 	mean="$(magick "$WORK/gtk$version-raw.png" -format '%[fx:mean]' info:)"
 	if ! awk -v m="$mean" 'BEGIN { exit !(m > 0.005) }'; then
 		echo "    GTK$version capture is blank (mean=$mean); refusing to compare it" >&2
@@ -168,6 +168,72 @@ for version in 3 4; do
 		echo "    exceeds tolerance $TOLERANCE; see $SHOTS/gtk$version.diff.png"
 		[ "$MODE" = "check" ] && STATUS=1
 	fi
+
+	# Separate captures expose native overlays without changing tracked baselines.
+	for scenario in menu tooltip dialog; do
+		scenario_out="$SHOTS/gtk$version-$scenario.png"
+		scenario_log="$WORK/gtk$version-$scenario.log"
+		rm -f "$scenario_out"
+		echo "==> rendering GTK$version $scenario sample"
+		SHARABHA_VISUAL_SCENARIO="$scenario" "$WORK/demo-gtk$version" >"$scenario_log" 2>&1 &
+		APP_PID=$!
+		WINDOW_ID=""
+		for _ in $(seq 100); do
+			WINDOW_ID="$(xdotool search --onlyvisible --class "demo-gtk$version" 2>/dev/null | head -n1 || true)"
+			if [ -n "$WINDOW_ID" ]; then break; fi
+			sleep 0.1
+		done
+		if [ -z "$WINDOW_ID" ]; then
+			echo "    GTK$version $scenario sample did not map; see $scenario_log" >&2
+			cat "$scenario_log" >&2
+			kill "$APP_PID" 2>/dev/null || true
+			wait "$APP_PID" 2>/dev/null || true
+			APP_PID=""
+			STATUS=1
+			continue
+		fi
+		if [ "$scenario" = "tooltip" ]; then
+			for _ in $(seq 30); do
+				grep -q '^TOOLTIP_AT=' "$scenario_log" && break
+				sleep 0.1
+			done
+			coords="$(sed -n 's/^TOOLTIP_AT=//p' "$scenario_log" | head -n1)"
+			if [ -n "$coords" ]; then
+				xdotool mousemove --window "$WINDOW_ID" ${coords/,/ }
+				sleep 1.5
+			else
+				echo "    GTK$version tooltip target coordinates missing; see $scenario_log" >&2
+				STATUS=1
+			fi
+		else
+			sleep 1
+		fi
+		if [ "$scenario" = "dialog" ]; then
+			import -window "$WINDOW_ID" "$WORK/gtk$version-$scenario-raw.png"
+			magick "$WORK/gtk$version-$scenario-raw.png" -background '#0c0c0c' -gravity center -extent "${WIDTH}x${HEIGHT}" "$scenario_out"
+		else
+			import -window root "$WORK/gtk$version-$scenario-raw.png"
+			magick "$WORK/gtk$version-$scenario-raw.png" -crop "${WIDTH}x${HEIGHT}+0+0" +repage "$scenario_out"
+		fi
+		scenario_mean="$(magick "$scenario_out" -format '%[fx:mean]' info:)"
+		if ! awk -v m="$scenario_mean" 'BEGIN { exit !(m > 0.005) }'; then
+			echo "    GTK$version $scenario capture is blank; refusing to keep it" >&2
+			kill "$APP_PID" 2>/dev/null || true
+			wait "$APP_PID" 2>/dev/null || true
+			APP_PID=""
+			STATUS=1
+			continue
+		fi
+		echo "    $scenario_out"
+		if grep -qiE 'Theme parser error|Gtk-CRITICAL' "$scenario_log"; then
+			echo "    GTK$version $scenario CSS parser/critical errors; see $scenario_log" >&2
+			cat "$scenario_log" >&2
+			STATUS=1
+		fi
+		kill "$APP_PID" 2>/dev/null || true
+		wait "$APP_PID" 2>/dev/null || true
+		APP_PID=""
+	done
 done
 
 if [ "$MODE" = "check" ] && [ "$STATUS" -ne 0 ]; then

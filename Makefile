@@ -104,12 +104,45 @@ surface-contract-test:
 		grep -Fq '#d9d5df' "$$css" || { echo "GTK$$version missing raised slider knob" >&2; exit 1; }; \
 		grep -Eq 'rgba\(12, 12, 12, 0\.38\)' "$$css" || { echo "GTK$$version missing recessed slider well" >&2; exit 1; }; \
 		if [ "$$version" = 3.0 ]; then \
+			grep -Fq 'menuitem' "$$css" || { echo "GTK3 missing native menu surface" >&2; exit 1; }; \
+		else \
+			grep -Fq 'popover.menu' "$$css" || { echo "GTK4 missing native menu surface" >&2; exit 1; }; \
+		fi; \
+		grep -Fq 'progressbar' "$$css" || { echo "GTK$$version missing progress component" >&2; exit 1; }; \
+		grep -Fq 'levelbar' "$$css" || { echo "GTK$$version missing level component" >&2; exit 1; }; \
+		grep -Fq 'switch' "$$css" || { echo "GTK$$version missing switch component" >&2; exit 1; }; \
+		grep -Fq 'radio' "$$css" || { echo "GTK$$version missing radio component" >&2; exit 1; }; \
+		grep -Fq 'notebook' "$$css" || { echo "GTK$$version missing tab component" >&2; exit 1; }; \
+		grep -Eq 'button:focus|button:focus-visible|button:focus-within' "$$css" || { echo "GTK$$version missing visible button focus styling" >&2; exit 1; }; \
+		grep -Eq 'button:checked' "$$css" || { echo "GTK$$version missing checked button styling" >&2; exit 1; }; \
+		grep -Eq 'button:disabled' "$$css" || { echo "GTK$$version missing disabled button styling" >&2; exit 1; }; \
+		grep -Eq 'button[^{}]*:disabled:checked|button[^{}]*:checked:disabled' "$$css" || { echo "GTK$$version missing disabled-checked button state" >&2; exit 1; }; \
+		grep -Eq 'button:hover|button:active' "$$css" || { echo "GTK$$version missing hover/pressed button states" >&2; exit 1; }; \
+		grep -Eq 'row:selected|:selected' "$$css" || { echo "GTK$$version missing selected item styling" >&2; exit 1; }; \
+		grep -Fq 'tooltip.background' "$$css" || { echo "GTK$$version missing native tooltip surface selector" >&2; exit 1; }; \
+		grep -Fq 'infobar.warning > revealer > box' "$$css" || { echo "GTK$$version missing warning infobar surface selector" >&2; exit 1; }; \
+		grep -Fq 'rgba(255, 158, 100, 0.16)' "$$css" || { echo "GTK$$version missing tinted warning infobar output" >&2; exit 1; }; \
+		if [ "$$version" = 3.0 ]; then \
 			grep -Fq 'messagedialog' "$$css" || { echo "GTK3 missing modal styling" >&2; exit 1; }; \
 			grep -Fq '.card' "$$css" || { echo "GTK3 missing card styling" >&2; exit 1; }; \
+			grep -Fq 'treeview.view' "$$css" || { echo "GTK3 missing treeview styling" >&2; exit 1; }; \
+			grep -Fq 'entry:focus {' "$$css" || { echo "GTK3 missing focused-entry treatment" >&2; exit 1; }; \
+			grep -Fq 'button:not(.link):not(.suggested-action):not(.destructive-action):focus:not(:disabled)' "$$css" || { echo "GTK3 missing raised button keyboard-focus rule" >&2; exit 1; }; \
+			grep -Fq 'rgba(247, 241, 255, 0.4)' "$$css" || { echo "GTK3 missing Solid Glass keyboard-focus ring" >&2; exit 1; }; \
+			for gtk4_node in 'dropdown' 'gridview' 'splitbutton' 'columnview'; do \
+				if grep -Eq "(^|[[:space:]{,])$$gtk4_node([[:space:]{.#:]|$$)" "$$css"; then echo "GTK3 must not contain GTK4-only node $$gtk4_node" >&2; exit 1; fi; \
+			done; \
 			grep -A12 -F 'messagedialog .dialog-action-area button {' "$$css" | grep -Fq 'background-color: rgba(44, 44, 44, 0.92)' || { echo "GTK3 modal actions are missing their raised control face" >&2; exit 1; }; \
 		else \
 			grep -Fq 'window.dialog.message' "$$css" || { echo "GTK4 missing modal styling" >&2; exit 1; }; \
 			grep -Fq 'frame.card' "$$css" || { echo "GTK4 missing card styling" >&2; exit 1; }; \
+			grep -Fq 'entry:focus-within {' "$$css" || { echo "GTK4 missing focused-entry treatment" >&2; exit 1; }; \
+			grep -Fq 'listview' "$$css" || { echo "GTK4 missing listview styling" >&2; exit 1; }; \
+			grep -Fq 'gridview' "$$css" || { echo "GTK4 missing gridview styling" >&2; exit 1; }; \
+			grep -Fq 'columnview' "$$css" || { echo "GTK4 missing columnview styling" >&2; exit 1; }; \
+			grep -Fq 'splitbutton' "$$css" || { echo "GTK4 missing splitbutton styling" >&2; exit 1; }; \
+			grep -Fq 'button:focus-visible' "$$css" || { echo "GTK4 missing keyboard-visible focus rule" >&2; exit 1; }; \
+			grep -Fq 'outline: 2px solid rgba(247, 241, 255, 0.4)' "$$css" || { echo "GTK4 missing Solid Glass focus outline" >&2; exit 1; }; \
 			grep -A12 -F 'window.dialog.message .dialog-action-area > button {' "$$css" | grep -Fq 'background-color: rgba(44, 44, 44, 0.92)' || { echo "GTK4 modal actions are missing their raised control face" >&2; exit 1; }; \
 		fi; \
 		grep -Fq 'button.flat:not(.link)' "$$css" || { echo "GTK$$version missing raised flat-button state" >&2; exit 1; }; \

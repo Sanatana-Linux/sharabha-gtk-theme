@@ -965,6 +965,28 @@ button {
   .linked.vertical > & { @extend %linked_vertical; }
 }
 
+// GTK3 suppresses the default outline globally; restore a clear focus ring
+// for focusable action controls without changing field focus, which uses its
+// dedicated border-colour signal.
+button:not(.link):not(.suggested-action):not(.destructive-action):focus:not(:disabled) {
+  outline: none;
+  box-shadow: sg-control(), 0 0 0 2px $sg-focus;
+
+  &:active { box-shadow: sg-control-pressed(), 0 0 0 2px $sg-focus; }
+}
+
+button.suggested-action:focus:not(:disabled) {
+  outline: none;
+  box-shadow: sg-primary(), 0 0 0 2px $sg-focus;
+
+  &:active { box-shadow: sg-primary-pressed(), 0 0 0 2px $sg-focus; }
+}
+
+button.destructive-action:focus:not(:disabled) {
+  outline: none;
+  box-shadow: sg-tinted($destructive_color), 0 0 0 2px $sg-focus;
+}
+
 // all the following is for the +|- buttons on inline toolbars, that way
 // should really be deprecated...
 .inline-toolbar toolbutton > button { // redefining the button look is
@@ -3856,15 +3878,17 @@ infobar {
   &.info {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $selected_bg_color;
-      selection { color: $selected_bg_color; }
+      background-color: rgba($primary_color, 0.16);
+      box-shadow: sg-tinted($primary_color);
+      selection { color: $primary_color; }
     }
   }
 
   &.question {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $suggested_color;
+      background-color: rgba($suggested_color, 0.16);
+      box-shadow: sg-tinted($suggested_color);
       selection { color: $suggested_color; }
     }
   }
@@ -3872,7 +3896,8 @@ infobar {
   &.warning {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $warning_color;
+      background-color: rgba($warning_color, 0.16);
+      box-shadow: sg-tinted($warning_color);
       selection { color: $warning_color; }
     }
   }
@@ -3880,7 +3905,8 @@ infobar {
   &.error {
     & > revealer > box,
     &:backdrop > revealer > box {
-      background-color: $error_color;
+      background-color: rgba($error_color, 0.16);
+      box-shadow: sg-tinted($error_color);
       selection { color: $error_color; }
     }
   }

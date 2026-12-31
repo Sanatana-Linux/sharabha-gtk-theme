@@ -1379,6 +1379,11 @@ button.font separator, button.file separator {
   background-color: transparent;
 }
 
+button:focus-visible {
+  outline: 2px solid rgba(247, 241, 255, 0.4);
+  outline-offset: 2px;
+}
+
 menubutton {
   margin: 0;
 }

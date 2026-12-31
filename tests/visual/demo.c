@@ -10,6 +10,16 @@
 
 #include <gtk/gtk.h>
 
+static GtkWidget *focus_entry;
+static GtkWidget *tooltip_target;
+static GtkWidget *menu_target;
+
+static void noop_action(GSimpleAction *action, GVariant *parameter, gpointer data) {
+  (void)action;
+  (void)parameter;
+  (void)data;
+}
+
 static void add_class(GtkWidget *w, const char *name) {
 #if GTK_MAJOR_VERSION >= 4
   gtk_widget_add_css_class(w, name);
@@ -140,11 +150,24 @@ static GtkWidget *button_row(void) {
   gtk_widget_set_sensitive(w, FALSE);
   add_row(b, w);
 
+  w = gtk_button_new_with_label("Hovered");
+  gtk_widget_set_state_flags(w, GTK_STATE_FLAG_PRELIGHT, FALSE);
+  add_row(b, w);
+
+  w = gtk_button_new_with_label("Pressed");
+  gtk_widget_set_state_flags(w, GTK_STATE_FLAG_ACTIVE, FALSE);
+  add_row(b, w);
+
   w = gtk_toggle_button_new_with_label("Toggle on");
   toggle_set_active(w, TRUE);
   add_row(b, w);
 
   w = gtk_toggle_button_new_with_label("Toggle off");
+  add_row(b, w);
+
+  w = gtk_toggle_button_new_with_label("Disabled checked");
+  toggle_set_active(w, TRUE);
+  gtk_widget_set_sensitive(w, FALSE);
   add_row(b, w);
 
   return b;
@@ -162,6 +185,7 @@ static GtkWidget *input_grid(void) {
   GtkWidget *entry = gtk_entry_new();
   entry_set_text(entry, "Entry text");
   gtk_entry_set_placeholder_text(GTK_ENTRY(entry), "Placeholder");
+  focus_entry = entry;
   gtk_grid_attach(GTK_GRID(grid), gtk_label_new("Entry"), 0, 0, 1, 1);
   gtk_grid_attach(GTK_GRID(grid), entry, 1, 0, 1, 1);
 
@@ -197,6 +221,18 @@ static GtkWidget *input_grid(void) {
   gtk_grid_attach(GTK_GRID(grid), gtk_label_new("Dropdown"), 0, 4, 1, 1);
   gtk_grid_attach(GTK_GRID(grid), combo, 1, 4, 1, 1);
 #endif
+
+  GtkWidget *text = gtk_text_view_new();
+  gtk_text_view_set_wrap_mode(GTK_TEXT_VIEW(text), GTK_WRAP_WORD_CHAR);
+  gtk_widget_set_size_request(text, -1, 42);
+  GtkTextBuffer *text_buffer = gtk_text_view_get_buffer(GTK_TEXT_VIEW(text));
+  gtk_text_buffer_set_text(text_buffer, "Selected text is rendered by the GTK text-selection node.", -1);
+  GtkTextIter text_start, text_end;
+  gtk_text_buffer_get_iter_at_offset(text_buffer, &text_start, 0);
+  gtk_text_buffer_get_iter_at_offset(text_buffer, &text_end, 14);
+  gtk_text_buffer_select_range(text_buffer, &text_end, &text_start);
+  gtk_grid_attach(GTK_GRID(grid), gtk_label_new("Selection"), 0, 5, 1, 1);
+  gtk_grid_attach(GTK_GRID(grid), text, 1, 5, 1, 1);
 
   return grid;
 }
@@ -275,6 +311,10 @@ static GtkWidget *notebook(void) {
   gtk_text_buffer_set_text(buf,
                            "GtkTextView\n\nhl_color is used for selection.\nThe theme's ink colour is\nused for the caret and\nfor selected text.",
                            -1);
+  GtkTextIter selection_start, selection_end;
+  gtk_text_buffer_get_iter_at_offset(buf, &selection_start, 0);
+  gtk_text_buffer_get_iter_at_offset(buf, &selection_end, 11);
+  gtk_text_buffer_select_range(buf, &selection_end, &selection_start);
   gtk_notebook_append_page(GTK_NOTEBOOK(nb), view, gtk_label_new("Text"));
 
   gtk_notebook_set_current_page(GTK_NOTEBOOK(nb), 0);
@@ -308,6 +348,7 @@ static GtkWidget *sidebar(void) {
 
 static GtkWidget *menu_button(void) {
   GtkWidget *button = gtk_menu_button_new();
+  menu_target = button;
   menu_button_set_icon(GTK_MENU_BUTTON(button), "open-menu-symbolic");
 
   GMenu *menu = g_menu_new();
@@ -324,8 +365,68 @@ static GtkWidget *menu_button(void) {
   return button;
 }
 
+static GtkWidget *info_bar(void) {
+  GtkWidget *bar = gtk_info_bar_new();
+  gtk_info_bar_set_message_type(GTK_INFO_BAR(bar), GTK_MESSAGE_WARNING);
+  GtkWidget *label = gtk_label_new("A native warning infobar uses a tinted semantic surface.");
+  gtk_label_set_xalign(GTK_LABEL(label), 0.0);
+#if GTK_MAJOR_VERSION >= 4
+  gtk_info_bar_add_child(GTK_INFO_BAR(bar), label);
+#else
+  container_add(gtk_info_bar_get_content_area(GTK_INFO_BAR(bar)), label);
+#endif
+  gtk_info_bar_add_button(GTK_INFO_BAR(bar), "Dismiss", GTK_RESPONSE_CLOSE);
+  return bar;
+}
+
+static gboolean report_tooltip_position(gpointer data) {
+  GtkWidget *window = GTK_WIDGET(data);
+  double x = 0, y = 0;
+#if GTK_MAJOR_VERSION >= 4
+  graphene_point_t origin = GRAPHENE_POINT_INIT(
+      gtk_widget_get_width(tooltip_target) / 2.0,
+      gtk_widget_get_height(tooltip_target) / 2.0);
+  graphene_point_t translated;
+  if (gtk_widget_compute_point(tooltip_target, window, &origin, &translated)) {
+    x = translated.x;
+    y = translated.y;
+  }
+#else
+  int tx = 0, ty = 0;
+  gtk_widget_translate_coordinates(tooltip_target, window,
+      gtk_widget_get_allocated_width(tooltip_target) / 2,
+      gtk_widget_get_allocated_height(tooltip_target) / 2, &tx, &ty);
+  x = tx;
+  y = ty;
+#endif
+  g_print("TOOLTIP_AT=%.0f,%.0f\n", x, y);
+  fflush(stdout);
+  return G_SOURCE_REMOVE;
+}
+
+static gboolean activate_menu(gpointer data) {
+  gtk_widget_activate(GTK_WIDGET(data));
+  return G_SOURCE_REMOVE;
+}
+
 static void activate(GtkApplication *app, gpointer data) {
   (void)data;
+  const char *scenario = g_getenv("SHARABHA_VISUAL_SCENARIO");
+  if (g_strcmp0(scenario, "dialog") == 0) {
+    GtkWidget *dialog = gtk_message_dialog_new(
+        NULL, GTK_DIALOG_DESTROY_WITH_PARENT, GTK_MESSAGE_INFO,
+        GTK_BUTTONS_OK, "A native GTK message dialog surface.");
+    gtk_window_set_application(GTK_WINDOW(dialog), app);
+    gtk_window_set_title(GTK_WINDOW(dialog), "Dialog visual sample");
+    gtk_window_set_default_size(GTK_WINDOW(dialog), 520, 220);
+#if GTK_MAJOR_VERSION >= 4
+    gtk_window_present(GTK_WINDOW(dialog));
+#else
+    gtk_widget_show_all(dialog);
+#endif
+    return;
+  }
+
   GtkWidget *win = gtk_application_window_new(app);
   gtk_window_set_title(GTK_WINDOW(win), "Sharabha visual reference");
   gtk_window_set_default_size(GTK_WINDOW(win), 1440, 900);
@@ -371,8 +472,13 @@ static void activate(GtkApplication *app, gpointer data) {
 
   GtkWidget *page = box(GTK_ORIENTATION_VERTICAL, 10);
   add_row(page, section("Buttons", button_row()));
-  add_row(page, section("Inputs", input_grid()));
+  GtkWidget *inputs = input_grid();
+  tooltip_target = focus_entry;
+  gtk_widget_set_tooltip_text(focus_entry,
+      "Native tooltip surface — no web tooltip behavior implied.");
+  add_row(page, section("Inputs", inputs));
   add_row(page, section("State", state_grid()));
+  add_row(page, section("Alert / infobar", info_bar()));
 
   gtk_stack_add_titled(GTK_STACK(stack), page, "controls", "Controls");
   gtk_stack_add_titled(GTK_STACK(stack), gtk_label_new("Second page"),
@@ -393,13 +499,25 @@ static void activate(GtkApplication *app, gpointer data) {
 #else
   gtk_widget_show_all(win);
 #endif
-  /* Keep focus off entries so the blinking caret cannot land in the capture. */
-  gtk_window_set_focus(GTK_WINDOW(win), icon_button);
+  GtkSettings *settings = gtk_settings_get_default();
+  if (settings)
+    g_object_set(settings, "gtk-cursor-blink", FALSE, NULL);
+  gtk_window_set_focus(GTK_WINDOW(win), focus_entry);
+  g_timeout_add(500, report_tooltip_position, win);
+  if (g_strcmp0(scenario, "menu") == 0)
+    g_timeout_add(500, activate_menu, menu_target);
 }
 
 int main(int argc, char **argv) {
   GtkApplication *app = gtk_application_new("org.sharabha.visualtest",
                                             G_APPLICATION_DEFAULT_FLAGS);
+  const char *action_names[] = {"new", "prefs", "about"};
+  for (gsize i = 0; i < G_N_ELEMENTS(action_names); i++) {
+    GSimpleAction *action = g_simple_action_new(action_names[i], NULL);
+    g_signal_connect(action, "activate", G_CALLBACK(noop_action), NULL);
+    g_action_map_add_action(G_ACTION_MAP(app), G_ACTION(action));
+    g_object_unref(action);
+  }
   g_signal_connect(app, "activate", G_CALLBACK(activate), NULL);
   int status = g_application_run(G_APPLICATION(app), argc, argv);
   g_object_unref(app);

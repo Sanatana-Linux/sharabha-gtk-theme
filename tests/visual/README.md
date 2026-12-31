@@ -17,11 +17,11 @@ make visual-baseline   # render + rewrite baseline/ (use after intentional chang
 | Area | Widgets |
 |------|---------|
 | Chrome | headerbar, title, icon buttons, `suggested-action` / `destructive-action` |
-| Buttons | default, suggested, destructive, flat, disabled, toggle on/off |
-| Inputs | entry, password entry, spin button, scale, dropdown |
-| State | progress bar, level bar, check, radio, switch |
+| Buttons | default, suggested, destructive, flat, disabled, toggle on/off, forced hover/pressed, checked-disabled |
+| Inputs | focused entry, password entry, spin button, scale, dropdown |
+| State | progress bar, level bar, check, radio, switch, visible text selection |
 | Containers | notebook tabs, list rows (normal + selected), stack switcher |
-| Surfaces | card-class frames, panel surface, menu popover, message/modal CSS contracts |
+| Surfaces | card-class frames, warning infobar, open native menu popover, native tooltip and message-dialog captures |
 | Text | text view, selection colours |
 
 Not covered: GTK2 (murrine), GNOME Shell, Cinnamon, XFWM4, Metacity. Those need a
@@ -45,8 +45,10 @@ harness catches rendered regressions.
    directly, and rejects a blank image; a failed mapping cannot reuse stale pixels. `magick -crop`
    trims the capture to 1440x900 so it does not depend on screen layout.
 
-Output lands in `screenshots/` (git-ignored). Baselines in `baseline/` are
-tracked so a diff shows up in review.
+Output lands in `screenshots/` (git-ignored). `gtk3.png` and `gtk4.png` are the
+gallery captures compared to tracked baselines. Additional `gtk{3,4}-{menu,
+tooltip,dialog}.png` captures are visual review evidence and are not compared
+against or copied over baselines by `make visual-test`.
 
 ## Determinism
 

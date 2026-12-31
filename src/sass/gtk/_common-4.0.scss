@@ -1130,6 +1130,14 @@ button {
   .linked.vertical > & { @extend %linked_vertical; }
 }
 
+// GTK4 keeps its native outline for keyboard focus, but the theme gives it
+// the Solid Glass focus colour and enough offset to remain distinct from the
+// control hairline. Fields retain their border-only focus treatment.
+button:focus-visible {
+  outline: 2px solid $sg-focus;
+  outline-offset: 2px;
+}
+
 menubutton {
   margin: 0;
 
